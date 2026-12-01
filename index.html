@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d9488'%3E%3Crect width='24' height='24' rx='6'/%3E%3Cpath fill='%23ffffff' d='M11 5h2v5h5v2h-5v5h-2v-5H6v-2h5z'/%3E%3C/svg%3E" />
   <title>Nurses Abroad Portal | Gulf Licensing & Prometric Prep</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Mammoth.js for .docx parsing in Admin Bulk Upload -->
@@ -556,30 +558,39 @@
     const db = firebase.firestore();
 
     let analytics = null;
-    if (typeof firebase.analytics === "function") {
-      firebase.analytics().isSupported().then((supported) => {
-        if (supported) analytics = firebase.analytics();
-      }).catch(() => { analytics = null; });
+    try {
+      if (typeof firebase.analytics === "function") {
+        const an = firebase.analytics();
+        if (an && typeof an.isSupported === "function") {
+          an.isSupported().then((supported) => {
+            if (supported) analytics = an;
+          }).catch(() => { analytics = null; });
+        } else {
+          analytics = an;
+        }
+      }
+    } catch (anErr) {
+      analytics = null;
     }
 
     // 2. APPLICATION STATE
     const ADMIN_EMAILS = ["admin@nursesabroad.org", "admin@nursesabroad.com", "rahmankhan@nursesabroad.com"];
-    let currentUser = null;
-    let currentUserProfile = null;
-    let allQuestions = [];
-    let filteredQuestions = [];
-    let userProgress = {
+    var currentUser = null;
+    var currentUserProfile = null;
+    var allQuestions = [];
+    var filteredQuestions = [];
+    var userProgress = {
       attempted: {},   // { qId: { selectedIdx, isCorrect } }
       bookmarked: {},  // { qId: true }
     };
-    let currentMode = "study"; // 'study' | 'mock' | 'wrong' | 'bookmarked'
-    let currentPage = 1;
+    var currentMode = "study"; // 'study' | 'mock' | 'wrong' | 'bookmarked'
+    var currentPage = 1;
     const PAGE_SIZE = 25;
-    let mockQuestions = [];
-    let mockTimerInterval = null;
-    let mockSecondsRemaining = 45 * 60;
-    let parsedBulkCache = [];
-    let singleImageBase64 = "";
+    var mockQuestions = [];
+    var mockTimerInterval = null;
+    var mockSecondsRemaining = 45 * 60;
+    var parsedBulkCache = [];
+    var singleImageBase64 = "";
 
     // 3. BUILT-IN HIGH-YIELD PROMETRIC SEED + DYNAMIC BANK GENERATOR (602 + 91 + 19 = 712 MCQs)
     const CORE_CLINICAL_SEEDS = [
@@ -1072,6 +1083,9 @@
     }
 
     function applyFilters() {
+      if (!Array.isArray(window.allQuestions)) {
+        window.allQuestions = typeof buildDefaultQuestionBank === "function" ? buildDefaultQuestionBank() : [];
+      }
       const bankVal = document.getElementById("bank-selector").value;
       const specVal = document.getElementById("specialty-filter").value;
       const searchVal = document.getElementById("search-input").value.trim().toLowerCase();
