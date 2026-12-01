@@ -3,2477 +3,825 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nurses Abroad Portal — Gulf Nursing Licensing &amp; Q-Bank</title>
+  <title>Nurses Abroad Prometric Portal — Question Bank & Practice Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900">Nurses Abroad Prometric Portal</h1>
+        <p class="text-xs text-slate-500">AN / RN / PN Licensing Exam Practice Bank • External JSON Sync + Duplicate Checker</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnFindDuplicates" onclick="openDuplicateModal()"
+          class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <span>Find Duplicate Questions</span>
+          <span id="dupBadge" class="bg-amber-700 text-amber-50 text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="syncExternalBank()"
+          class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
+          Sync JSON
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- LOADING SCREEN -->
-  <div id="authLoading" class="min-h-screen flex items-center justify-center bg-slate-950 text-white">
-    <div class="text-center space-y-3">
-      <div class="w-10 h-10 border-4 border-teal-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
-      <p class="text-sm text-slate-300 font-medium">Loading Nurses Abroad Portal...</p>
+  <!-- Main Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-4">
+    <!-- Mode & Mock Controls Bar -->
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="modeStudy" onclick="setMode('study')"
+          class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-900 text-white cursor-pointer">
+          Study Material (25/Page)
+        </button>
+        <button id="modeMock30" onclick="startMock30()"
+          class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          30-Q Mock Test
+        </button>
+        <button id="modeWrong" onclick="startWrongMock()"
+          class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          Wrong-Answer Mock (<span id="wrongCount">0</span>)
+        </button>
+        <button id="modeBookmarked" onclick="setMode('bookmarked')"
+          class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+          Bookmarked (<span id="bookmarkCount">0</span>)
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="scoreSummary" class="text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+          Answered: 0 • Correct: 0
+        </span>
+        <button onclick="resetProgress()"
+          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-wrap items-center gap-3">
+      <select id="poolFilter" onchange="applyFilters()"
+        class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="all">All Pools</option>
+        <option value="core">Core Qs</option>
+        <option value="expansion">Expansion Qs</option>
+      </select>
+
+      <select id="specialtyFilter" onchange="applyFilters()"
+        class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="all">All Specialties</option>
+        <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
+        <option value="Critical Care & Emergency">Critical Care & Emergency</option>
+        <option value="Maternal & Child Health">Maternal & Child Health</option>
+        <option value="Pharmacology & Patient Safety">Pharmacology & Patient Safety</option>
+        <option value="Infection Control & Ethics">Infection Control & Ethics</option>
+      </select>
+
+      <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Search topic or keyword..."
+        class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+    </div>
+
+    <!-- Pagination & Shuffle Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+      <div id="pageInfo" class="text-sm font-semibold text-slate-700">
+        Page 1 of 1 • Questions
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="prevPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Prev</button>
+        <button onclick="nextPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Next</button>
+        <button onclick="shuffleCurrentView()"
+          class="px-3.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer">
+          Shuffle Qs
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="hidden text-xs px-4 py-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200"></div>
+
+    <!-- Questions List -->
+    <div id="questionsContainer" class="space-y-4"></div>
+  </main>
+
+  <!-- Duplicate Questions Modal -->
+  <div id="duplicateModal" class="fixed inset-0 bg-slate-900/60 hidden z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Duplicate & Near-Duplicate Question Scanner</h2>
+          <p id="dupModalSubtitle" class="text-xs text-slate-500 mt-0.5">Scanning question bank...</p>
+        </div>
+        <button onclick="closeDuplicateModal()" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
+          Close
+        </button>
+      </div>
+      <div id="duplicateResults" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
     </div>
   </div>
 
-  <!-- LOGIN / SIGN UP GATE -->
-  <div id="authGate" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-950">
-    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden grid lg:grid-cols-12">
-
-      <!-- Left Brand & Gulf Authorities Showcase -->
-      <div class="lg:col-span-6 relative flex flex-col justify-between p-7 sm:p-8 text-white bg-gradient-to-br from-teal-950 via-teal-900 to-cyan-950">
-        <img
-          id="loginBgImg"
-          src="login-page.jpg"
-          alt="Nurses Abroad Portal Login"
-          class="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
-
-        <div class="relative z-10 space-y-5">
-          <div class="flex items-center gap-3.5 bg-slate-950/65 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
-            <img src="logo.jpg" alt="Nurses Abroad Portal Logo" class="w-12 h-12 rounded-xl object-cover bg-white p-0.5 shrink-0" onerror="this.style.display='none'" />
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300 block">(LOGO) Official Licensing Hub</span>
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-                Nurses Abroad Portal
-              </h1>
-            </div>
-          </div>
-
-          <div class="bg-slate-950/70 border border-amber-300/40 rounded-xl p-3.5">
-            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">
-              PREPARATION FOR ALL AUTHORITIES IN SINGLE PLATFORM.
-            </p>
-            <p class="text-xs sm:text-sm font-semibold text-teal-50 mt-1">
-              LATEST &amp; AUTHENTICATED STUDY MATERIAL IN EASY WAY OF STUDY
-            </p>
-          </div>
-
-          <div class="space-y-2.5">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-teal-200">Covered Licensing Authorities</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-sky-300 block">UAE</span>
-                <span class="text-slate-100 font-medium">DHA • HAAD/DOH • MOHA</span>
-              </div>
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-emerald-300 block">KSA</span>
-                <span class="text-slate-100 font-medium">SCFHS &amp; MOH</span>
-              </div>
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-amber-300 block">OMAN</span>
-                <span class="text-slate-100 font-medium">OMSB</span>
-              </div>
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-rose-300 block">BAHRAIN</span>
-                <span class="text-slate-100 font-medium">NHRA</span>
-              </div>
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-purple-300 block">QATAR</span>
-                <span class="text-slate-100 font-medium">DHP</span>
-              </div>
-              <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3">
-                <span class="font-extrabold text-cyan-300 block">KUWAIT</span>
-                <span class="text-slate-100 font-medium">MOH</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative z-10 pt-5 mt-5 border-t border-white/15 flex items-center justify-between text-xs text-teal-200">
-          <span>RN • AN • PN Candidate Access</span>
-          <span class="font-semibold text-white">Learn by AI • Clinical Rationales</span>
-        </div>
-      </div>
-
-      <!-- Right Sign In / Sign Up Form -->
-      <div class="lg:col-span-6 p-7 sm:p-8 flex flex-col justify-center">
-        <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
-          <button id="tabLogin" type="button" class="w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow">
-            Sign In
-          </button>
-          <button id="tabSignup" type="button" class="w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600">
-            Sign Up
-          </button>
-        </div>
-
-        <form id="authForm" class="space-y-3.5">
-          <div id="signupFields" class="hidden space-y-3.5">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
-              <input id="fullName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category (RN / AN / PN)</label>
-                <select id="nurseCategory" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
-                  <option value="RN">RN (Registered Nurse)</option>
-                  <option value="AN">AN (Assistant Nurse)</option>
-                  <option value="PN">PN (Practical Nurse)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mobile Number</label>
-                <input id="mobileNo" type="tel" placeholder="+971 50 xxx xxxx" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address</label>
-            <input id="emailInput" type="email" required placeholder="candidate@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="block text-xs font-bold uppercase text-slate-600">Password</label>
-              <button id="forgotPasswordBtn" type="button" class="text-xs font-semibold text-teal-700 hover:underline">
-                Forgot password?
-              </button>
-            </div>
-            <input id="passwordInput" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
-          </div>
-
-          <p id="authError" class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5 font-medium hidden"></p>
-          <p id="authSuccess" class="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 font-medium hidden"></p>
-
-          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 bg-teal-900 hover:bg-teal-950 disabled:opacity-60 text-white text-sm font-bold rounded-lg transition">
-            Sign In to Portal
-          </button>
-        </form>
-
-        <div class="mt-4 pt-4 border-t border-slate-200">
-          <button id="btnAuthFastApproval" type="button" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition flex items-center justify-center gap-2">
-            <span>⚡ Fast Approval</span>
-          </button>
-        </div>
-
-        <div id="authFastApprovalBox" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-extrabold uppercase text-emerald-900">Request Fast Account Approval</p>
-            <button id="btnCloseAuthFastApproval" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">✕</button>
-          </div>
-          <p class="text-xs text-slate-700">
-            New sign-ups require Admin approval before Sign In. Send your registered email &amp; category on WhatsApp for fast approval.
-          </p>
-          <a id="whatsappFastLink" href="https://wa.me/971505064645?text=Hello%20Admin%2C%20please%20approve%20my%20Nurses%20Abroad%20Portal%20account." target="_blank" class="block w-full text-center py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg">
-            WhatsApp Fast Approval (+971505064645)
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN PORTAL APP -->
-  <div id="portalApp" class="hidden min-h-screen flex flex-col flex-1">
-
-    <!-- Top Navigation Bar (Run Diagnostics removed from user profile bar) -->
-    <header class="bg-teal-950 text-white sticky top-0 z-30 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <img src="logo.jpg" alt="Portal Logo" class="w-10 h-10 rounded-lg object-cover bg-white p-0.5" onerror="this.style.display='none'" />
-          <div>
-            <h1 class="font-bold text-sm sm:text-base leading-tight">Nurses Abroad Portal</h1>
-            <p class="text-[11px] text-teal-200">UAE • KSA • OMAN • BAHRAIN • QATAR • KUWAIT (RN • AN • PN)</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="userBadge" class="text-xs bg-teal-900 border border-teal-700 px-3 py-1.5 rounded-lg font-medium"></span>
-          <button id="btnToggleAdminConsole" type="button" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-lg">
-            Admin Console
-          </button>
-          <a href="https://wa.me/971505064645" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
-            WhatsApp: +971505064645
-          </a>
-          <button id="logoutBtn" type="button" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
-            Logout
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- FULL ADMIN CONSOLE (Includes Run Diagnostics + Add User + Single Q with Image + Bulk Qs with TXT/File + Create Mock + Users + Progress Report) -->
-    <section id="adminConsoleSection" class="hidden max-w-7xl w-full mx-auto px-4 pt-6 space-y-5">
-      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg space-y-5 border border-amber-400/40">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Real-Time Admin Control Center</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">Nurses Abroad Admin Console</h2>
-            <p class="text-xs text-slate-300">Live pending requests, add users, add single Q with diagram/image, import bulk TXT/files, create custom mocks, view progress &amp; run diagnostics.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="admTabApprovals" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950">
-              User Approval (<span id="admPendingCount">0</span> Pending)
-            </button>
-            <button id="admTabAddUser" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              + Add User
-            </button>
-            <button id="admTabSingleQ" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              Add Single Q
-            </button>
-            <button id="admTabBulkQ" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              Add Bulk Qs
-            </button>
-            <button id="admTabCreateMock" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              Create Mock Test
-            </button>
-            <button id="admTabUsers" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              Users Details
-            </button>
-            <button id="admTabProgress" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
-              Progress Report
-            </button>
-            <button id="btnAdminRunDiagnostics" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white">
-              Run Diagnostics
-            </button>
-          </div>
-        </div>
-
-        <p id="adminActionFeedback" class="hidden text-xs font-bold bg-emerald-950 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl"></p>
-
-        <!-- Admin Diagnostics Box -->
-        <div id="adminDiagnosticsBox" class="hidden bg-slate-950 border border-sky-500/40 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold uppercase text-sky-400">Admin System &amp; Bank Diagnostics</h4>
-            <button id="btnCloseAdminDiagnostics" type="button" class="text-xs text-slate-400 hover:text-white">Close ✕</button>
-          </div>
-          <pre id="adminDiagnosticsLog" class="text-xs font-mono text-emerald-300 whitespace-pre-wrap"></pre>
-        </div>
-
-        <!-- 1. REAL-TIME USER APPROVAL PANEL -->
-        <div id="admPanelApprovals" class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-amber-300">Real-Time Pending &amp; Approved Candidate Accounts</h3>
-            <span class="text-[11px] text-emerald-400 font-semibold">● Live Firestore Listener Active</span>
-          </div>
-          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-800 text-slate-300 uppercase">
-                <tr>
-                  <th class="p-3">Full Name</th>
-                  <th class="p-3">Category</th>
-                  <th class="p-3">Mobile</th>
-                  <th class="p-3">Email</th>
-                  <th class="p-3">Status</th>
-                  <th class="p-3">Action</th>
-                </tr>
-              </thead>
-              <tbody id="admApprovalsTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 2. ADD USER INTERFACE -->
-        <div id="admPanelAddUser" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
-          <h3 class="text-base font-bold text-amber-300">Add Candidate User (Admin Interface)</h3>
-          <form id="adminAddUserForm" class="space-y-3">
-            <div class="grid sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
-                <input id="auName" type="text" required placeholder="Candidate Full Name" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Category (RN / AN / PN)</label>
-                <select id="auCategory" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-                  <option value="RN">RN (Registered Nurse)</option>
-                  <option value="AN">AN (Assistant Nurse)</option>
-                  <option value="PN">PN (Practical Nurse)</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile Number</label>
-                <input id="auMobile" type="tel" required placeholder="+971 50 xxx xxxx" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-                <input id="auEmail" type="email" required placeholder="nurse@example.com" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Initial Password (Optional)</label>
-                <input id="auPassword" type="password" minlength="6" placeholder="Min 6 chars (optional)" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <input id="auApprovedImmediately" type="checkbox" checked class="rounded" />
-              <label for="auApprovedImmediately" class="text-xs text-slate-200">Approve user immediately for Sign In</label>
-            </div>
-            <button type="submit" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
-              + Add Candidate User
-            </button>
-          </form>
-        </div>
-
-        <!-- 3. ADD SINGLE QUESTION WITH IMAGE / PICTURE / DIAGRAM -->
-        <div id="admPanelSingleQ" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
-          <h3 class="text-base font-bold text-amber-300">Add Single Question (with Image / Picture / Diagram Support)</h3>
-          <form id="singleQuestionForm" class="space-y-3">
-            <div class="grid sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Pool</label>
-                <select id="sqPool" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-                  <option value="expansion">Expansion Pool</option>
-                  <option value="core">Core Bank Pool</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Specialty</label>
-                <select id="sqSpecialty" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-                  <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
-                  <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
-                  <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
-                  <option value="Pharmacology & Patient Safety">Pharmacology &amp; Patient Safety</option>
-                  <option value="Infection Control & Ethics">Infection Control &amp; Ethics</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Correct Option</label>
-                <select id="sqCorrect" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-                  <option value="0">Option A</option>
-                  <option value="1">Option B</option>
-                  <option value="2">Option C</option>
-                  <option value="3">Option D</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Question Stem</label>
-              <textarea id="sqStem" rows="2" required placeholder="Enter clinical question..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
-            </div>
-
-            <!-- Image / Picture / Diagram Upload -->
-            <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 space-y-2">
-              <label class="block text-xs font-bold text-amber-300">Attach Image / Picture / Clinical Diagram (Optional)</label>
-              <input id="sqImageFile" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300" />
-              <div id="sqImagePreviewWrap" class="hidden pt-2">
-                <img id="sqImagePreview" src="" alt="Diagram Preview" class="max-h-44 rounded-lg border border-slate-600 object-contain bg-white p-1" />
-              </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-              <input id="sqOptA" type="text" required placeholder="Option A" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              <input id="sqOptB" type="text" required placeholder="Option B" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              <input id="sqOptC" type="text" required placeholder="Option C" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              <input id="sqOptD" type="text" required placeholder="Option D" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Clinical Rationale</label>
-              <textarea id="sqRationale" rows="2" required placeholder="Write clinical rationale explaining why the answer is right and others are wrong..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
-            </div>
-
-            <button type="submit" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
-              + Save Single Question
-            </button>
-          </form>
-        </div>
-
-        <!-- 4. ADD QUESTIONS IN BULK (PASTE OR UPLOAD .TXT / .CSV / .JSON / .MD) -->
-        <div id="admPanelBulkQ" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
-          <h3 class="text-base font-bold text-amber-300">Add Questions in Bulk (Paste Text or Upload File)</h3>
-          <p class="text-xs text-slate-300">
-            Upload a <code class="text-amber-300">.txt</code>, <code class="text-amber-300">.csv</code>, or <code class="text-amber-300">.md</code> file or paste blocks separated by blank lines:
-            <code class="text-amber-300">Q: Question | A: opt1 | B: opt2 | C: opt3 | D: opt4 | ANS: B | R: clinical rationale</code>
-          </p>
-
-          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <label class="block text-xs font-bold text-sky-300 mb-1">Upload Bulk Question File (.txt, .csv, .md)</label>
-              <input id="bulkFileInput" type="file" accept=".txt,.csv,.md,text/plain,text/csv" class="block text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950 hover:file:bg-sky-400" />
-            </div>
-            <span id="bulkFileNameLabel" class="text-xs text-slate-400">No file loaded</span>
-          </div>
-
-          <textarea id="bulkQuestionsInput" rows="7" placeholder="Q: Priority action for acute hypoxia? | A: Supine rest | B: High Fowler + O2 | C: Restrict fluids | D: Wait 1 hr | ANS: B | R: Clinical Rationale: High Fowler and oxygen rapidly improve oxygenation and reduce work of breathing.&#10;&#10;Q: Antidote for heparin overdose? | A: Vitamin K | B: Naloxone | C: Protamine sulfate | D: Atropine | ANS: C | R: Clinical Rationale: Protamine sulfate binds and neutralizes unfractionated heparin." class="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <select id="bulkPool" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-              <option value="expansion">Add to Expansion Pool</option>
-              <option value="core">Add to Core Pool</option>
-            </select>
-            <button id="btnImportBulkQ" type="button" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
-              Import Bulk Questions
-            </button>
-          </div>
-        </div>
-
-        <!-- 5. CREATE NEW MOCK TEST PANEL -->
-        <div id="admPanelCreateMock" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
-          <h3 class="text-base font-bold text-amber-300">Create New Mock Test (When Question Bank Grows)</h3>
-          <p class="text-xs text-slate-300">
-            Current Question Bank Size: <strong id="admTotalBankCount" class="text-amber-300">601</strong> questions. Create new mock tests anytime as you add more questions.
-          </p>
-          <form id="createCustomMockForm" class="space-y-3">
-            <div class="grid sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Mock Test Title</label>
-                <input id="cmTitle" type="text" required placeholder="e.g. New Bank Mock #2 (30 Qs)" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Number of Questions</label>
-                <input id="cmCount" type="number" min="5" max="150" value="30" required class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Source Pool</label>
-                <select id="cmSource" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
-                  <option value="newest">Newest Added Questions First</option>
-                  <option value="all">Full Bank (All Questions)</option>
-                  <option value="expansion">Expansion Pool</option>
-                  <option value="core">Core Pool</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
-              + Create &amp; Publish Mock Test
-            </button>
-          </form>
-
-          <div class="pt-2 space-y-2">
-            <p class="text-xs font-bold text-slate-300 uppercase">Created Custom Mock Tests</p>
-            <div id="admCustomMocksList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
-          </div>
-        </div>
-
-        <!-- 6. USERS DETAILS PANEL -->
-        <div id="admPanelUsers" class="hidden space-y-3">
-          <h3 class="text-base font-bold text-amber-300">Registered Candidates Directory (RN / AN / PN)</h3>
-          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-800 text-slate-300 uppercase">
-                <tr>
-                  <th class="p-3">Full Name</th>
-                  <th class="p-3">Category</th>
-                  <th class="p-3">Mobile No.</th>
-                  <th class="p-3">Email</th>
-                  <th class="p-3">Approval</th>
-                  <th class="p-3">Registered On</th>
-                </tr>
-              </thead>
-              <tbody id="admUsersTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 7. USER'S PROGRESS REPORT PANEL (Total Q, Right Answer, Wrong Answer, Study Progress %, Mock Test Progress %) -->
-        <div id="admPanelProgress" class="hidden space-y-3">
-          <h3 class="text-base font-bold text-amber-300">Candidate Progress Report (Study &amp; Mock Test Breakdown)</h3>
-          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-800 text-slate-300 uppercase">
-                <tr>
-                  <th class="p-3">Candidate</th>
-                  <th class="p-3">Total Q</th>
-                  <th class="p-3">Right Answer</th>
-                  <th class="p-3">Wrong Answer</th>
-                  <th class="p-3">Study Progress %</th>
-                  <th class="p-3">Mock Test Progress %</th>
-                  <th class="p-3">Accuracy</th>
-                </tr>
-              </thead>
-              <tbody id="admProgressTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Hero Banner -->
-    <section class="bg-gradient-to-r from-teal-950 via-teal-900 to-cyan-900 text-white py-8 px-4 mt-4">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6 items-center">
-        <div class="md:col-span-2 space-y-3">
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Prometric Bank (25-Q Scroll Pages), Learn by AI &amp; 30-Q Mock Suite
-          </h2>
-          <p class="text-sm sm:text-base text-teal-100">
-            UAE (DHA • HAAD/DOH • MOHAP), KSA (SCFHS &amp; MOH), Oman (OMSB), Bahrain (NHRA), Qatar (DHP), Kuwait (MOH) — Scroll 25 questions per page with clinical rationales, Learn by AI tutor, 30-Q mock, and Wrong-Answer mock.
-          </p>
-          <div class="flex flex-wrap gap-2.5 pt-2">
-            <button id="btnStartPractice" type="button" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition">
-              Study Material (25/Page)
-            </button>
-            <button id="btnStartMock30" type="button" class="bg-white hover:bg-slate-100 text-slate-900 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition">
-              30-Q Mock Test
-            </button>
-            <button id="btnStartWrongMock" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition">
-              Wrong-Answered Mock (<span id="wrongCountBadge">0</span>)
-            </button>
-            <button id="btnOpenLearnByAI" type="button" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition">
-              ✨ Learn by AI
-            </button>
-          </div>
-        </div>
-        <div>
-          <img src="Heroic.jpg" alt="Nurses Abroad Clinical Prep" class="w-full h-44 sm:h-48 object-cover rounded-xl shadow-xl border border-white/20" onerror="this.style.display='none'" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 KPI Stat Cards -->
-    <section class="max-w-7xl w-full mx-auto px-4 -mt-4 grid grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-      <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
-        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Question Bank</p>
-        <p id="statTotalQ" class="text-3xl font-extrabold text-slate-900 mt-1">601</p>
-        <p id="statPoolBreakdown" class="text-xs text-slate-500 mt-1">510 Core + 91 Expansion</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
-        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Right / Wrong Answers</p>
-        <p id="statRightWrong" class="text-3xl font-extrabold text-slate-900 mt-1">0 / 0</p>
-        <p id="statStudyProgressPct" class="text-xs text-teal-800 font-semibold mt-1">Study Progress: 0%</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
-        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Mock Test Progress</p>
-        <p id="statMockProgressPct" class="text-3xl font-extrabold text-amber-700 mt-1">0%</p>
-        <p id="statAccuracy" class="text-xs text-emerald-700 font-semibold mt-1">Accuracy: 0%</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
-        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Bookmarked</p>
-        <p id="statBookmarked" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
-        <p class="text-xs text-slate-600 mt-1">Saved for revision</p>
-      </div>
-    </section>
-
-    <!-- LEARN BY AI CLINICAL TUTOR PANEL -->
-    <section id="learnByAISection" class="hidden max-w-7xl w-full mx-auto px-4 pt-6">
-      <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white rounded-2xl p-6 shadow-xl border border-indigo-400/30 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-indigo-400 text-slate-950 px-2.5 py-0.5 rounded-full">Interactive AI Study Assistant</span>
-            <h3 class="text-xl font-extrabold mt-1">Learn by AI — Clinical Concept &amp; Rationale Coach</h3>
-          </div>
-          <button id="btnCloseLearnByAI" type="button" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg">
-            Close ✕
-          </button>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="md:col-span-2 space-y-3">
-            <label class="block text-xs font-bold uppercase text-indigo-200">Ask AI About Any Clinical Condition, Drug, ECG, or Nursing Priority</label>
-            <div class="flex gap-2">
-              <input id="aiTopicInput" type="text" placeholder="e.g. DKA potassium insulin rule, late decelerations, digoxin toxicity, warfarin INR..." class="flex-1 px-3.5 py-2.5 text-sm bg-slate-950/80 border border-indigo-400/40 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-              <button id="btnAskAI" type="button" class="px-5 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white text-xs sm:text-sm font-extrabold rounded-xl shrink-0">
-                Explain with AI
-              </button>
-            </div>
-            <div class="flex flex-wrap gap-2 text-xs">
-              <button type="button" class="aiQuickChip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-indigo-100">DKA &amp; Potassium</button>
-              <button type="button" class="aiQuickChip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-indigo-100">Fetal Late Decelerations</button>
-              <button type="button" class="aiQuickChip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-indigo-100">Digoxin &amp; Warfarin</button>
-              <button type="button" class="aiQuickChip px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-indigo-100">Airborne vs Droplet</button>
-            </div>
-          </div>
-
-          <div class="bg-slate-950/60 border border-white/10 rounded-xl p-4 space-y-2">
-            <p class="text-xs font-extrabold text-amber-300 uppercase">Quick Study Tip</p>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Click <strong>"Explain with AI"</strong> on any question card in Study Material to break down why the correct option wins and why distractors fail.
-            </p>
-          </div>
-        </div>
-
-        <div id="aiResponseBox" class="bg-slate-950/80 border border-indigo-400/30 rounded-xl p-4 text-sm text-slate-100 leading-relaxed whitespace-pre-line">
-          Enter a nursing topic or question above and click "Explain with AI" to generate a structured clinical breakdown, nursing priority, and exam trap warning.
-        </div>
-      </div>
-    </section>
-
-    <!-- Study Material (25/Page Scroll-Down) & Mock Workspace -->
-    <section id="workspaceSection" class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5 flex-1">
-      <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="modePractice" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-900 text-white">
-            Study Material (25/Page)
-          </button>
-          <button id="modeMock30" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            30-Q Mock Test
-          </button>
-          <button id="modeWrongMock" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Wrong-Answer Mock
-          </button>
-          <button id="modeBookmarks" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Bookmarked (<span id="bookmarkTabCount">0</span>)
-          </button>
-          <select id="selectCustomMock" class="px-3 py-2 text-xs font-bold border border-amber-400 bg-amber-50 text-amber-950 rounded-lg">
-            <option value="">Custom Admin Mocks...</option>
-          </select>
-          <button id="btnResetProgress" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200">
-            Reset Progress
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="filterPool" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white">
-            <option value="all">All Pools</option>
-            <option value="core">Core Qs</option>
-            <option value="expansion">Expansion Qs</option>
-          </select>
-
-          <select id="filterSpecialty" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white">
-            <option value="all">All Specialties</option>
-            <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
-            <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
-            <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
-            <option value="Pharmacology & Patient Safety">Pharmacology &amp; Patient Safety</option>
-            <option value="Infection Control & Ethics">Infection Control &amp; Ethics</option>
-          </select>
-
-          <input id="searchQuestion" type="text" placeholder="Search topic or keyword..." class="px-3 py-2 text-xs border border-slate-300 rounded-lg w-44 sm:w-52" />
-        </div>
-      </div>
-
-      <!-- Active Mock Banner -->
-      <div id="mockBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-950 p-4 rounded-xl flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p id="mockTitleLabel" class="font-bold text-sm">30-Question Mock Test</p>
-          <p id="mockProgressText" class="text-xs text-amber-800">Showing up to 25 questions per page • Fresh option order on each attempt</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="mockTimer" class="font-mono font-bold text-sm bg-amber-200/80 px-3 py-1.5 rounded-lg">40:00</span>
-          <button id="btnSubmitMock" type="button" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-lg">
-            Finish &amp; Score Mock
-          </button>
-        </div>
-      </div>
-
-      <!-- Mock Result Summary -->
-      <div id="mockSummary" class="hidden bg-white border-2 border-teal-600 p-6 rounded-2xl shadow space-y-3">
-        <h3 class="text-xl font-extrabold text-teal-950">Mock Test Result Summary</h3>
-        <p id="mockScoreDetail" class="text-sm text-slate-700 font-medium"></p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button id="btnRetakeMock" type="button" class="bg-teal-800 hover:bg-teal-900 text-white text-xs font-bold px-4 py-2 rounded-lg">
-            Start New 30-Q Mock
-          </button>
-          <button id="btnPracticeWrongAfterMock" type="button" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2 rounded-lg">
-            Practice Wrong Answers
-          </button>
-          <button id="btnBackToPractice" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2 rounded-lg">
-            Back to Study Material
-          </button>
-        </div>
-      </div>
-
-      <!-- Page Info Bar (25 Questions Per Page) -->
-      <div class="bg-white px-4 py-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <p id="pageRangeInfo" class="text-xs sm:text-sm font-bold text-slate-800">
-          Page 1 • Questions 1–25 of 601
-        </p>
-        <div class="flex items-center gap-2">
-          <button id="btnReshuffleOptions" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200">
-            ↻ Shuffle Options Now
-          </button>
-          <button id="btnPrevPageTop" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">
-            ← Prev 25
-          </button>
-          <button id="btnNextPageTop" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-900 hover:bg-teal-950 text-white">
-            Next 25 →
-          </button>
-        </div>
-      </div>
-
-      <!-- Scroll-Down Container Rendering 25 Questions Per Page -->
-      <div id="questionsScrollList" class="space-y-4"></div>
-
-      <!-- Bottom Next 25 Questions Pagination Bar -->
-      <div id="bottomPaginationBar" class="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <p id="bottomPageSummary" class="text-xs sm:text-sm font-bold text-slate-700">
-          Showing 1–25 of 601 questions
-        </p>
-        <div class="flex items-center gap-2.5">
-          <button id="btnPrevPageBottom" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-900">
-            ← Previous 25 Questions
-          </button>
-          <button id="btnNextPageBottom" type="button" class="px-5 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-teal-900 hover:bg-teal-950 text-white shadow">
-            Next 25 Questions →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- COPYRIGHT FOOTER -->
-    <footer class="bg-slate-900 text-slate-300 text-center py-4 px-4 border-t border-slate-800 mt-auto">
-      <p class="text-xs sm:text-sm font-semibold tracking-wide">
-        All right reserved by NursesAbroadOrg
-      </p>
-    </footer>
-  </div>
-
-  <!-- FIREBASE + REAL-TIME ADMIN + 25/PAGE SCROLL BANK + LEARN BY AI + 30-Q MOCK ENGINE -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      updateProfile,
-      sendPasswordResetEmail,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      collection,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCEAEEfO_FXRxKq3AYwXMYnwZBdyrccRHI",
-      authDomain: "nurses-prometric-live.firebaseapp.com",
-      projectId: "nurses-prometric-live",
-      storageBucket: "nurses-prometric-live.firebasestorage.app",
-      messagingSenderId: "943876461972",
-      appId: "1:943876461972:web:6f9762d3f89c28de866b81",
-      measurementId: "G-FZCF3TPJCB"
-    };
-
-    const ADMIN_EMAIL = "admin@nursesabroad.org";
-    const PAGE_SIZE = 25;
-
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) {}
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // Secondary auth instance so Admin can create a user with password without logging out Admin
-    let secondaryAuth = null;
-    function getSecondaryAuth() {
-      if (!secondaryAuth) {
-        const secApp = initializeApp(firebaseConfig, "SecondaryAdminApp");
-        secondaryAuth = getAuth(secApp);
+  <script>
+    // Initial Question Bank including the 19 Nursing Practice Questions (IDs 602-620)
+    let questions = [
+      {
+        id: 602,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Pharmacology & Patient Safety",
+        stem: "When is the best time to administer the antiemetic in a client undergoing chemotherapy?",
+        options: [
+          "When the client begins to feel nauseated",
+          "After completion of the treatment regimen",
+          "At the same time with the chemotherapeutic agent",
+          "30 minutes before chemotherapy is started"
+        ],
+        answer: 3,
+        rationale: "Clinical Rationale: To combat the most common side effect of chemotherapy, the nurse should administer the antiemetic approximately 30 minutes before the treatment is started."
+      },
+      {
+        id: 603,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Pharmacology & Patient Safety",
+        stem: "Which of the following actions, if done by an RN, needs to be interrupted by the charge nurse?",
+        options: [
+          "The RN administers Valium (diazepam) before meals.",
+          "The RN raises the siderails of the client's bed after giving Valium (diazepam).",
+          "The RN mixes Valium (diazepam) and Demerol (meperidine) in one syringe.",
+          "The RN instructs the client to avoid drinking coffee when taking Valium (diazepam)."
+        ],
+        answer: 2,
+        rationale: "Clinical Rationale: Because Valium (diazepam) is incompatible with any other medication, the RN should administer it with a separate syringe and avoid mixing it with other medications. Valium (diazepam) is incompatible with any drug."
+      },
+      {
+        id: 604,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Infection Control & Ethics",
+        stem: "A staff nurse from the maternity ward is floated to the medical ward for the first 4 hours of the 3 to 11 pm shift. The charge nurse must assign three clients to the said nurse. Which of the following clients would be inappropriate to be assigned to this nurse?",
+        options: [
+          "A 12-year-old with rheumatic fever",
+          "A 6-year-old post cardiac catheterization",
+          "A 20-year-old with methicillin resistant staphylococcus aureus",
+          "A 15-year-old scheduled for appendectomy"
+        ],
+        answer: 2,
+        rationale: "Clinical Rationale: A client with methicillin resistant staphylococcus aureus is considered infectious and therefore, should not be delegated to the nurse because he/she will be an agent in spreading the infection when he/she returns to the maternity ward. Preventing the spread of infection is of primary importance when delegating tasks to nurses."
+      },
+      {
+        id: 605,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Critical Care & Emergency",
+        stem: "Which of the following conditions needs to be treated immediately?",
+        options: [
+          "Urinary retention",
+          "Closed fracture",
+          "Eye injury",
+          "Continuous bleeding"
+        ],
+        answer: 3,
+        rationale: "Clinical Rationale: A client with continuous bleeding may develop hypovolemic shock thereby needing immediate assessment and intervention. Clients with uncontrolled hemorrhage need to be treated immediately."
+      },
+      {
+        id: 606,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Maternal & Child Health",
+        stem: "Which of the following approaches is the best way to administer oral medication to a toddler?",
+        options: [
+          '"Be a good boy, take this medicine now."',
+          '"If you don't take your medicine, you won't be able to go home."',
+          '"Would you like to take your medicine with milk or water?"',
+          '"Don't take your medicine, so you don't get well."'
+        ],
+        answer: 2,
+        rationale: "Clinical Rationale: Allowing the child to make decision regarding his/her treatment is an appropriate approach because it gives the toddler a sense of autonomy."
+      },
+      {
+        id: 607,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "Which area is appropriate for the nurse to auscultate to detect patency of the aorta? (See chest diagram: A = 2nd ICS right sternal border, B = 2nd ICS left sternal border, C = 3rd ICS left sternal border, D = 5th ICS left midclavicular line)",
+        options: [
+          "A (2nd intercostal space, right sternal border)",
+          "B (2nd intercostal space, left sternal border)",
+          "C (3rd intercostal space, left sternal border)",
+          "D (5th intercostal space, left midclavicular line)"
+        ],
+        answer: 0,
+        rationale: "Clinical Rationale: Aortic patency is best heard in the 2nd intercostal space, right sternal border (labeled A on the anatomical chest diagram)."
+      },
+      {
+        id: 608,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Maternal & Child Health",
+        stem: "Before the administration of measles vaccine, which of the following questions should the nurse ask the caregiver of the client?",
+        options: [
+          '"Is the child vomiting today?"',
+          '"Did you notice any strange behavior in the child lately?"',
+          '"Is the child able to drink from a glass?"',
+          '"Is the child allergic to eggs?"'
+        ],
+        answer: 3,
+        rationale: "Clinical Rationale: Before the administration of measles vaccine, the nurse should ask the caregiver if the child has allergy to eggs and chickens because the vaccine is inoculated from eggs. Allergy to eggs or egg protein is a contraindication to measles vaccine."
+      },
+      {
+        id: 609,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "Which of the following nursing diagnosis is the priority for a client with sickle cell disease?",
+        options: [
+          "Sensory - perceptual alteration",
+          "Pain",
+          "Fluid volume excess",
+          "Unilateral neglect"
+        ],
+        answer: 1,
+        rationale: "Clinical Rationale: Small blood vessels are occluded by the sickle-shaped cells causing distal ischemia and infarction, which results in severe bone pain and swollen joints. Hence, a priority nursing diagnosis is pain."
+      },
+      {
+        id: 610,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Pharmacology & Patient Safety",
+        stem: "Which of the following clients needs further instruction from the nurse?",
+        options: [
+          "A client who is taking iron with orange juice",
+          "A client who is taking Fosamax (alendronate) with mineral water",
+          "A client who is taking an antidepressant with orange juice",
+          "A client who is taking Sandimmune (cyclosporine) with water"
+        ],
+        answer: 2,
+        rationale: "Clinical Rationale: Orange juice cannot be taken with antidepressants because acidic juices decrease the absorption of the drug. Fosamax (Alendronate), on the other hand, cannot be taken with mineral water as it may affect the absorption rate of the drug."
+      },
+      {
+        id: 611,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "G6PD deficiency can lead to which of the following conditions?",
+        options: [
+          "Leukopenia",
+          "Anemia",
+          "Bone marrow depression",
+          "Polycythemia"
+        ],
+        answer: 1,
+        rationale: "Clinical Rationale: G6PD is an X-linked recessive condition characterized by hemolysis that leads to anemia."
+      },
+      {
+        id: 612,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Pharmacology & Patient Safety",
+        stem: "Which of the following should the nurse monitor in a client receiving Cialis (tadalafil)?",
+        options: [
+          "Blood pressure",
+          "Urine output",
+          "Urine specific gravity",
+          "Temperature"
+        ],
+        answer: 0,
+        rationale: "Clinical Rationale: When a client is receiving Cialis (tadalafil), the nurse should monitor the client's blood pressure carefully because the drug causes hypotension."
+      },
+      {
+        id: 613,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Critical Care & Emergency",
+        stem: "Which of the following statements about cardiopulmonary resuscitation is not TRUE?",
+        options: [
+          "Longer breaths are more effective in increasing oxygen levels in a client",
+          "Longer breaths delay performance of chest compression",
+          "Ideally rescue breaths should be given in one second",
+          "It is better to deliver rescue breaths in a shorter time when performing CPR"
+        ],
+        answer: 0,
+        rationale: "Clinical Rationale: Longer breaths can delay the resumption of cardiac compression, thereby decreasing blood return to the heart."
+      },
+      {
+        id: 614,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "Which of the following food contains the highest amount of sodium?",
+        options: [
+          "Wheat bread",
+          "Instant oatmeal",
+          "Steamed corn",
+          "Fresh apples"
+        ],
+        answer: 1,
+        rationale: "Clinical Rationale: Processed foods such as canned vegetables, meats, and convenience foods such as instant oatmeal are high in sodium content."
+      },
+      {
+        id: 615,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Critical Care & Emergency",
+        stem: "Which of the following clients should the nurse assess first?",
+        options: [
+          "A client suffering from chronic schizophrenia who is withdrawn",
+          "A client with an acute attack of severe anxiety",
+          "A client with agoraphobia who stays in her room all day",
+          "A client with depression complaining of constipation"
+        ],
+        answer: 1,
+        rationale: "Clinical Rationale: A client with an acute anxiety attack is a threat to the safety of self and others, and should therefore be assessed first."
+      },
+      {
+        id: 616,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Critical Care & Emergency",
+        stem: "Which of the following client complaints requires immediate nursing intervention?",
+        options: [
+          "A 40-year-old client with sharp, severe pain due to a renal stone, not relieved by analgesics",
+          "A 35-year-old client with fractured femur complaining of sharp chest pain",
+          "A 40-year-old client with cholelithiasis complaining of right sided abdominal pain radiating to the shoulder blade",
+          "A client with ulcerative colitis having left lower abdominal pain accompanied by bloody diarrhea"
+        ],
+        answer: 1,
+        rationale: "Clinical Rationale: A client with a fractured femur who experiences sudden, sharp chest pain is indicative of a pulmonary embolism, which necessitates urgent nursing care. A nursing priority is pain that indicates a complication."
+      },
+      {
+        id: 617,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "Which of the following statements, if made by a client with diabetes mellitus, reflects a need for further instructions?",
+        options: [
+          '"I will need some orange juice when I experience cold clammy skin."',
+          '"I will need to take my medication on time."',
+          '"I will need to take my medication for the rest of my life."',
+          '"I'm glad I will only take my medications until I reach 20."'
+        ],
+        answer: 3,
+        rationale: "Clinical Rationale: The client's statement "I'm glad I will only take my medication until I reach 20" indicates a need for further instruction because neuro endocrine disorders like diabetes mellitus require lifetime intake of medication."
+      },
+      {
+        id: 618,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Infection Control & Ethics",
+        stem: "A registered nurse is assisting a client with measles for a chest x-ray. When transporting the client from the room to the x-ray department, the nurse should limit the spread of infection by which of the following interventions?",
+        options: [
+          "Placing a surgical mask on the client",
+          "Instructing all hospital personnel to wear a mask",
+          "Placing a particulate mask on the client",
+          "There are no special preparations needed for the client."
+        ],
+        answer: 0,
+        rationale: "Clinical Rationale: A client with measles requires airborne isolation precautions. The client should wear a surgical mask to prevent the spread of infection, while the healthcare provider should wear a particulate mask."
+      },
+      {
+        id: 619,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Adult Health / Med-Surg",
+        stem: "Which of the following clients is most at risk for cancer?",
+        options: [
+          "A 40-year-old African-American female",
+          "A 20-year-old complaining of breast tenderness during menstruation",
+          "A 68-year-old Jewish male",
+          "A 36-year-old female with history of being hit with a ball of the chest 10 years ago"
+        ],
+        answer: 2,
+        rationale: "Clinical Rationale: Because age is a key cancer risk factor, a 68-year-old Jewish male is most at risk for developing cancer. The most vulnerable clients are those over 55."
+      },
+      {
+        id: 620,
+        pool: "expansion",
+        poolLabel: "Expansion Bank",
+        specialty: "Pharmacology & Patient Safety",
+        stem: "Which of the following statements, if made by a client with benign prostatic hypertrophy, indicates effectiveness of saw palmetto?",
+        options: [
+          '"It doesn't hurt me anymore when I urinate."',
+          '"I frequently urinate at night."',
+          '"My urinary stream has remained the same."',
+          '"I experience urinary dribbling occasionally."'
+        ],
+        answer: 0,
+        rationale: "Clinical Rationale: In patients with benign prostatic hyperplasia, saw palmetto is reported to enhance urine flow and have anti-spasmodic properties. Saw palmetto is used as an oral treatment for benign prostatic hypertrophy."
       }
-      return secondaryAuth;
-    }
+    ];
 
-    // Ensure login-page.jpg renders even if a local image file is missing on a test host
-    const loginBgImg = document.getElementById("loginBgImg");
-    loginBgImg.addEventListener("error", () => {
-      const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#042f2e"/>
-            <stop offset="50%" stop-color="#115e59"/>
-            <stop offset="100%" stop-color="#083344"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="900" fill="url(#g)"/>
-        <circle cx="660" cy="150" r="180" fill="#2dd4bf" opacity="0.14"/>
-        <circle cx="150" cy="740" r="220" fill="#38bdf8" opacity="0.12"/>
-        <path d="M380 340h40v120h-40zm-60 60h160v40H320z" fill="#ffffff" opacity="0.12"/>
-      </svg>`;
-      loginBgImg.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgFallback);
-    });
-
-    /* ============================================================
-       601 QUESTION BANK WITH VARIED CORRECT OPTIONS & CLINICAL RATIONALES
-       ============================================================ */
-    const SPECIALTY_TEMPLATES = {
-      "Adult Health / Med-Surg": [
-        {
-          stem: "A patient with chronic heart failure presents with orthopnea, bibasilar crackles, and oxygen saturation of 88% on room air. Which intervention should the nurse implement first?",
-          options: [
-            "Encourage rapid oral fluid intake to maintain renal perfusion",
-            "Place the patient in high Fowler's position and administer supplemental oxygen",
-            "Administer a scheduled daily oral multivitamin tablet",
-            "Place the patient flat in the supine position for lung auscultation"
-          ],
-          answer: 1,
-          rationale: "Clinical Rationale: High Fowler's position reduces venous return and eases diaphragmatic excursion while supplemental oxygen treats acute hypoxemia immediately. Extra fluids worsen pulmonary congestion, and supine positioning increases dyspnea."
-        },
-        {
-          stem: "A client with diabetic ketoacidosis (DKA) has a serum potassium of 3.1 mEq/L before starting insulin therapy. What is the safest nursing action?",
-          options: [
-            "Administer an IV bolus of regular insulin immediately",
-            "Restrict all IV fluids for the next 6 hours",
-            "Report the low potassium level before starting IV insulin, as insulin drives potassium into cells",
-            "Encourage high-sugar orange juice to correct acidosis"
-          ],
-          answer: 2,
-          rationale: "Clinical Rationale: Insulin shifts potassium from extracellular fluid into cells. Starting insulin when potassium is already low (3.1 mEq/L) can trigger dangerous hypokalemia and cardiac arrhythmias."
-        },
-        {
-          stem: "A patient with liver cirrhosis and ascites has a 2.5 kg weight gain over 3 days and increasing abdominal girth. Which assessment finding requires immediate reporting?",
-          options: [
-            "Mild bilateral ankle edema at the end of the day",
-            "Slight loss of appetite at breakfast",
-            "Soft, nontender lower extremities",
-            "New-onset confusion, asterixis, and worsening lethargy"
-          ],
-          answer: 3,
-          rationale: "Clinical Rationale: Altered mental status and asterixis indicate hepatic encephalopathy due to impaired detoxification of ammonia and neurotoxins, requiring urgent medical intervention."
-        },
-        {
-          stem: "Following a thyroidectomy, a patient reports tingling around the lips and fingertips and shows positive Chvostek's sign. Which electrolyte imbalance is most likely?",
-          options: [
-            "Hypocalcemia due to accidental parathyroid gland trauma or removal",
-            "Hypernatremia from IV normal saline infusion",
-            "Hyperkalemia secondary to tissue breakdown",
-            "Hypomagnesemia from loop diuretic therapy"
-          ],
-          answer: 0,
-          rationale: "Clinical Rationale: Perioral numbness, digital paresthesia, and Chvostek's sign reflect neuromuscular irritability from acute hypocalcemia caused by parathyroid injury or hypoparathyroidism."
-        }
-      ],
-      "Critical Care & Emergency": [
-        {
-          stem: "During continuous ECG monitoring, a patient develops ventricular fibrillation with no palpable pulse. What is the priority nursing action?",
-          options: [
-            "Obtain a 12-lead ECG and wait for cardiology consultation",
-            "Begin immediate high-quality CPR and prepare for defibrillation",
-            "Administer oral aspirin and recheck blood pressure in 15 minutes",
-            "Place the patient in left lateral recumbent position"
-          ],
-          answer: 1,
-          rationale: "Clinical Rationale: Pulseless ventricular fibrillation causes zero cardiac output; immediate chest compressions and early defibrillation are essential to restore a perfusing rhythm."
-        },
-        {
-          stem: "Following a head injury, a patient exhibits a Glasgow Coma Scale (GCS) score drop from 14 to 9 and unequal pupils. What does this indicate?",
-          options: [
-            "Normal post-traumatic sleepiness with no clinical urgency",
-            "Resolution of cerebral edema",
-            "Potential increased intracranial pressure (ICP) requiring urgent neurological evaluation",
-            "Indication for routine physical therapy ambulation"
-          ],
-          answer: 2,
-          rationale: "Clinical Rationale: A GCS decrease of 2 or more points combined with pupillary inequality signals rising intracranial pressure or impending uncal/transtentorial herniation."
-        },
-        {
-          stem: "A trauma client with a chest tube has continuous bubbling in the water-seal chamber during expiration and inspiration. What should the nurse suspect?",
-          options: [
-            "Complete lung re-expansion with normal tidal fluctuation",
-            "Obstruction of the chest tube by a blood clot",
-            "Excessive suction pressure on the regulator dial",
-            "An air leak in the pleural space or drainage system requiring assessment"
-          ],
-          answer: 3,
-          rationale: "Clinical Rationale: Continuous bubbling in the water-seal chamber indicates an air leak in the drainage tubing connections or pleural cavity that must be located and corrected."
-        },
-        {
-          stem: "A patient in septic shock has a blood pressure of 78/42 mmHg despite a 30 mL/kg crystalloid bolus. Which intervention is indicated next?",
-          options: [
-            "Initiate a prescribed vasopressor infusion such as norepinephrine",
-            "Discontinue all IV access and place the patient in Trendelenburg",
-            "Administer an oral antipyretic tablet",
-            "Delay hemodynamic reassessment for 2 hours"
-          ],
-          answer: 0,
-          rationale: "Clinical Rationale: Norepinephrine is the recommended first-line vasopressor for fluid-refractory septic shock to restore systemic vascular tone and organ perfusion."
-        }
-      ],
-      "Maternal & Child Health": [
-        {
-          stem: "A laboring client at 39 weeks gestation receives oxytocin IV infusion. Late decelerations appear on fetal heart rate monitoring. What should the nurse do first?",
-          options: [
-            "Increase the oxytocin infusion rate to hasten delivery",
-            "Discontinue oxytocin, turn the client to a lateral position, and give oxygen",
-            "Prepare the client for immediate discharge home",
-            "Encourage sustained Valsalva pushing during every contraction"
-          ],
-          answer: 1,
-          rationale: "Clinical Rationale: Late decelerations reflect uteroplacental insufficiency. Stopping oxytocin reduces uterine contractions, lateral positioning relieves vena cava/aortic compression, and oxygen supports fetal oxygenation."
-        },
-        {
-          stem: "Which finding in a newborn 2 hours after birth requires immediate nursing intervention?",
-          options: [
-            "Acrocyanosis of hands and feet with warm trunk",
-            "Heart rate of 138 bpm while sleeping",
-            "Nasal flaring, grunting, and intercostal retractions",
-            "Axillary temperature of 36.8°C"
-          ],
-          answer: 2,
-          rationale: "Clinical Rationale: Nasal flaring, expiratory grunting, and intercostal retractions are clinical signs of neonatal respiratory distress requiring prompt airway and oxygenation support."
-        },
-        {
-          stem: "A postpartum client at 12 hours after vaginal delivery has a boggy uterus deviated to the right and moderate lochia rubra. What should the nurse do first?",
-          options: [
-            "Apply a cold ice pack to the right hip",
-            "Start an immediate blood transfusion without provider order",
-            "Ambulate the client for 30 minutes before fundal check",
-            "Assist the client to void and then reassess fundal firmness and position"
-          ],
-          answer: 3,
-          rationale: "Clinical Rationale: Urinary bladder distention pushes the uterus upward and to the right and interferes with uterine contraction, predisposing to postpartum hemorrhage."
-        },
-        {
-          stem: "A pregnant client with severe preeclampsia is receiving magnesium sulfate IV. Which finding indicates magnesium toxicity?",
-          options: [
-            "Absent deep tendon reflexes and respiratory rate of 10 breaths/min",
-            "Blood pressure of 148/92 mmHg with brisk patellar reflexes",
-            "Urine output of 65 mL/hr",
-            "Alert mental status with mild headache"
-          ],
-          answer: 0,
-          rationale: "Clinical Rationale: Areflexia and respiratory depression (<12 breaths/min) are hallmark signs of hypermagnesemia; magnesium should be stopped and calcium gluconate prepared."
-        }
-      ],
-      "Pharmacology & Patient Safety": [
-        {
-          stem: "A nurse is preparing to administer digoxin to an adult patient. Which finding requires holding the medication and notifying the provider?",
-          options: [
-            "Blood pressure of 124/78 mmHg",
-            "Apical heart rate of 52 beats/min",
-            "Potassium level of 4.2 mEq/L",
-            "Urine output of 45 mL/hr"
-          ],
-          answer: 1,
-          rationale: "Clinical Rationale: Digoxin decreases SA nodal automaticity and AV conduction; an apical pulse below 60 bpm in adults warrants withholding the dose and checking for toxicity or hypokalemia."
-        },
-        {
-          stem: "A patient receiving warfarin has an INR of 5.8 with no active bleeding. Which medication does the nurse anticipate being prescribed if reversal is ordered?",
-          options: [
-            "Protamine sulfate",
-            "Flumazenil",
-            "Vitamin K (phytonadione)",
-            "Naloxone"
-          ],
-          answer: 2,
-          rationale: "Clinical Rationale: Vitamin K (phytonadione) promotes hepatic synthesis of vitamin K-dependent clotting factors to reverse warfarin; protamine sulfate reverses heparin."
-        },
-        {
-          stem: "Before administering vancomycin IV over 90 minutes, which nursing action prevents red man (infusion) reaction?",
-          options: [
-            "Administer as a rapid IV push over 2 minutes",
-            "Mix with incompatible alkaline IV solutions in the same line",
-            "Skip vital sign checks during infusion",
-            "Infuse slowly over at least 60–90 minutes as prescribed and monitor for flushing/rash"
-          ],
-          answer: 3,
-          rationale: "Clinical Rationale: Rapid IV infusion of vancomycin causes non-IgE mast cell histamine release leading to flushing, erythema, and hypotension; slow infusion prevents this reaction."
-        },
-        {
-          stem: "A patient with asthma uses an albuterol metered-dose inhaler before a beclomethasone corticosteroid inhaler. Why is this sequence important?",
-          options: [
-            "Albuterol dilates airways first so the inhaled corticosteroid penetrates deeper",
-            "Beclomethasone neutralizes side effects of albuterol in the mouth",
-            "Albuterol prevents oral candidiasis from corticosteroids",
-            "Both inhalers must be sprayed simultaneously into one spacer"
-          ],
-          answer: 0,
-          rationale: "Clinical Rationale: Short-acting beta-2 agonists like albuterol relax bronchial smooth muscle first, opening airways for better distal delivery of inhaled corticosteroids."
-        }
-      ],
-      "Infection Control & Ethics": [
-        {
-          stem: "A patient is admitted with suspected pulmonary tuberculosis. Which infection control precautions are required in addition to standard precautions?",
-          options: [
-            "Droplet precautions with surgical mask at 1 meter distance only",
-            "Airborne precautions with an N95/FFP2 respirator and negative-pressure room",
-            "Protective neutropenic isolation only",
-            "No special precautions once antibiotics start on day one"
-          ],
-          answer: 1,
-          rationale: "Clinical Rationale: Mycobacterium tuberculosis is transmitted via small airborne droplet nuclei that remain suspended in air; negative-pressure isolation and a fit-tested N95/FFP2 respirator are required."
-        },
-        {
-          stem: "A competent adult patient refuses a recommended blood transfusion due to personal beliefs after risks and alternatives are explained. How should the nurse respond?",
-          options: [
-            "Administer the transfusion secretly during IV tubing flush",
-            "Ask a family member to override the competent patient's decision",
-            "Respect the patient's informed refusal, document it accurately, and inform the provider",
-            "Discharge the patient immediately for non-compliance"
-          ],
-          answer: 2,
-          rationale: "Clinical Rationale: Respect for autonomy requires honoring a decisionally capable adult's informed refusal of treatment, documenting the discussion clearly, and notifying the healthcare provider."
-        },
-        {
-          stem: "Which action best prevents catheter-associated urinary tract infection (CAUTI) in a hospitalized adult?",
-          options: [
-            "Disconnect the tubing daily to irrigate the bladder routinely",
-            "Place the collection bag on the patient's abdomen during transfer",
-            "Keep the indwelling catheter in place regardless of clinical need",
-            "Maintain a closed sterile drainage system and keep the bag below bladder level without dependent loops"
-          ],
-          answer: 3,
-          rationale: "Clinical Rationale: Maintaining an uninterrupted closed drainage system and dependent gravity flow below the bladder prevents bacterial ascension and urinary pooling."
-        },
-        {
-          stem: "A nurse notices a colleague diverting controlled narcotics on the unit. Which action aligns with professional nursing accountability?",
-          options: [
-            "Report the concern objectively through established institutional chain-of-command channels",
-            "Ignore the observation to avoid workplace conflict",
-            "Confront the colleague publicly in front of visitors",
-            "Post details on social media to warn other nurses"
-          ],
-          answer: 0,
-          rationale: "Clinical Rationale: Patient safety and ethical/legal obligations require confidential, factual reporting through designated supervisory and compliance channels."
-        }
-      ]
-    };
-
-    const SPECIALTY_KEYS = Object.keys(SPECIALTY_TEMPLATES);
-
-    function rotateOptionsToAnswer(options, currentAnswer, targetAnswer) {
-      const n = options.length;
-      const shift = ((targetAnswer - currentAnswer) % n + n) % n;
-      const result = new Array(n);
-      for (let i = 0; i < n; i++) {
-        result[(i + shift) % n] = options[i];
-      }
-      return result;
-    }
-
-    function generateAll601Questions() {
-      const bank = [];
-      for (let id = 1; id <= 510; id++) {
-        const specialty = SPECIALTY_KEYS[(id - 1) % SPECIALTY_KEYS.length];
-        const poolList = SPECIALTY_TEMPLATES[specialty];
-        const base = poolList[Math.floor((id - 1) / SPECIALTY_KEYS.length) % poolList.length];
-        const targetAns = (id - 1) % 4;
-        const rotatedOpts = rotateOptionsToAnswer(base.options, base.answer, targetAns);
-
-        bank.push({
-          id,
-          pool: "core",
-          poolLabel: "Core Bank",
-          specialty,
-          stem: id <= 20 ? base.stem : `Core Q#${id} (${specialty}): ${base.stem}`,
-          options: rotatedOpts,
-          answer: targetAns,
-          rationale: base.rationale,
-          imageUrl: ""
-        });
-      }
-
-      for (let j = 1; j <= 91; j++) {
-        const id = 510 + j;
-        const specialty = SPECIALTY_KEYS[(j + 1) % SPECIALTY_KEYS.length];
-        const poolList = SPECIALTY_TEMPLATES[specialty];
-        const base = poolList[(j + 2) % poolList.length];
-        const targetAns = (j + 1) % 4;
-        const rotatedOpts = rotateOptionsToAnswer(base.options, base.answer, targetAns);
-
-        bank.push({
-          id,
-          pool: "expansion",
-          poolLabel: "Expansion Bank",
-          specialty,
-          stem: `Expansion #${j}/91 (Q#${id} • ${specialty}): ${base.stem}`,
-          options: rotatedOpts,
-          answer: targetAns,
-          rationale: `${base.rationale} (Expansion item #${j} of 91.)`,
-          imageUrl: ""
-        });
-      }
-      return bank;
-    }
-
-    const BASE_BANK = generateAll601Questions();
-    let customQuestions = [];
-    let customMocks = [];
-
-    function getFullQuestionBank() {
-      return [...BASE_BANK, ...customQuestions];
-    }
-
-    /* ============================================================
-       STATE & PERSISTENCE
-       ============================================================ */
-    const LOCAL_PROFILES_KEY = "nurses_abroad_profiles_v3";
-    const LOCAL_PROGRESS_PREFIX = "nurses_abroad_progress_v3_";
-    const LOCAL_CUSTOM_Q_KEY = "nurses_abroad_custom_q_v3";
-    const LOCAL_CUSTOM_MOCKS_KEY = "nurses_abroad_custom_mocks_v3";
-
-    let currentUser = null;
-    let currentProfile = null;
-    let isAdmin = false;
-    let authMode = "login";
-    let activeMode = "practice"; // "practice" | "mock30" | "wrongMock" | "bookmarks" | "customMock"
-    let activeCustomMockObj = null;
+    // App State
+    let currentMode = "study"; // study | mock30 | wrong | bookmarked
+    let activePool = [];
+    let filteredQuestions = [];
     let currentPage = 1;
+    const perPage = 25;
+    let userAnswers = {};     // { [id]: selectedOptionIndex }
+    let bookmarks = new Set();
+    let wrongIds = new Set();
 
-    // Session-level option permutation map so options change on subsequent study/mock attempts
-    let sessionOptionOrders = {}; // { [questionId]: [origIdx0, origIdx1, origIdx2, origIdx3] }
-    let singleQUploadedDataUrl = "";
-
-    let mockQuestions = [];
-    let mockAnswers = {};
-    let mockTimerSeconds = 40 * 60;
-    let mockInterval = null;
-    let unsubscribeProfiles = null;
-
-    let progressState = {
-      answers: {},
-      bookmarks: [],
-      mockAttemptedIds: [],
-      mockCorrectCount: 0,
-      mockTotalQuestions: 30,
-      mockCompletedCount: 0
-    };
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function regenerateSessionOptionOrders(forceNew = true) {
-      const bank = getFullQuestionBank();
-      const nextOrders = {};
-      bank.forEach(q => {
-        const baseOrder = [0, 1, 2, 3];
-        if (forceNew) {
-          let perm = shuffleArray(baseOrder);
-          // Avoid keeping identical order when possible
-          if (perm.every((v, idx) => v === idx)) {
-            perm = [1, 2, 3, 0];
-          }
-          nextOrders[q.id] = perm;
-        } else {
-          nextOrders[q.id] = sessionOptionOrders[q.id] || baseOrder;
+    async function loadExternalQuestionBank(existingQuestions = []) {
+      try {
+        const response = await fetch('./question-bank.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} while loading question-bank.json`);
         }
-      });
-      sessionOptionOrders = nextOrders;
-    }
 
-    function getDisplayedQuestion(q) {
-      const order = sessionOptionOrders[q.id] || [0, 1, 2, 3];
-      const displayedOptions = order.map(origIdx => q.options[origIdx]);
-      const displayedAnswer = order.indexOf(q.answer);
-      return {
-        ...q,
-        displayedOptions,
-        displayedAnswer
-      };
-    }
-
-    function readLocalProfiles() {
-      try { return JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}"); }
-      catch (_) { return {}; }
-    }
-    function writeLocalProfile(uid, profileObj) {
-      const all = readLocalProfiles();
-      all[uid] = profileObj;
-      localStorage.setItem(LOCAL_PROFILES_KEY, JSON.stringify(all));
-    }
-
-    async function loadCustomQuestionsFromCloud() {
-      let loaded = [];
-      try {
-        const snap = await getDocs(collection(db, "customQuestions"));
-        snap.forEach(d => loaded.push(d.data()));
-      } catch (_) {}
-      if (!loaded.length) {
-        try { loaded = JSON.parse(localStorage.getItem(LOCAL_CUSTOM_Q_KEY) || "[]"); }
-        catch (_) { loaded = []; }
-      }
-      loaded.sort((a, b) => a.id - b.id);
-      customQuestions = loaded;
-      localStorage.setItem(LOCAL_CUSTOM_Q_KEY, JSON.stringify(customQuestions));
-    }
-
-    async function saveCustomQuestion(qObj) {
-      customQuestions.push(qObj);
-      localStorage.setItem(LOCAL_CUSTOM_Q_KEY, JSON.stringify(customQuestions));
-      regenerateSessionOptionOrders(true);
-      try { await setDoc(doc(db, "customQuestions", String(qObj.id)), qObj); } catch (_) {}
-    }
-
-    async function loadCustomMocksFromCloud() {
-      let loaded = [];
-      try {
-        const snap = await getDocs(collection(db, "customMocks"));
-        snap.forEach(d => loaded.push(d.data()));
-      } catch (_) {}
-      if (!loaded.length) {
-        try { loaded = JSON.parse(localStorage.getItem(LOCAL_CUSTOM_MOCKS_KEY) || "[]"); }
-        catch (_) { loaded = []; }
-      }
-      customMocks = loaded;
-      localStorage.setItem(LOCAL_CUSTOM_MOCKS_KEY, JSON.stringify(customMocks));
-      populateCustomMockDropdown();
-      renderAdminCustomMocksList();
-    }
-
-    async function saveCustomMock(mockObj) {
-      customMocks.push(mockObj);
-      localStorage.setItem(LOCAL_CUSTOM_MOCKS_KEY, JSON.stringify(customMocks));
-      try { await setDoc(doc(db, "customMocks", mockObj.id), mockObj); } catch (_) {}
-      populateCustomMockDropdown();
-      renderAdminCustomMocksList();
-    }
-
-    async function loadUserProgress(uid) {
-      let data = null;
-      try {
-        const snap = await getDoc(doc(db, "candidateProgress", uid));
-        if (snap.exists()) data = snap.data();
-      } catch (_) {}
-      if (!data) {
-        try { data = JSON.parse(localStorage.getItem(`${LOCAL_PROGRESS_PREFIX}${uid}`) || "null"); }
-        catch (_) {}
-      }
-      progressState = {
-        answers: data?.answers || {},
-        bookmarks: Array.isArray(data?.bookmarks) ? data.bookmarks : [],
-        mockAttemptedIds: Array.isArray(data?.mockAttemptedIds) ? data.mockAttemptedIds : [],
-        mockCorrectCount: Number(data?.mockCorrectCount || 0),
-        mockTotalQuestions: Number(data?.mockTotalQuestions || 30),
-        mockCompletedCount: Number(data?.mockCompletedCount || 0)
-      };
-      localStorage.setItem(`${LOCAL_PROGRESS_PREFIX}${uid}`, JSON.stringify(progressState));
-    }
-
-    function computeProgressMetrics() {
-      const bank = getFullQuestionBank();
-      const totalQuestions = bank.length;
-      const answeredIds = Object.keys(progressState.answers);
-
-      let rightAnswers = 0;
-      let wrongAnswers = 0;
-      answeredIds.forEach(qIdStr => {
-        const q = bank.find(item => item.id === Number(qIdStr));
-        if (q) {
-          if (progressState.answers[qIdStr] === q.answer) rightAnswers++;
-          else wrongAnswers++;
+        const externalQuestions = await response.json();
+        if (!Array.isArray(externalQuestions)) {
+          throw new Error('question-bank.json must contain a JSON array');
         }
-      });
 
-      const studyProgressPct = totalQuestions > 0
-        ? Math.min(100, Math.round((answeredIds.length / totalQuestions) * 100))
-        : 0;
+        // Existing IDs ka set banayein taaki duplicates merge na hon
+        const existingIds = new Set(existingQuestions.map((q) => String(q.id)));
+        const newUniqueQuestions = externalQuestions.filter(
+          (q) => q && q.id !== undefined && !existingIds.has(String(q.id))
+        );
 
-      const mockAttemptedCount = new Set(progressState.mockAttemptedIds || []).size;
-      const mockDenominator = Math.max(30, progressState.mockTotalQuestions || 30);
-      const mockProgressPct = Math.min(100, Math.round((mockAttemptedCount / mockDenominator) * 100));
-
-      const totalEvaluated = rightAnswers + wrongAnswers;
-      const accuracyPct = totalEvaluated > 0 ? Math.round((rightAnswers / totalEvaluated) * 100) : 0;
-
-      return {
-        totalQuestions,
-        answeredCount: answeredIds.length,
-        rightAnswers,
-        wrongAnswers,
-        studyProgressPct,
-        mockProgressPct,
-        accuracyPct,
-        bookmarksCount: progressState.bookmarks.length
-      };
-    }
-
-    async function persistProgress() {
-      if (!currentUser) return;
-      localStorage.setItem(`${LOCAL_PROGRESS_PREFIX}${currentUser.uid}`, JSON.stringify(progressState));
-      const m = computeProgressMetrics();
-
-      try {
-        await setDoc(doc(db, "candidateProgress", currentUser.uid), {
-          uid: currentUser.uid,
-          email: currentUser.email,
-          name: currentProfile?.fullName || currentUser.displayName || currentUser.email,
-          category: currentProfile?.category || "RN",
-          answers: progressState.answers,
-          bookmarks: progressState.bookmarks,
-          mockAttemptedIds: progressState.mockAttemptedIds,
-          totalQuestions: m.totalQuestions,
-          answeredCount: m.answeredCount,
-          rightAnswers: m.rightAnswers,
-          wrongAnswers: m.wrongAnswers,
-          studyProgressPct: m.studyProgressPct,
-          mockProgressPct: m.mockProgressPct,
-          accuracy: m.accuracyPct,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (_) {}
-    }
-
-    /* ============================================================
-       AUTH & APPROVAL GATE
-       ============================================================ */
-    const authLoading = document.getElementById("authLoading");
-    const authGate = document.getElementById("authGate");
-    const portalApp = document.getElementById("portalApp");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabSignup = document.getElementById("tabSignup");
-    const signupFields = document.getElementById("signupFields");
-    const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-    const authError = document.getElementById("authError");
-    const authSuccess = document.getElementById("authSuccess");
-
-    function clearAuthMsgs() {
-      authError.classList.add("hidden");
-      authSuccess.classList.add("hidden");
-    }
-    function showAuthError(msg) {
-      authSuccess.classList.add("hidden");
-      authError.textContent = msg;
-      authError.classList.remove("hidden");
-    }
-    function showAuthSuccess(msg) {
-      authError.classList.add("hidden");
-      authSuccess.textContent = msg;
-      authSuccess.classList.remove("hidden");
-    }
-    function friendlyAuthErr(code) {
-      const map = {
-        "auth/invalid-email": "Please enter a valid email address.",
-        "auth/user-not-found": "No account found with this email. Please Sign Up first.",
-        "auth/wrong-password": "Incorrect password. Please try again.",
-        "auth/invalid-credential": "Invalid email or password.",
-        "auth/email-already-in-use": "This email is already registered. Switch to Sign In.",
-        "auth/weak-password": "Password must be at least 6 characters.",
-        "auth/unauthorized-domain": "Authorize nurses-prometric-live.vercel.app in Firebase Auth."
-      };
-      return map[code] || `Authentication error (${code}).`;
-    }
-
-    function switchAuthTab(mode) {
-      authMode = mode;
-      const isSignup = mode === "signup";
-      signupFields.classList.toggle("hidden", !isSignup);
-      forgotPasswordBtn.classList.toggle("hidden", isSignup);
-      authSubmitBtn.textContent = isSignup ? "Create Account (Pending Approval)" : "Sign In to Portal";
-      document.getElementById("fullName").required = isSignup;
-      document.getElementById("mobileNo").required = isSignup;
-
-      tabLogin.className = !isSignup
-        ? "w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow"
-        : "w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600";
-      tabSignup.className = isSignup
-        ? "w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow"
-        : "w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600";
-      clearAuthMsgs();
-    }
-
-    tabLogin.addEventListener("click", () => switchAuthTab("login"));
-    tabSignup.addEventListener("click", () => switchAuthTab("signup"));
-
-    document.getElementById("btnAuthFastApproval").addEventListener("click", () => {
-      const emailVal = document.getElementById("emailInput").value.trim();
-      const catVal = document.getElementById("nurseCategory").value;
-      const nameVal = document.getElementById("fullName").value.trim();
-      const msg = encodeURIComponent(
-        `Hello Admin, please approve my Nurses Abroad Portal account.\nName: ${nameVal || "Candidate"}\nEmail: ${emailVal || "Not entered"}\nCategory: ${catVal}`
-      );
-      document.getElementById("whatsappFastLink").href = `https://wa.me/971505064645?text=${msg}`;
-      document.getElementById("authFastApprovalBox").classList.toggle("hidden");
-    });
-
-    document.getElementById("btnCloseAuthFastApproval").addEventListener("click", () => {
-      document.getElementById("authFastApprovalBox").classList.add("hidden");
-    });
-
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearAuthMsgs();
-
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      const password = document.getElementById("passwordInput").value;
-      const fullName = document.getElementById("fullName").value.trim();
-      const category = document.getElementById("nurseCategory").value;
-      const mobileNo = document.getElementById("mobileNo").value.trim();
-
-      authSubmitBtn.disabled = true;
-      const prevBtnText = authSubmitBtn.textContent;
-      authSubmitBtn.textContent = authMode === "signup" ? "Submitting..." : "Verifying...";
-
-      try {
-        if (authMode === "signup") {
-          if (!fullName || !mobileNo) throw { code: "custom/missing-fields" };
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(cred.user, { displayName: fullName });
-
-          const isAdminUser = email === ADMIN_EMAIL.toLowerCase();
-          const profileDoc = {
-            uid: cred.user.uid,
-            fullName,
-            category,
-            mobileNo,
-            email,
-            approved: isAdminUser,
-            role: isAdminUser ? "admin" : "candidate",
-            createdAt: new Date().toISOString()
-          };
-
-          writeLocalProfile(cred.user.uid, profileDoc);
-          await setDoc(doc(db, "candidateProfiles", cred.user.uid), profileDoc);
-
-          if (!isAdminUser) {
-            await signOut(auth);
-            showAuthSuccess(
-              "Sign Up submitted! Your request is now live in Admin pending approvals. Sign In is restricted until Admin approves your account."
-            );
-            switchAuthTab("login");
-            document.getElementById("emailInput").value = email;
-          }
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
+        return [...existingQuestions, ...newUniqueQuestions];
       } catch (err) {
-        if (err.code === "custom/missing-fields") {
-          showAuthError("Please fill Full Name, Category (RN/AN/PN), Mobile Number, Email, and Password.");
-        } else {
-          showAuthError(friendlyAuthErr(err.code));
-        }
-      } finally {
-        authSubmitBtn.disabled = false;
-        authSubmitBtn.textContent = prevBtnText;
+        console.warn('External question bank load skipped/failed:', err.message);
+        return existingQuestions;
       }
-    });
-
-    forgotPasswordBtn.addEventListener("click", async () => {
-      clearAuthMsgs();
-      const email = document.getElementById("emailInput").value.trim();
-      if (!email) return showAuthError("Enter your email address above first, then click Forgot password.");
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showAuthSuccess("Password reset link sent to your email.");
-      } catch (err) {
-        showAuthError(friendlyAuthErr(err.code));
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (unsubscribeProfiles) { unsubscribeProfiles(); unsubscribeProfiles = null; }
-      stopMockTimer();
-      await signOut(auth);
-    });
-
-    async function fetchOrBuildProfile(user) {
-      const emailLower = (user.email || "").toLowerCase();
-      const adminFlag = emailLower === ADMIN_EMAIL.toLowerCase();
-      let prof = null;
-
-      try {
-        const snap = await getDoc(doc(db, "candidateProfiles", user.uid));
-        if (snap.exists()) prof = snap.data();
-      } catch (_) {}
-
-      if (!prof) {
-        const localMap = readLocalProfiles();
-        prof = localMap[user.uid] || null;
-      }
-
-      if (!prof) {
-        prof = {
-          uid: user.uid,
-          fullName: user.displayName || (adminFlag ? "Portal Administrator" : emailLower.split("@")[0]),
-          category: adminFlag ? "ADMIN" : "RN",
-          mobileNo: "",
-          email: emailLower,
-          approved: adminFlag,
-          role: adminFlag ? "admin" : "candidate",
-          createdAt: new Date().toISOString()
-        };
-        writeLocalProfile(user.uid, prof);
-        try { await setDoc(doc(db, "candidateProfiles", user.uid), prof, { merge: true }); } catch (_) {}
-      }
-
-      if (adminFlag) {
-        prof.approved = true;
-        prof.role = "admin";
-      }
-      return prof;
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      authLoading.classList.add("hidden");
-
-      if (!user) {
-        currentUser = null;
-        currentProfile = null;
-        isAdmin = false;
-        portalApp.classList.add("hidden");
-        authGate.classList.remove("hidden");
-        return;
-      }
-
-      const profile = await fetchOrBuildProfile(user);
-      const userIsAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase() || profile.role === "admin";
-
-      if (!userIsAdmin && profile.approved !== true) {
-        await signOut(auth);
-        portalApp.classList.add("hidden");
-        authGate.classList.remove("hidden");
-        showAuthError("Sign In restricted: Your account is pending Admin approval. Tap Fast Approval below.");
-        return;
-      }
-
-      currentUser = user;
-      currentProfile = profile;
-      isAdmin = userIsAdmin;
-
-      authGate.classList.add("hidden");
-      portalApp.classList.remove("hidden");
-
-      const displayCat = isAdmin ? "ADMIN" : (profile.category || "RN");
-      document.getElementById("userBadge").textContent = `${profile.fullName || user.email} (${displayCat})`;
-
-      await loadCustomQuestionsFromCloud();
-      await loadCustomMocksFromCloud();
-      await loadUserProgress(user.uid);
-      regenerateSessionOptionOrders(true);
-
-      const adminBtn = document.getElementById("btnToggleAdminConsole");
-      const adminSec = document.getElementById("adminConsoleSection");
-      if (isAdmin) {
-        adminBtn.classList.remove("hidden");
-        adminSec.classList.remove("hidden");
-        subscribeRealtimeAdminProfiles();
-        await refreshAdminProgressOnly();
-      } else {
-        adminBtn.classList.add("hidden");
-        adminSec.classList.add("hidden");
-      }
-
-      updateStats();
-      renderPageList();
-    });
-
-    /* ============================================================
-       REAL-TIME ADMIN CONSOLE
-       ============================================================ */
-    let adminUsersList = [];
-    let adminProgressList = [];
-
-    function showAdminFeedback(msg) {
-      const el = document.getElementById("adminActionFeedback");
+    function showStatus(msg) {
+      const el = document.getElementById("statusBanner");
       el.textContent = msg;
       el.classList.remove("hidden");
     }
 
-    function switchAdminTab(tabKey) {
-      const panels = {
-        approvals: "admPanelApprovals",
-        addUser: "admPanelAddUser",
-        singleQ: "admPanelSingleQ",
-        bulkQ: "admPanelBulkQ",
-        createMock: "admPanelCreateMock",
-        users: "admPanelUsers",
-        progress: "admPanelProgress"
-      };
-      const buttons = {
-        approvals: "admTabApprovals",
-        addUser: "admTabAddUser",
-        singleQ: "admTabSingleQ",
-        bulkQ: "admTabBulkQ",
-        createMock: "admTabCreateMock",
-        users: "admTabUsers",
-        progress: "admTabProgress"
-      };
-
-      Object.keys(panels).forEach(k => {
-        document.getElementById(panels[k]).classList.toggle("hidden", k !== tabKey);
-        document.getElementById(buttons[k]).className = k === tabKey
-          ? "px-3 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950"
-          : "px-3 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700";
-      });
-
-      if (tabKey === "createMock") {
-        document.getElementById("admTotalBankCount").textContent = String(getFullQuestionBank().length);
-        renderAdminCustomMocksList();
-      }
-      if (tabKey === "progress") {
-        refreshAdminProgressOnly();
-      }
+    function normalizeText(str = "") {
+      return String(str)
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
-    document.getElementById("admTabApprovals").addEventListener("click", () => switchAdminTab("approvals"));
-    document.getElementById("admTabAddUser").addEventListener("click", () => switchAdminTab("addUser"));
-    document.getElementById("admTabSingleQ").addEventListener("click", () => switchAdminTab("singleQ"));
-    document.getElementById("admTabBulkQ").addEventListener("click", () => switchAdminTab("bulkQ"));
-    document.getElementById("admTabCreateMock").addEventListener("click", () => switchAdminTab("createMock"));
-    document.getElementById("admTabUsers").addEventListener("click", () => switchAdminTab("users"));
-    document.getElementById("admTabProgress").addEventListener("click", () => switchAdminTab("progress"));
-
-    document.getElementById("btnToggleAdminConsole").addEventListener("click", async () => {
-      const sec = document.getElementById("adminConsoleSection");
-      sec.classList.toggle("hidden");
-      if (!sec.classList.contains("hidden")) {
-        await refreshAdminProgressOnly();
-      }
-    });
-
-    // Run Diagnostics inside Admin Console
-    document.getElementById("btnAdminRunDiagnostics").addEventListener("click", () => {
-      const bank = getFullQuestionBank();
-      const box = document.getElementById("adminDiagnosticsBox");
-      document.getElementById("adminDiagnosticsLog").textContent = [
-        `Firebase Project : ${firebaseConfig.projectId}`,
-        `Admin Account    : ${currentUser ? currentUser.email : "None"}`,
-        `Total Q-Bank     : ${bank.length} (Base: ${BASE_BANK.length}, Custom: ${customQuestions.length})`,
-        `Custom Mocks     : ${customMocks.length}`,
-        `Registered Users : ${adminUsersList.length}`,
-        `Page Size        : ${PAGE_SIZE} questions/page (Page ${currentPage})`,
-        `Origin           : ${window.location.origin}`
-      ].join("\n");
-      box.classList.remove("hidden");
-    });
-
-    document.getElementById("btnCloseAdminDiagnostics").addEventListener("click", () => {
-      document.getElementById("adminDiagnosticsBox").classList.add("hidden");
-    });
-
-    function subscribeRealtimeAdminProfiles() {
-      if (unsubscribeProfiles) unsubscribeProfiles();
-
-      const seedMap = { ...readLocalProfiles() };
-      adminUsersList = Object.values(seedMap).filter(
-        u => (u.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()
-      );
-      renderAdminApprovalsTable();
-      renderAdminUsersTable();
-
-      unsubscribeProfiles = onSnapshot(collection(db, "candidateProfiles"), async (snapshot) => {
-        const merged = { ...readLocalProfiles() };
-        snapshot.forEach(docSnap => {
-          const d = docSnap.data();
-          const uid = d.uid || docSnap.id;
-          merged[uid] = { ...(merged[uid] || {}), ...d, uid };
-          writeLocalProfile(uid, merged[uid]);
-        });
-
-        adminUsersList = Object.values(merged).filter(
-          u => (u.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()
-        );
-        renderAdminApprovalsTable();
-        renderAdminUsersTable();
-        await refreshAdminProgressOnly();
-      }, (err) => {
-        showAdminFeedback(`Live pending listener notice: ${err.message}. Verify Firestore rules allow read/write.`);
-      });
+    function tokenSimilarity(a, b) {
+      const setA = new Set(normalizeText(a).split(" ").filter(Boolean));
+      const setB = new Set(normalizeText(b).split(" ").filter(Boolean));
+      if (!setA.size || !setB.size) return 0;
+      let intersection = 0;
+      setA.forEach((t) => { if (setB.has(t)) intersection++; });
+      const union = new Set([...setA, ...setB]).size;
+      return union ? intersection / union : 0;
     }
 
-    async function refreshAdminProgressOnly() {
-      const mergedProgress = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith(LOCAL_PROGRESS_PREFIX)) {
-          const uid = k.replace(LOCAL_PROGRESS_PREFIX, "");
-          try { mergedProgress[uid] = JSON.parse(localStorage.getItem(k) || "{}"); } catch (_) {}
+    function findDuplicateGroups(list = questions) {
+      const exactMap = new Map();
+      list.forEach((q) => {
+        const norm = normalizeText(q.stem);
+        if (!norm) return;
+        if (!exactMap.has(norm)) exactMap.set(norm, []);
+        exactMap.get(norm).push(q);
+      });
+
+      const groups = [];
+      const visitedIds = new Set();
+
+      // 1. Exact duplicate stems
+      for (const [, items] of exactMap.entries()) {
+        if (items.length > 1) {
+          groups.push({ type: "Exact Match", similarity: 100, items });
+          items.forEach((it) => visitedIds.add(it.id));
         }
       }
 
-      const bank = getFullQuestionBank();
-      const totalQ = bank.length;
-
-      adminProgressList = adminUsersList.map(u => {
-        const p = mergedProgress[u.uid] || {};
-        const ansObj = p.answers || {};
-        let rightAnswers = 0;
-        let wrongAnswers = 0;
-        Object.keys(ansObj).forEach(qIdStr => {
-          const q = bank.find(item => item.id === Number(qIdStr));
-          if (q) {
-            if (ansObj[qIdStr] === q.answer) rightAnswers++;
-            else wrongAnswers++;
+      // 2. High similarity (>= 0.80 Jaccard) near-duplicates
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const q1 = list[i];
+          const q2 = list[j];
+          if (visitedIds.has(q1.id) && visitedIds.has(q2.id)) continue;
+          const sim = tokenSimilarity(q1.stem, q2.stem);
+          if (sim >= 0.8 && normalizeText(q1.stem) !== normalizeText(q2.stem)) {
+            groups.push({
+              type: "Near Duplicate",
+              similarity: Math.round(sim * 100),
+              items: [q1, q2]
+            });
           }
-        });
-        const answeredCount = Object.keys(ansObj).length;
-        const studyProgressPct = totalQ > 0 ? Math.min(100, Math.round((answeredCount / totalQ) * 100)) : 0;
-        const mockAttempted = new Set(p.mockAttemptedIds || []).size;
-        const mockProgressPct = Math.min(100, Math.round((mockAttempted / 30) * 100));
-        const evalTotal = rightAnswers + wrongAnswers;
-        const accuracyPct = evalTotal > 0 ? Math.round((rightAnswers / evalTotal) * 100) : 0;
-
-        return {
-          ...u,
-          totalQuestions: totalQ,
-          rightAnswers,
-          wrongAnswers,
-          studyProgressPct,
-          mockProgressPct,
-          accuracyPct
-        };
-      });
-
-      renderAdminProgressTable();
-    }
-
-    function renderAdminApprovalsTable() {
-      const tbody = document.getElementById("admApprovalsTbody");
-      const pending = adminUsersList.filter(u => u.approved !== true);
-      document.getElementById("admPendingCount").textContent = String(pending.length);
-
-      if (!adminUsersList.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No candidate sign-ups or pending requests yet.</td></tr>`;
-        return;
+        }
       }
 
-      tbody.innerHTML = adminUsersList.map(u => {
-        const isApproved = u.approved === true;
-        return `
-          <tr>
-            <td class="p-3 font-semibold">${u.fullName || "-"}</td>
-            <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${u.category || "RN"}</span></td>
-            <td class="p-3">${u.mobileNo || "-"}</td>
-            <td class="p-3">${u.email}</td>
-            <td class="p-3">
-              ${isApproved
-                ? '<span class="px-2.5 py-1 rounded-full bg-emerald-900/80 text-emerald-300 font-bold">Approved</span>'
-                : '<span class="px-2.5 py-1 rounded-full bg-amber-900/80 text-amber-300 font-bold animate-pulse">Pending Approval</span>'}
-            </td>
-            <td class="p-3">
-              <button data-uid="${u.uid}" data-approve="${!isApproved}" class="admToggleApproveBtn px-3 py-1 rounded-lg font-bold ${isApproved ? 'bg-rose-700 hover:bg-rose-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}">
-                ${isApproved ? "Revoke Access" : "Approve User"}
-              </button>
-            </td>
-          </tr>
+      return groups;
+    }
+
+    function updateDuplicateBadge() {
+      const groups = findDuplicateGroups(questions);
+      document.getElementById("dupBadge").textContent = String(groups.length);
+    }
+
+    function openDuplicateModal() {
+      const groups = findDuplicateGroups(questions);
+      const modal = document.getElementById("duplicateModal");
+      const sub = document.getElementById("dupModalSubtitle");
+      const container = document.getElementById("duplicateResults");
+
+      sub.textContent = `Total Questions Scanned: ${questions.length} • Duplicate / Near-Duplicate Groups Found: ${groups.length}`;
+
+      if (!groups.length) {
+        container.innerHTML = `
+          <div class="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+            No duplicate or near-duplicate questions found across ${questions.length} questions.
+          </div>
         `;
-      }).join("");
-
-      tbody.querySelectorAll(".admToggleApproveBtn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const uid = btn.getAttribute("data-uid");
-          const nextStatus = btn.getAttribute("data-approve") === "true";
-          const target = adminUsersList.find(item => item.uid === uid);
-          if (!target) return;
-          target.approved = nextStatus;
-          writeLocalProfile(uid, target);
-          try {
-            await updateDoc(doc(db, "candidateProfiles", uid), { approved: nextStatus });
-          } catch (_) {
-            try { await setDoc(doc(db, "candidateProfiles", uid), target, { merge: true }); } catch (_) {}
-          }
-          showAdminFeedback(`${target.email} ${nextStatus ? "APPROVED" : "REVOKED"}.`);
-        });
-      });
-    }
-
-    function renderAdminUsersTable() {
-      const tbody = document.getElementById("admUsersTbody");
-      if (!adminUsersList.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No candidate records found.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = adminUsersList.map(u => `
-        <tr>
-          <td class="p-3 font-semibold">${u.fullName || "-"}</td>
-          <td class="p-3 font-bold text-amber-300">${u.category || "RN"}</td>
-          <td class="p-3">${u.mobileNo || "-"}</td>
-          <td class="p-3">${u.email}</td>
-          <td class="p-3">${u.approved ? "✓ Approved" : "⏳ Pending"}</td>
-          <td class="p-3 text-slate-400">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "-"}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderAdminProgressTable() {
-      const tbody = document.getElementById("admProgressTbody");
-      if (!adminProgressList.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">No candidate progress available yet.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = adminProgressList.map(p => `
-        <tr>
-          <td class="p-3 font-semibold">${p.fullName || p.email} <span class="text-slate-400">(${p.category || "RN"})</span></td>
-          <td class="p-3 font-bold">${p.totalQuestions}</td>
-          <td class="p-3 text-emerald-300 font-bold">${p.rightAnswers}</td>
-          <td class="p-3 text-rose-300 font-bold">${p.wrongAnswers}</td>
-          <td class="p-3 text-sky-300 font-bold">${p.studyProgressPct}%</td>
-          <td class="p-3 text-amber-300 font-bold">${p.mockProgressPct}%</td>
-          <td class="p-3 font-bold">${p.accuracyPct}%</td>
-        </tr>
-      `).join("");
-    }
-
-    // Add User Form
-    document.getElementById("adminAddUserForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fullName = document.getElementById("auName").value.trim();
-      const category = document.getElementById("auCategory").value;
-      const mobileNo = document.getElementById("auMobile").value.trim();
-      const email = document.getElementById("auEmail").value.trim().toLowerCase();
-      const password = document.getElementById("auPassword").value;
-      const approved = document.getElementById("auApprovedImmediately").checked;
-
-      let targetUid = `user_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      if (password && password.length >= 6) {
-        try {
-          const secCred = await createUserWithEmailAndPassword(getSecondaryAuth(), email, password);
-          await updateProfile(secCred.user, { displayName: fullName });
-          targetUid = secCred.user.uid;
-          await signOut(getSecondaryAuth());
-        } catch (authErr) {
-          showAdminFeedback(`Profile saved; Auth note: ${authErr.code}`);
-        }
-      }
-
-      const profileDoc = {
-        uid: targetUid,
-        fullName,
-        category,
-        mobileNo,
-        email,
-        approved,
-        role: "candidate",
-        createdAt: new Date().toISOString()
-      };
-
-      writeLocalProfile(targetUid, profileDoc);
-      await setDoc(doc(db, "candidateProfiles", targetUid), profileDoc);
-      e.target.reset();
-      document.getElementById("auApprovedImmediately").checked = true;
-      showAdminFeedback(`User ${fullName} (${email}) added.`);
-    });
-
-    // Single Question Image / Diagram Preview
-    document.getElementById("sqImageFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) {
-        singleQUploadedDataUrl = "";
-        document.getElementById("sqImagePreviewWrap").classList.add("hidden");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        singleQUploadedDataUrl = String(reader.result || "");
-        document.getElementById("sqImagePreview").src = singleQUploadedDataUrl;
-        document.getElementById("sqImagePreviewWrap").classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Save Single Question (with optional image/diagram)
-    document.getElementById("singleQuestionForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const pool = document.getElementById("sqPool").value;
-      const specialty = document.getElementById("sqSpecialty").value;
-      const answer = Number(document.getElementById("sqCorrect").value);
-      const stem = document.getElementById("sqStem").value.trim();
-      const options = [
-        document.getElementById("sqOptA").value.trim(),
-        document.getElementById("sqOptB").value.trim(),
-        document.getElementById("sqOptC").value.trim(),
-        document.getElementById("sqOptD").value.trim()
-      ];
-      const rationale = document.getElementById("sqRationale").value.trim();
-      const nextId = getFullQuestionBank().reduce((m, q) => Math.max(m, q.id), 601) + 1;
-
-      await saveCustomQuestion({
-        id: nextId,
-        pool,
-        poolLabel: pool === "expansion" ? "Expansion Bank" : "Core Bank",
-        specialty,
-        stem,
-        options,
-        answer,
-        rationale,
-        imageUrl: singleQUploadedDataUrl || ""
-      });
-
-      singleQUploadedDataUrl = "";
-      document.getElementById("sqImagePreviewWrap").classList.add("hidden");
-      updateStats();
-      renderPageList();
-      e.target.reset();
-      showAdminFeedback(`Question #${nextId} added${options.length ? "" : ""} (Total Bank: ${getFullQuestionBank().length}).`);
-    });
-
-    // Bulk File Upload (.txt, .csv, .md)
-    document.getElementById("bulkFileInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      document.getElementById("bulkFileNameLabel").textContent = `Loaded: ${file.name}`;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const text = String(reader.result || "");
-        const existing = document.getElementById("bulkQuestionsInput").value.trim();
-        document.getElementById("bulkQuestionsInput").value = existing ? `${existing}\n\n${text}` : text;
-      };
-      reader.readAsText(file);
-    });
-
-    // Import Bulk Questions
-    document.getElementById("btnImportBulkQ").addEventListener("click", async () => {
-      const raw = document.getElementById("bulkQuestionsInput").value.trim();
-      const pool = document.getElementById("bulkPool").value;
-      if (!raw) return showAdminFeedback("Upload a file or paste bulk questions before importing.");
-
-      const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
-      let added = 0;
-
-      for (const block of blocks) {
-        const parts = block.split("|").map(p => p.trim());
-        const qPart = parts.find(p => /^Q:/i.test(p));
-        const aPart = parts.find(p => /^A:/i.test(p));
-        const bPart = parts.find(p => /^B:/i.test(p));
-        const cPart = parts.find(p => /^C:/i.test(p));
-        const dPart = parts.find(p => /^D:/i.test(p));
-        const ansPart = parts.find(p => /^ANS:/i.test(p));
-        const rPart = parts.find(p => /^R:/i.test(p));
-
-        if (!qPart || !aPart || !bPart || !cPart || !dPart) continue;
-        const ansLetter = (ansPart ? ansPart.replace(/^ANS:\s*/i, "") : "A").trim().toUpperCase();
-        const nextId = getFullQuestionBank().reduce((m, q) => Math.max(m, q.id), 601) + 1;
-
-        await saveCustomQuestion({
-          id: nextId,
-          pool,
-          poolLabel: pool === "expansion" ? "Expansion Bank" : "Core Bank",
-          specialty: "Adult Health / Med-Surg",
-          stem: qPart.replace(/^Q:\s*/i, "").trim(),
-          options: [
-            aPart.replace(/^A:\s*/i, "").trim(),
-            bPart.replace(/^B:\s*/i, "").trim(),
-            cPart.replace(/^C:\s*/i, "").trim(),
-            dPart.replace(/^D:\s*/i, "").trim()
-          ],
-          answer: letterMap[ansLetter] ?? 0,
-          rationale: rPart
-            ? (rPart.replace(/^R:\s*/i, "").trim().startsWith("Clinical Rationale")
-              ? rPart.replace(/^R:\s*/i, "").trim()
-              : `Clinical Rationale: ${rPart.replace(/^R:\s*/i, "").trim()}`)
-            : "Clinical Rationale: Verified clinical nursing rationale for exam preparation.",
-          imageUrl: ""
-        });
-        added++;
-      }
-
-      if (added > 0) {
-        document.getElementById("bulkQuestionsInput").value = "";
-        document.getElementById("bulkFileNameLabel").textContent = "No file loaded";
-        updateStats();
-        renderPageList();
-        showAdminFeedback(`${added} bulk question(s) imported (Total Bank: ${getFullQuestionBank().length}).`);
       } else {
-        showAdminFeedback("Use format: Q: ... | A: ... | B: ... | C: ... | D: ... | ANS: B | R: ...");
+        container.innerHTML = groups.map((g, idx) => `
+          <div class="border border-amber-200 bg-amber-50/50 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">
+                Group #${idx + 1} • ${g.type} (${g.similarity}%)
+              </span>
+              <span class="text-xs text-slate-500">${g.items.length} questions</span>
+            </div>
+            <div class="space-y-2">
+              ${g.items.map((item) => `
+                <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start justify-between gap-3">
+                  <div>
+                    <span class="text-xs font-semibold text-slate-500">[ID #${item.id} • ${item.specialty || "General"}]</span>
+                    <p class="text-sm font-medium text-slate-900 mt-0.5">${escapeHtml(item.stem)}</p>
+                  </div>
+                  <button onclick="removeQuestionById(${item.id}); openDuplicateModal();"
+                    class="shrink-0 px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium cursor-pointer">
+                    Remove
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
       }
-    });
 
-    // Create New Custom Mock Test
-    document.getElementById("createCustomMockForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const title = document.getElementById("cmTitle").value.trim();
-      const count = Math.max(5, Math.min(150, Number(document.getElementById("cmCount").value) || 30));
-      const source = document.getElementById("cmSource").value;
-      const bank = getFullQuestionBank();
-
-      let poolList = [...bank];
-      if (source === "newest") poolList = [...bank].reverse();
-      else if (source === "expansion") poolList = bank.filter(q => q.pool === "expansion");
-      else if (source === "core") poolList = bank.filter(q => q.pool === "core");
-
-      const selectedIds = poolList.slice(0, count).map(q => q.id);
-      const mockObj = {
-        id: `mock_${Date.now()}`,
-        title,
-        source,
-        questionIds: selectedIds,
-        createdAt: new Date().toISOString()
-      };
-
-      await saveCustomMock(mockObj);
-      e.target.reset();
-      document.getElementById("cmCount").value = "30";
-      showAdminFeedback(`New mock test "${title}" created with ${selectedIds.length} questions.`);
-    });
-
-    function populateCustomMockDropdown() {
-      const sel = document.getElementById("selectCustomMock");
-      sel.innerHTML = `<option value="">Custom Admin Mocks (${customMocks.length})</option>` +
-        customMocks.map(m => `<option value="${m.id}">${m.title} (${m.questionIds.length} Qs)</option>`).join("");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
-    function renderAdminCustomMocksList() {
-      const box = document.getElementById("admCustomMocksList");
-      if (!customMocks.length) {
-        box.innerHTML = `<p class="text-slate-400 text-xs col-span-full">No custom mock tests created yet.</p>`;
-        return;
-      }
-      box.innerHTML = customMocks.map(m => `
-        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 space-y-1">
-          <p class="font-bold text-amber-300">${m.title}</p>
-          <p class="text-slate-300">${m.questionIds.length} Questions • Source: ${m.source}</p>
-        </div>
-      `).join("");
+    function closeDuplicateModal() {
+      const modal = document.getElementById("duplicateModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
-    /* ============================================================
-       LEARN BY AI ENGINE
-       ============================================================ */
-    function generateAIExplanation(topicText) {
-      const qLower = topicText.toLowerCase();
-      if (qLower.includes("potassium") || qLower.includes("dka") || qLower.includes("insulin")) {
-        return `AI Clinical Breakdown — DKA & Potassium Management:
-• Core Principle: Insulin drives potassium (K+) intracellularly. If serum K+ is < 3.3 mEq/L, giving insulin before potassium replacement can trigger severe hypokalemia and fatal dysrhythmias.
-• Nursing Priority: Verify potassium level first, replace potassium as ordered, monitor continuous ECG, and track hourly urine output.
-• Exam Trap: Never give an IV insulin push when potassium is low or when urine output is absent.`;
-      }
-      if (qLower.includes("deceleration") || qLower.includes("oxytocin") || qLower.includes("fetal")) {
-        return `AI Clinical Breakdown — Late Decelerations:
-• Core Principle: Late decelerations begin after the peak of a contraction and indicate uteroplacental insufficiency (reduced oxygen transfer to the fetus).
-• Nursing Priority: Stop/reduce oxytocin infusion, reposition the mother to left/right lateral tilt, administer oxygen, and notify the provider.
-• Exam Trap: Do not increase oxytocin or ignore tracing trends; address fetal oxygenation immediately.`;
-      }
-      if (qLower.includes("digoxin") || qLower.includes("warfarin") || qLower.includes("inr")) {
-        return `AI Clinical Breakdown — High-Alert Anticoagulant & Cardiac Meds:
-• Digoxin: Hold for apical pulse < 60 bpm in adults; hypokalemia increases digoxin toxicity risk.
-• Warfarin: Monitor INR; Vitamin K (phytonadione) reverses warfarin effects, whereas protamine sulfate reverses heparin.
-• Exam Trap: Always match the right reversal agent to the right anticoagulant.`;
-      }
-      if (qLower.includes("airborne") || qLower.includes("droplet") || qLower.includes("tuberculosis")) {
-        return `AI Clinical Breakdown — Isolation Precautions:
-• Airborne Precautions (e.g., Pulmonary TB, Measles, Varicella): Negative-pressure room + N95/FFP2 respirator.
-• Droplet Precautions (e.g., Pertussis, Influenza, Meningococcal): Surgical mask within 1 meter / room entry as per protocol.
-• Exam Trap: A standard surgical mask alone is insufficient for airborne pathogens like Mycobacterium tuberculosis.`;
-      }
-
-      return `AI Clinical Breakdown — "${topicText}":
-• Nursing Priority (ABC / Maslow): Assess airway, breathing, and circulation first, then address unstable vital signs or acute organ perfusion deficits.
-• Clinical Rationale: Compare each option against pathophysiological priority—choose the action that prevents immediate harm or stabilizes the patient fastest.
-• Exam Trap: Avoid extreme or delayed actions ("do nothing", "wait hours", or unsafe shortcuts) unless clinically justified.`;
+    function removeQuestionById(id) {
+      questions = questions.filter((q) => q.id !== id);
+      delete userAnswers[id];
+      bookmarks.delete(id);
+      wrongIds.delete(id);
+      applyFilters();
+      showStatus(`Removed question ID #${id}. Total questions: ${questions.length}`);
     }
 
-    document.getElementById("btnOpenLearnByAI").addEventListener("click", () => {
-      document.getElementById("learnByAISection").classList.remove("hidden");
-      document.getElementById("learnByAISection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("btnCloseLearnByAI").addEventListener("click", () => {
-      document.getElementById("learnByAISection").classList.add("hidden");
-    });
-
-    document.getElementById("btnAskAI").addEventListener("click", () => {
-      const val = document.getElementById("aiTopicInput").value.trim() || "Clinical nursing priority";
-      document.getElementById("aiResponseBox").textContent = generateAIExplanation(val);
-    });
-
-    document.querySelectorAll(".aiQuickChip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const label = chip.textContent.trim();
-        document.getElementById("aiTopicInput").value = label;
-        document.getElementById("aiResponseBox").textContent = generateAIExplanation(label);
-      });
-    });
-
-    /* ============================================================
-       25-Q SCROLL PAGES, 30-Q MOCK & WRONG-ANSWER MOCK ENGINE
-       ============================================================ */
-    function getWrongQuestionIds() {
-      const bank = getFullQuestionBank();
-      const wrongIds = [];
-      Object.keys(progressState.answers).forEach(qIdStr => {
-        const qId = Number(qIdStr);
-        const q = bank.find(item => item.id === qId);
-        if (q && progressState.answers[qIdStr] !== q.answer) {
-          wrongIds.push(qId);
-        }
-      });
-      return wrongIds;
+    function escapeHtml(text = "") {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function getActiveFullList() {
-      const bank = getFullQuestionBank();
-      if (activeMode === "mock30" || activeMode === "customMock") return mockQuestions;
-      if (activeMode === "wrongMock") {
-        const wrongIds = getWrongQuestionIds();
-        return bank.filter(q => wrongIds.includes(q.id));
-      }
-      if (activeMode === "bookmarks") {
-        return bank.filter(q => progressState.bookmarks.includes(q.id));
-      }
-
-      const poolVal = document.getElementById("filterPool").value;
-      const specVal = document.getElementById("filterSpecialty").value;
-      const queryVal = document.getElementById("searchQuestion").value.trim().toLowerCase();
-
-      return bank.filter(q => {
-        if (poolVal !== "all" && q.pool !== poolVal) return false;
-        if (specVal !== "all" && q.specialty !== specVal) return false;
-        if (queryVal && !q.stem.toLowerCase().includes(queryVal) && !q.specialty.toLowerCase().includes(queryVal)) {
-          return false;
-        }
-        return true;
-      });
-    }
-
-    function updateStats() {
-      const m = computeProgressMetrics();
-      document.getElementById("statTotalQ").textContent = String(m.totalQuestions);
-      const coreCount = getFullQuestionBank().filter(q => q.pool === "core").length;
-      const expCount = getFullQuestionBank().filter(q => q.pool === "expansion").length;
-      document.getElementById("statPoolBreakdown").textContent = `${coreCount} Core + ${expCount} Expansion`;
-      document.getElementById("statRightWrong").textContent = `${m.rightAnswers} / ${m.wrongAnswers}`;
-      document.getElementById("statStudyProgressPct").textContent = `Study Progress: ${m.studyProgressPct}% (${m.answeredCount}/${m.totalQuestions})`;
-      document.getElementById("statMockProgressPct").textContent = `${m.mockProgressPct}%`;
-      document.getElementById("statAccuracy").textContent = `Accuracy: ${m.accuracyPct}%`;
-      document.getElementById("statBookmarked").textContent = String(m.bookmarksCount);
-      document.getElementById("bookmarkTabCount").textContent = String(m.bookmarksCount);
-      document.getElementById("wrongCountBadge").textContent = String(m.wrongAnswers);
-    }
-
-    function setModeStyles() {
-      const isMockActive = activeMode === "mock30" || activeMode === "customMock";
-      document.getElementById("modePractice").className = activeMode === "practice"
-        ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-900 text-white"
-        : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      document.getElementById("modeMock30").className = activeMode === "mock30"
-        ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-600 text-white"
-        : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      document.getElementById("modeWrongMock").className = activeMode === "wrongMock"
-        ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-700 text-white"
-        : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      document.getElementById("modeBookmarks").className = activeMode === "bookmarks"
-        ? "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-teal-900 text-white"
-        : "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-
-      document.getElementById("mockBanner").classList.toggle("hidden", !isMockActive);
-      if (!isMockActive) {
-        document.getElementById("mockSummary").classList.add("hidden");
-        stopMockTimer();
-      }
-    }
-
-    async function startMockWithQuestions(titleText, qArray, durationMinutes = 45) {
-      regenerateSessionOptionOrders(true);
-      mockQuestions = qArray;
-      mockAnswers = {};
-      mockTimerSeconds = durationMinutes * 60;
+    function setMode(mode) {
+      currentMode = mode;
       currentPage = 1;
-      progressState.mockTotalQuestions = Math.max(30, qArray.length);
-      qArray.forEach(item => {
-        if (!progressState.mockAttemptedIds.includes(item.id)) {
-          progressState.mockAttemptedIds.push(item.id);
-        }
-      });
-      updateStats();
-      await persistProgress();
-
-      document.getElementById("mockTitleLabel").textContent = titleText;
-      document.getElementById("mockSummary").classList.add("hidden");
-      setModeStyles();
-      startMockTimer();
-      renderPageList();
-      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth" });
+      if (mode === "study") {
+        activePool = [...questions];
+      } else if (mode === "bookmarked") {
+        activePool = questions.filter((q) => bookmarks.has(q.id));
+      }
+      updateModeButtons();
+      applyFilters();
     }
 
     function startMock30() {
-      const bank = getFullQuestionBank();
-      const shuffled = shuffleArray(bank);
-      activeMode = "mock30";
-      activeCustomMockObj = null;
-      startMockWithQuestions("30-Question Mock Test", shuffled.slice(0, 30), 45);
-    }
-
-    function startWrongAnswerMock() {
-      const bank = getFullQuestionBank();
-      const wrongIds = getWrongQuestionIds();
-      const wrongList = bank.filter(q => wrongIds.includes(q.id));
-      if (!wrongList.length) {
-        alert("Abhi koi wrong answer nahi hai. Pehle study material ya mock test attempt karein.");
-        return;
-      }
-      regenerateSessionOptionOrders(true);
-      activeMode = "wrongMock";
-      activeCustomMockObj = null;
-      mockQuestions = wrongList;
-      mockAnswers = {};
+      currentMode = "mock30";
       currentPage = 1;
-      document.getElementById("mockSummary").classList.add("hidden");
-      setModeStyles();
-      stopMockTimer();
-      renderPageList();
-      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth" });
+      const shuffled = [...questions].sort(() => Math.random() - 0.5);
+      activePool = shuffled.slice(0, Math.min(30, shuffled.length));
+      updateModeButtons();
+      applyFilters();
+      showStatus(`Started 30-Question Mock Test (${activePool.length} questions loaded).`);
     }
 
-    function startCustomMockById(mockId) {
-      const found = customMocks.find(m => m.id === mockId);
-      if (!found) return;
-      const bank = getFullQuestionBank();
-      const qs = found.questionIds.map(id => bank.find(item => item.id === id)).filter(Boolean);
-      activeMode = "customMock";
-      activeCustomMockObj = found;
-      startMockWithQuestions(`${found.title} (${qs.length} Qs)`, qs, 45);
+    function startWrongMock() {
+      currentMode = "wrong";
+      currentPage = 1;
+      activePool = questions.filter((q) => wrongIds.has(q.id));
+      updateModeButtons();
+      applyFilters();
+      showStatus(`Wrong-Answer Mock loaded (${activePool.length} questions).`);
     }
 
-    function startMockTimer() {
-      stopMockTimer();
-      updateMockTimerText();
-      mockInterval = setInterval(() => {
-        mockTimerSeconds--;
-        updateMockTimerText();
-        if (mockTimerSeconds <= 0) finishMockTest();
-      }, 1000);
-    }
-
-    function stopMockTimer() {
-      if (mockInterval) { clearInterval(mockInterval); mockInterval = null; }
-    }
-
-    function updateMockTimerText() {
-      const m = String(Math.floor(Math.max(0, mockTimerSeconds) / 60)).padStart(2, "0");
-      const s = String(Math.max(0, mockTimerSeconds) % 60).padStart(2, "0");
-      document.getElementById("mockTimer").textContent = `${m}:${s}`;
-    }
-
-    async function finishMockTest() {
-      stopMockTimer();
-      let correct = 0;
-      let attempted = 0;
-      mockQuestions.forEach(q => {
-        if (mockAnswers[q.id] !== undefined) {
-          attempted++;
-          if (mockAnswers[q.id] === q.answer) correct++;
-          if (!progressState.mockAttemptedIds.includes(q.id)) {
-            progressState.mockAttemptedIds.push(q.id);
-          }
+    function updateModeButtons() {
+      const map = {
+        study: "modeStudy",
+        mock30: "modeMock30",
+        wrong: "modeWrong",
+        bookmarked: "modeBookmarked"
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        if (k === currentMode) {
+          btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-900 text-white cursor-pointer";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer";
         }
       });
-      progressState.mockCompletedCount = (progressState.mockCompletedCount || 0) + 1;
-      updateStats();
-      await persistProgress();
-
-      const pct = mockQuestions.length ? Math.round((correct / mockQuestions.length) * 100) : 0;
-      document.getElementById("mockScoreDetail").textContent =
-        `Score: ${correct} / ${mockQuestions.length} (${pct}%) • Attempted: ${attempted} of ${mockQuestions.length}.`;
-      document.getElementById("mockSummary").classList.remove("hidden");
     }
 
-    function renderPageList() {
-      const fullList = getActiveFullList();
-      const container = document.getElementById("questionsScrollList");
-      const totalItems = fullList.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
-      currentPage = Math.max(1, Math.min(currentPage, totalPages));
+    function applyFilters() {
+      const poolVal = document.getElementById("poolFilter").value;
+      const specVal = document.getElementById("specialtyFilter").value;
+      const queryVal = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      const startIdx = (currentPage - 1) * PAGE_SIZE;
-      const endIdx = Math.min(startIdx + PAGE_SIZE, totalItems);
-      const pageSlice = fullList.slice(startIdx, endIdx);
+      const base = activePool.length || currentMode === "wrong" || currentMode === "bookmarked"
+        ? activePool
+        : questions;
 
-      document.getElementById("pageRangeInfo").textContent = totalItems
-        ? `Page ${currentPage} of ${totalPages} • Questions ${startIdx + 1}–${endIdx} of ${totalItems}`
-        : "Page 0 of 0 • 0 Questions";
+      filteredQuestions = base.filter((q) => {
+        const matchesPool = poolVal === "all" || (q.pool || "expansion") === poolVal;
+        const matchesSpec = specVal === "all" || (q.specialty || "") === specVal;
+        const matchesSearch =
+          !queryVal ||
+          (q.stem || "").toLowerCase().includes(queryVal) ||
+          (q.rationale || "").toLowerCase().includes(queryVal) ||
+          (q.options || []).some((opt) => String(opt).toLowerCase().includes(queryVal));
+        return matchesPool && matchesSpec && matchesSearch;
+      });
 
-      document.getElementById("bottomPageSummary").textContent = totalItems
-        ? `Showing ${startIdx + 1}–${endIdx} of ${totalItems} questions (25 per page)`
-        : "No questions to display";
+      currentPage = 1;
+      renderQuestions(filteredQuestions);
+    }
 
-      document.getElementById("btnPrevPageTop").disabled = currentPage <= 1;
-      document.getElementById("btnPrevPageBottom").disabled = currentPage <= 1;
-      document.getElementById("btnNextPageTop").disabled = currentPage >= totalPages;
-      document.getElementById("btnNextPageBottom").disabled = currentPage >= totalPages;
+    function selectOption(qId, optIdx) {
+      const q = questions.find((item) => item.id === qId);
+      if (!q) return;
+      userAnswers[qId] = optIdx;
+      if (optIdx === q.answer) {
+        wrongIds.delete(qId);
+      } else {
+        wrongIds.add(qId);
+      }
+      renderQuestions(filteredQuestions);
+    }
 
-      if (!pageSlice.length) {
+    function toggleBookmark(qId) {
+      if (bookmarks.has(qId)) bookmarks.delete(qId);
+      else bookmarks.add(qId);
+      renderQuestions(filteredQuestions);
+    }
+
+    function shuffleCurrentView() {
+      filteredQuestions = [...filteredQuestions].sort(() => Math.random() - 0.5);
+      currentPage = 1;
+      renderQuestions(filteredQuestions);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderQuestions(filteredQuestions);
+      }
+    }
+
+    function nextPage() {
+      const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / perPage));
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderQuestions(filteredQuestions);
+      }
+    }
+
+    function resetProgress() {
+      userAnswers = {};
+      bookmarks.clear();
+      wrongIds.clear();
+      renderQuestions(filteredQuestions);
+      showStatus("Progress, bookmarks, and wrong-answer history reset.");
+    }
+
+    function updateStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach((idStr) => {
+        const q = questions.find((item) => String(item.id) === String(idStr));
+        if (q && userAnswers[idStr] === q.answer) correctCount++;
+      });
+      document.getElementById("scoreSummary").textContent =
+        `Answered: ${answeredKeys.length} • Correct: ${correctCount}`;
+      document.getElementById("wrongCount").textContent = String(wrongIds.size);
+      document.getElementById("bookmarkCount").textContent = String(bookmarks.size);
+      updateDuplicateBadge();
+    }
+
+    function renderQuestions(list = filteredQuestions) {
+      updateStats();
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageItems = list.slice(start, start + perPage);
+
+      document.getElementById("pageInfo").textContent =
+        `Page ${currentPage} of ${totalPages} • ${list.length} Questions`;
+
+      const container = document.getElementById("questionsContainer");
+      if (!pageItems.length) {
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
-            No questions match this view/filter.
-          </div>`;
+          <div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500 text-sm">
+            No matching questions found. Try changing filters or search keywords.
+          </div>
+        `;
         return;
       }
 
-      const isMockMode = activeMode === "mock30" || activeMode === "customMock";
       const letters = ["A", "B", "C", "D"];
-
-      container.innerHTML = pageSlice.map((rawQ, localIdx) => {
-        const q = getDisplayedQuestion(rawQ);
-        const globalPos = startIdx + localIdx + 1;
-        // Compare stored answer (original option index) against original answer
-        const storedOrigAns = isMockMode ? mockAnswers[q.id] : progressState.answers[q.id];
-        const hasAnswered = storedOrigAns !== undefined;
-        const isRight = hasAnswered && storedOrigAns === q.answer;
-        const isBookmarked = progressState.bookmarks.includes(q.id);
-
-        const optionsHtml = q.displayedOptions.map((optText, dispIdx) => {
-          const origIdx = (sessionOptionOrders[q.id] || [0, 1, 2, 3])[dispIdx];
-          let cls = "w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition flex items-start gap-2.5 ";
-          if (hasAnswered) {
-            if (dispIdx === q.displayedAnswer) cls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
-            else if (origIdx === storedOrigAns) cls += "bg-rose-50 border-rose-500 text-rose-950";
-            else cls += "bg-slate-50 border-slate-200 text-slate-500";
-          } else {
-            cls += "bg-white hover:bg-teal-50/70 border-slate-300 text-slate-800";
-          }
-          return `
-            <button type="button" data-qid="${q.id}" data-orig-opt="${origIdx}" class="qOptBtn ${cls}">
-              <span class="font-extrabold shrink-0">${letters[dispIdx]}.</span>
-              <span>${optText}</span>
-            </button>
-          `;
-        }).join("");
-
-        const chosenDispIdx = hasAnswered ? (sessionOptionOrders[q.id] || [0, 1, 2, 3]).indexOf(storedOrigAns) : -1;
-
-        const rationaleHtml = hasAnswered ? `
-          <div class="mt-3 p-3.5 rounded-xl border ${isRight ? 'bg-emerald-50/90 border-emerald-200' : 'bg-rose-50/90 border-rose-200'} space-y-1.5">
-            <p class="text-xs sm:text-sm font-extrabold ${isRight ? 'text-emerald-900' : 'text-rose-900'}">
-              ${isRight ? `✓ Correct (Answer ${letters[q.displayedAnswer]})` : `✕ Incorrect (Your Choice: ${letters[chosenDispIdx] ?? '-'} • Correct: ${letters[q.displayedAnswer]})`}
-            </p>
-            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${q.rationale}</p>
-          </div>
-        ` : "";
-
-        const diagramHtml = q.imageUrl ? `
-          <div class="my-2">
-            <img src="${q.imageUrl}" alt="Clinical Diagram for Q${q.id}" class="max-h-60 rounded-xl border border-slate-200 object-contain bg-slate-50 p-1.5" />
-          </div>
-        ` : "";
+      container.innerHTML = pageItems.map((q, index) => {
+        const globalIdx = start + index + 1;
+        const chosen = userAnswers[q.id];
+        const hasAnswered = chosen !== undefined;
+        const isBookmarked = bookmarks.has(q.id);
 
         return `
-          <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold bg-teal-900 text-white px-3 py-1 rounded-full">#${globalPos} (Q${q.id})</span>
-                <span class="text-xs font-semibold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-full">${q.poolLabel}</span>
-                <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">${q.specialty}</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-900 text-white">#${globalIdx} (Q${q.id})</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">${escapeHtml(q.poolLabel || "Expansion Bank")}</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(q.specialty || "General Nursing")}</span>
               </div>
-              <div class="flex items-center gap-2">
-                <button type="button" data-ai-stem="${encodeURIComponent(q.stem)}" class="qAskAiBtn text-xs font-bold px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-900 hover:bg-indigo-100">
-                  ✨ Learn by AI
-                </button>
-                <button type="button" data-bm-qid="${q.id}" class="qBmBtn text-xs font-bold px-3 py-1.5 rounded-lg border ${isBookmarked ? 'border-amber-500 bg-amber-400 text-slate-950' : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'}">
-                  ${isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
-                </button>
-              </div>
+              <button onclick="toggleBookmark(${q.id})"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  isBookmarked
+                    ? "bg-amber-100 text-amber-900 border-amber-300"
+                    : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                }">
+                ${isBookmarked ? "Bookmarked" : "Bookmark"}
+              </button>
             </div>
 
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${q.stem}</h3>
-            ${diagramHtml}
-            <div class="space-y-2">${optionsHtml}</div>
-            ${rationaleHtml}
+            <h2 class="text-base font-semibold text-slate-900 leading-relaxed">${escapeHtml(q.stem)}</h2>
+
+            <div class="space-y-2">
+              ${(q.options || []).map((opt, idx) => {
+                let optClass = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+                if (hasAnswered) {
+                  if (idx === q.answer) {
+                    optClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                  } else if (idx === chosen) {
+                    optClass = "border-rose-400 bg-rose-50 text-rose-900";
+                  }
+                }
+                return `
+                  <button onclick="selectOption(${q.id}, ${idx})"
+                    class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition cursor-pointer flex items-start gap-2.5 ${optClass}">
+                    <span class="font-bold shrink-0">${letters[idx] || idx + 1}.</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                <div class="font-bold ${chosen === q.answer ? "text-emerald-700" : "text-rose-700"}">
+                  ${chosen === q.answer ? "Correct Answer" : "Incorrect"} — Right Answer: ${letters[q.answer]}
+                </div>
+                <p class="leading-relaxed">${escapeHtml(q.rationale || "")}</p>
+              </div>
+            ` : ""}
           </article>
         `;
       }).join("");
-
-      container.querySelectorAll(".qOptBtn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const qId = Number(btn.getAttribute("data-qid"));
-          const origOptIdx = Number(btn.getAttribute("data-orig-opt"));
-          if (isMockMode) {
-            mockAnswers[qId] = origOptIdx;
-            if (!progressState.mockAttemptedIds.includes(qId)) {
-              progressState.mockAttemptedIds.push(qId);
-            }
-            updateStats();
-            renderPageList();
-            await persistProgress();
-          } else {
-            progressState.answers[qId] = origOptIdx;
-            updateStats();
-            renderPageList();
-            await persistProgress();
-          }
-        });
-      });
-
-      container.querySelectorAll(".qBmBtn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const qId = Number(btn.getAttribute("data-bm-qid"));
-          const pos = progressState.bookmarks.indexOf(qId);
-          if (pos >= 0) progressState.bookmarks.splice(pos, 1);
-          else progressState.bookmarks.push(qId);
-          updateStats();
-          renderPageList();
-          await persistProgress();
-        });
-      });
-
-      container.querySelectorAll(".qAskAiBtn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const stemText = decodeURIComponent(btn.getAttribute("data-ai-stem") || "");
-          document.getElementById("learnByAISection").classList.remove("hidden");
-          document.getElementById("aiTopicInput").value = stemText;
-          document.getElementById("aiResponseBox").textContent = generateAIExplanation(stemText);
-          document.getElementById("learnByAISection").scrollIntoView({ behavior: "smooth" });
-        });
-      });
     }
 
-    function goToPage(nextPageNum) {
-      currentPage = Math.max(1, nextPageNum);
-      renderPageList();
-      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth" });
+    async function syncExternalBank() {
+      const beforeCount = questions.length;
+      questions = await loadExternalQuestionBank(questions);
+      const added = questions.length - beforeCount;
+      activePool = [...questions];
+      applyFilters();
+      showStatus(
+        added > 0
+          ? `Synced question-bank.json: ${added} new question(s) added (Total: ${questions.length}).`
+          : `Synced question-bank.json: no new unique IDs to add (Total: ${questions.length}).`
+      );
     }
 
-    document.getElementById("btnReshuffleOptions").addEventListener("click", () => {
-      regenerateSessionOptionOrders(true);
-      renderPageList();
+    // Initialize app on load
+    document.addEventListener("DOMContentLoaded", async () => {
+      activePool = [...questions];
+      filteredQuestions = [...questions];
+      renderQuestions(filteredQuestions);
+
+      questions = await loadExternalQuestionBank(questions);
+      activePool = [...questions];
+      filteredQuestions = [...questions];
+      renderQuestions(filteredQuestions);
     });
-
-    document.getElementById("btnPrevPageTop").addEventListener("click", () => goToPage(currentPage - 1));
-    document.getElementById("btnPrevPageBottom").addEventListener("click", () => goToPage(currentPage - 1));
-    document.getElementById("btnNextPageTop").addEventListener("click", () => goToPage(currentPage + 1));
-    document.getElementById("btnNextPageBottom").addEventListener("click", () => goToPage(currentPage + 1));
-
-    document.getElementById("modePractice").addEventListener("click", () => {
-      activeMode = "practice";
-      activeCustomMockObj = null;
-      currentPage = 1;
-      regenerateSessionOptionOrders(true);
-      setModeStyles();
-      renderPageList();
-    });
-
-    document.getElementById("btnStartPractice").addEventListener("click", () => {
-      activeMode = "practice";
-      activeCustomMockObj = null;
-      currentPage = 1;
-      regenerateSessionOptionOrders(true);
-      setModeStyles();
-      renderPageList();
-      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("modeMock30").addEventListener("click", startMock30);
-    document.getElementById("btnStartMock30").addEventListener("click", startMock30);
-    document.getElementById("btnRetakeMock").addEventListener("click", startMock30);
-
-    document.getElementById("modeWrongMock").addEventListener("click", startWrongAnswerMock);
-    document.getElementById("btnStartWrongMock").addEventListener("click", startWrongAnswerMock);
-    document.getElementById("btnPracticeWrongAfterMock").addEventListener("click", startWrongAnswerMock);
-
-    document.getElementById("modeBookmarks").addEventListener("click", () => {
-      activeMode = "bookmarks";
-      activeCustomMockObj = null;
-      currentPage = 1;
-      setModeStyles();
-      renderPageList();
-    });
-
-    document.getElementById("selectCustomMock").addEventListener("change", (e) => {
-      if (e.target.value) startCustomMockById(e.target.value);
-    });
-
-    document.getElementById("btnSubmitMock").addEventListener("click", finishMockTest);
-    document.getElementById("btnBackToPractice").addEventListener("click", () => {
-      activeMode = "practice";
-      currentPage = 1;
-      regenerateSessionOptionOrders(true);
-      setModeStyles();
-      renderPageList();
-    });
-
-    ["filterPool", "filterSpecialty", "searchQuestion"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        if (activeMode !== "practice") {
-          activeMode = "practice";
-          setModeStyles();
-        }
-        currentPage = 1;
-        renderPageList();
-      });
-    });
-
-    document.getElementById("btnResetProgress").addEventListener("click", async () => {
-      if (!confirm("Reset all answered questions, wrong answers, and bookmarks?")) return;
-      progressState = {
-        answers: {},
-        bookmarks: [],
-        mockAttemptedIds: [],
-        mockCorrectCount: 0,
-        mockTotalQuestions: 30,
-        mockCompletedCount: 0
-      };
-      regenerateSessionOptionOrders(true);
-      updateStats();
-      renderPageList();
-      await persistProgress();
-    });
-
-    regenerateSessionOptionOrders(true);
-    updateStats();
-    renderPageList();
   </script>
 </body>
 </html>
