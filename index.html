@@ -1538,13 +1538,11 @@ Options: ${q.options.join(" | ")}`;
       }
 
       // Split blocks by question number pattern (e.g., "1.", "Q1.", "1)")
-      const blocks = raw.split(/
-(?=(?:Q?\d+[\.\)]\s))/i).map(b => b.trim()).filter(Boolean);
+      const blocks = raw.split(/\r?\n(?=(?:Q?\d+[\.\)]\s))/i)).map(b => b.trim()).filter(Boolean);
       const parsed = [];
 
       blocks.forEach((block, i) => {
-        const lines = block.split("
-").map(l => l.trim()).filter(Boolean);
+        const lines = block.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         if (lines.length < 3) return;
 
         const stem = lines[0].replace(/^Q?\d+[\.\)]\s*/i, "").trim();
