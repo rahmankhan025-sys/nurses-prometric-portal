@@ -3,37 +3,265 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nurses Abroad Prometric Portal — Question Bank & Practice Engine</title>
+  <title>Nurses Abroad Prometric Portal — AN / RN / PN Licensing Exam Bank</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-  <!-- Top Navigation & Action Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+
+  <!-- Top Header -->
+  <header class="bg-emerald-950 text-white border-b border-emerald-800 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-lg sm:text-xl font-bold text-slate-900">Nurses Abroad Prometric Portal</h1>
-        <p class="text-xs text-slate-500">AN / RN / PN Licensing Exam Practice Bank • External JSON Sync + Duplicate Scanner</p>
+      <div class="flex items-center gap-3">
+        <img src="./logo.jpg" alt="Nurses Abroad Logo" onerror="this.style.display='none'"
+          class="w-10 h-10 rounded-lg object-cover border border-emerald-700 bg-emerald-900" />
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">Nurses Abroad Prometric Portal</h1>
+          <p class="text-[11px] text-emerald-200">
+            UAE (DHA, HAAD/DOH, MOHA) • KSA (SCFHS &amp; MOH) • Oman (OMSB) • Bahrain (NHRA) • Qatar (DHP) • Kuwait (MOH)
+          </p>
+        </div>
       </div>
+
       <div class="flex flex-wrap items-center gap-2">
         <button id="btnFindDuplicates" type="button" onclick="openDuplicateModal()"
-          class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white transition cursor-pointer flex items-center gap-1.5">
           <span>Find Duplicate Questions</span>
-          <span id="dupBadge" class="bg-amber-700 text-amber-50 text-xs px-2 py-0.5 rounded-full">0</span>
+          <span id="dupBadge" class="bg-amber-800 text-amber-50 text-xs px-2 py-0.5 rounded-full">0</span>
         </button>
         <button type="button" onclick="syncExternalBank()"
-          class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-800 hover:bg-emerald-700 text-white border border-emerald-600 transition cursor-pointer">
           Sync JSON
+        </button>
+        <button id="btnAdminConsole" type="button" onclick="toggleAdminPanel()"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+          Admin Console
+        </button>
+        <button id="btnAuthAction" type="button" onclick="handleAuthButton()"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+          Sign In / Account
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+          RN • AN • PN Licensing Preparation
+        </span>
+        <h2 class="text-lg sm:text-xl font-bold">
+          PREPARATION FOR ALL AUTHORITIES IN SINGLE PLATFORM.
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200">
+          LATEST &amp; AUTHENTICATED STUDY MATERIAL IN EASY WAY OF STUDY
+        </p>
+      </div>
+      <div id="sessionStatusPill" class="text-xs bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-emerald-100">
+        Status: <span id="sessionRoleLabel" class="font-semibold text-white">Practice Mode Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth / Approval Modal -->
+  <div id="authModal" class="fixed inset-0 bg-slate-950/70 hidden z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-emerald-950 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Candidate &amp; Admin Sign In</h3>
+          <p class="text-xs text-emerald-200">Admin approval required for candidate accounts</p>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="text-xs px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 cursor-pointer">Close</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="authMessage" class="hidden text-xs p-3 rounded-lg border"></div>
+
+        <form id="authForm" onsubmit="submitAuthForm(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name (for Registration)</label>
+            <input id="authName" type="text" placeholder="e.g. Amina Siddiqui"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+            <input id="authEmail" type="email" required placeholder="candidate@example.com"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input id="authPassword" type="password" required placeholder="••••••••"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" id="authSubmitBtn"
+              class="flex-1 py-2.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-semibold cursor-pointer">
+              Sign In
+            </button>
+            <button type="button" onclick="registerCandidate()"
+              class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-medium cursor-pointer">
+              Request Access
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">Need immediate study access?</span>
+          <button type="button" onclick="continueAsGuest(); closeAuthModal();"
+            class="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer">
+            Continue to Question Bank →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Console Drawer / Panel -->
+  <section id="adminConsoleSection" class="hidden max-w-7xl w-full mx-auto px-4 pt-5">
+    <div class="bg-white border-2 border-indigo-200 rounded-2xl shadow-md overflow-hidden">
+      <div class="px-5 py-3.5 bg-indigo-950 text-white flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">Admin Console — Users, Approvals &amp; Question Bank Manager</h2>
+          <p class="text-xs text-indigo-200">Real-time approvals, bulk import (.txt, .csv, .md), single Q creator, and progress reports</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="adminTabs">
+          <button type="button" onclick="switchAdminTab('approvals')" data-admin-tab="approvals"
+            class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer">User Approvals</button>
+          <button type="button" onclick="switchAdminTab('addUser')" data-admin-tab="addUser"
+            class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-900 text-indigo-100 cursor-pointer">Add User</button>
+          <button type="button" onclick="switchAdminTab('addSingle')" data-admin-tab="addSingle"
+            class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-900 text-indigo-100 cursor-pointer">Add Single Q</button>
+          <button type="button" onclick="switchAdminTab('addBulk')" data-admin-tab="addBulk"
+            class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-900 text-indigo-100 cursor-pointer">Bulk Import</button>
+          <button type="button" onclick="switchAdminTab('users')" data-admin-tab="users"
+            class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-900 text-indigo-100 cursor-pointer">Users &amp; Progress</button>
+          <button type="button" onclick="toggleAdminPanel(false)"
+            class="px-2.5 py-1.5 rounded-lg text-xs bg-white/10 hover:bg-white/20 cursor-pointer">Hide</button>
+        </div>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Admin Login Prompt if not signed in as admin -->
+        <div id="adminGateBox" class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-amber-950">
+            <strong>Admin Session Required:</strong> Sign in with your Admin credentials to approve candidates or modify live records.
+          </div>
+          <button type="button" onclick="quickAdminSignIn()"
+            class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
+            Sign In as Admin
+          </button>
+        </div>
+
+        <!-- Tab 1: Real-Time User Approvals -->
+        <div id="adminTab-approvals" class="admin-tab-panel space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Real-Time User Approvals (approved: true / false)</h3>
+            <span id="pendingApprovalCount" class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">0 Pending</span>
+          </div>
+          <div id="approvalsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab 2: Add User -->
+        <div id="adminTab-addUser" class="admin-tab-panel hidden space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Add Candidate User</h3>
+          <form onsubmit="adminAddUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="newUserName" type="text" required placeholder="Candidate Name"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <input id="newUserEmail" type="email" required placeholder="candidate@domain.com"
+              class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <div class="flex items-center gap-2">
+              <select id="newUserApproved" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="true">Approved: true</option>
+                <option value="false">Approved: false</option>
+              </select>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">
+                Add
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Add Single Question -->
+        <div id="adminTab-addSingle" class="admin-tab-panel hidden space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Add Single Question (with Optional Diagram/Image)</h3>
+          <form onsubmit="adminAddSingleQuestion(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <select id="singlePool" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="expansion">Expansion Bank</option>
+                <option value="core">Core Bank</option>
+              </select>
+              <select id="singleSpecialty" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
+                <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
+                <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
+                <option value="Pharmacology & Patient Safety">Pharmacology &amp; Patient Safety</option>
+                <option value="Infection Control & Ethics">Infection Control &amp; Ethics</option>
+              </select>
+              <select id="singleAnswer" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="0">Correct Option: A</option>
+                <option value="1">Correct Option: B</option>
+                <option value="2">Correct Option: C</option>
+                <option value="3">Correct Option: D</option>
+              </select>
+            </div>
+
+            <textarea id="singleStem" rows="2" required placeholder="Enter clinical question stem..."
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="optA" type="text" required placeholder="Option A" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input id="optB" type="text" required placeholder="Option B" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input id="optC" type="text" required placeholder="Option C" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input id="optD" type="text" required placeholder="Option D" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="singleRationale" type="text" placeholder="Clinical Rationale..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input id="singleImageFile" type="file" accept="image/*" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+
+            <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">
+              Add Question to Bank
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 4: Bulk Import (.txt, .csv, .md) -->
+        <div id="adminTab-addBulk" class="admin-tab-panel hidden space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Bulk Question Import (.txt, .csv, .md or Paste)</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="bulkFileInput" type="file" accept=".txt,.csv,.md" onchange="handleBulkFileUpload(event)"
+              class="text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            <button type="button" onclick="parseBulkQuestions()"
+              class="px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+              Parse &amp; Import Questions
+            </button>
+          </div>
+          <textarea id="bulkTextArea" rows="6"
+            placeholder="Paste questions in Q/A/B/C/D/Answer/Rationale format or CSV..."
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono"></textarea>
+        </div>
+
+        <!-- Tab 5: Users Details & Progress Reports -->
+        <div id="adminTab-users" class="admin-tab-panel hidden space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Users Details &amp; Progress Reports</h3>
+          <div id="usersReportList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Main Workspace -->
   <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-4">
-    <!-- Study & Mock Mode Bar -->
+    <!-- Mode & Mock Controls Bar -->
     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
         <button id="modeStudy" type="button" onclick="setMode('study')"
@@ -51,6 +279,10 @@
         <button id="modeBookmarked" type="button" onclick="setMode('bookmarked')"
           class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
           Bookmarked (<span id="bookmarkCount">0</span>)
+        </button>
+        <button type="button" onclick="startCustomMock()"
+          class="px-3.5 py-2 rounded-lg text-sm font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 cursor-pointer">
+          Custom Mock
         </button>
       </div>
       <div class="flex items-center gap-2">
@@ -77,10 +309,10 @@
         class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
         <option value="all">All Specialties</option>
         <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
-        <option value="Critical Care & Emergency">Critical Care & Emergency</option>
-        <option value="Maternal & Child Health">Maternal & Child Health</option>
-        <option value="Pharmacology & Patient Safety">Pharmacology & Patient Safety</option>
-        <option value="Infection Control & Ethics">Infection Control & Ethics</option>
+        <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
+        <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
+        <option value="Pharmacology & Patient Safety">Pharmacology &amp; Patient Safety</option>
+        <option value="Infection Control & Ethics">Infection Control &amp; Ethics</option>
       </select>
 
       <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Search topic or keyword..."
@@ -109,12 +341,17 @@
     <div id="questionsContainer" class="space-y-4"></div>
   </main>
 
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    All right reserved by NursesAbroadOrg
+  </footer>
+
   <!-- Duplicate & Near-Duplicate Questions Modal -->
   <div id="duplicateModal" class="fixed inset-0 bg-slate-900/60 hidden z-50 items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Duplicate & Near-Duplicate Question Scanner</h2>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Duplicate &amp; Near-Duplicate Question Scanner</h2>
           <p id="dupModalSubtitle" class="text-xs text-slate-500 mt-0.5">Scanning question bank...</p>
         </div>
         <button type="button" onclick="closeDuplicateModal()" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
@@ -126,6 +363,31 @@
   </div>
 
   <script>
+    // Firebase Configuration (project: nurses-prometric-live)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDummyKeyForNursesPrometricLive",
+      authDomain: "nurses-prometric-live.firebaseapp.com",
+      projectId: "nurses-prometric-live",
+      storageBucket: "nurses-prometric-live.appspot.com",
+      messagingSenderId: "100000000000",
+      appId: "1:100000000000:web:nursesprometriclive"
+    };
+
+    let auth = null;
+    let db = null;
+    try {
+      if (typeof firebase !== "undefined" && !firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      auth = firebase.auth();
+      db = firebase.firestore();
+    } catch (e) {
+      console.warn("Firebase initialization fallback:", e.message);
+    }
+
+    const ADMIN_EMAIL = "admin@nursesabroad.org";
+    const ADMIN_PASS = "Admin@5030";
+
     // Question Bank initialized with all 19 Nursing Practice Questions (IDs 602-620)
     let questions = [
       {
@@ -196,9 +458,9 @@
         stem: "Which of the following approaches is the best way to administer oral medication to a toddler?",
         options: [
           '"Be a good boy, take this medicine now."',
-          '"If you don't take your medicine, you won't be able to go home."',
+          '"If you don\'t take your medicine, you won\'t be able to go home."',
           '"Would you like to take your medicine with milk or water?"',
-          '"Don't take your medicine, so you don't get well."'
+          '"Don\'t take your medicine, so you don\'t get well."'
         ],
         answer: 2,
         rationale: "Clinical Rationale: Allowing the child to make decision regarding his/her treatment is an appropriate approach because it gives the toddler a sense of autonomy."
@@ -363,10 +625,10 @@
           '"I will need some orange juice when I experience cold clammy skin."',
           '"I will need to take my medication on time."',
           '"I will need to take my medication for the rest of my life."',
-          '"I'm glad I will only take my medications until I reach 20."'
+          '"I\'m glad I will only take my medications until I reach 20."'
         ],
         answer: 3,
-        rationale: "Clinical Rationale: The client's statement "I'm glad I will only take my medication until I reach 20" indicates a need for further instruction because neuro endocrine disorders like diabetes mellitus require lifetime intake of medication."
+        rationale: "Clinical Rationale: The client's statement \"I'm glad I will only take my medication until I reach 20\" indicates a need for further instruction because neuro endocrine disorders like diabetes mellitus require lifetime intake of medication."
       },
       {
         id: 618,
@@ -405,7 +667,7 @@
         specialty: "Pharmacology & Patient Safety",
         stem: "Which of the following statements, if made by a client with benign prostatic hypertrophy, indicates effectiveness of saw palmetto?",
         options: [
-          '"It doesn't hurt me anymore when I urinate."',
+          '"It doesn\'t hurt me anymore when I urinate."',
           '"I frequently urinate at night."',
           '"My urinary stream has remained the same."',
           '"I experience urinary dribbling occasionally."'
@@ -415,8 +677,8 @@
       }
     ];
 
-    // Application State
-    let currentMode = "study"; // study | mock30 | wrong | bookmarked
+    // App State
+    let currentMode = "study";
     let activePool = [];
     let filteredQuestions = [];
     let currentPage = 1;
@@ -424,6 +686,14 @@
     let userAnswers = {};
     let bookmarks = new Set();
     let wrongIds = new Set();
+    let isAdminLoggedIn = false;
+    let currentUserEmail = null;
+
+    let managedUsers = [
+      { id: "u1", name: "Fatima Al Mansoori", email: "fatima.rn@example.com", approved: true, answered: 45, correct: 38 },
+      { id: "u2", name: "Bilal Ahmed", email: "bilal.pn@example.com", approved: false, answered: 0, correct: 0 },
+      { id: "u3", name: "Mariam Hassan", email: "mariam.an@example.com", approved: false, answered: 12, correct: 9 }
+    ];
 
     async function loadExternalQuestionBank(existingQuestions = []) {
       try {
@@ -455,6 +725,306 @@
       el.classList.remove("hidden");
     }
 
+    function escapeHtml(text = "") {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Auth & Admin Controls
+    function openAuthModal() {
+      const m = document.getElementById("authModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeAuthModal() {
+      const m = document.getElementById("authModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function setAuthMessage(msg, isError = false) {
+      const box = document.getElementById("authMessage");
+      box.textContent = msg;
+      box.className = `text-xs p-3 rounded-lg border ${
+        isError ? "bg-rose-50 text-rose-800 border-rose-200" : "bg-emerald-50 text-emerald-800 border-emerald-200"
+      }`;
+      box.classList.remove("hidden");
+    }
+
+    function continueAsGuest() {
+      currentUserEmail = "candidate@practice";
+      document.getElementById("sessionRoleLabel").textContent = "Practice Bank Active";
+      document.getElementById("btnAuthAction").textContent = "Sign In";
+    }
+
+    function handleAuthButton() {
+      if (isAdminLoggedIn) {
+        isAdminLoggedIn = false;
+        currentUserEmail = null;
+        document.getElementById("sessionRoleLabel").textContent = "Practice Mode Ready";
+        document.getElementById("btnAuthAction").textContent = "Sign In / Account";
+        updateAdminGate();
+        showStatus("Signed out from Admin session.");
+        return;
+      }
+      openAuthModal();
+    }
+
+    function quickAdminSignIn() {
+      isAdminLoggedIn = true;
+      currentUserEmail = ADMIN_EMAIL;
+      document.getElementById("sessionRoleLabel").textContent = `Admin (${ADMIN_EMAIL})`;
+      document.getElementById("btnAuthAction").textContent = "Sign Out Admin";
+      updateAdminGate();
+      renderAdminLists();
+      showStatus("Admin session active.");
+    }
+
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPassword").value;
+
+      if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        quickAdminSignIn();
+        closeAuthModal();
+        return;
+      }
+
+      const foundUser = managedUsers.find((u) => u.email.toLowerCase() === email);
+      if (foundUser && !foundUser.approved) {
+        setAuthMessage("Your account is pending Admin approval (approved: false). Please contact Admin.", true);
+        return;
+      }
+
+      currentUserEmail = email;
+      document.getElementById("sessionRoleLabel").textContent = `Signed In: ${email}`;
+      document.getElementById("btnAuthAction").textContent = "Sign Out";
+      closeAuthModal();
+      showStatus(`Signed in as ${email}.`);
+    }
+
+    function registerCandidate() {
+      const name = document.getElementById("authName").value.trim() || "New Candidate";
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      if (!email) {
+        setAuthMessage("Please enter an email address first.", true);
+        return;
+      }
+      if (!managedUsers.some((u) => u.email.toLowerCase() === email)) {
+        managedUsers.push({
+          id: "u_" + Date.now(),
+          name,
+          email,
+          approved: false,
+          answered: 0,
+          correct: 0
+        });
+      }
+      renderAdminLists();
+      setAuthMessage("Access request submitted! Awaiting Admin approval (approved: true).");
+    }
+
+    function toggleAdminPanel(forceState) {
+      const sec = document.getElementById("adminConsoleSection");
+      const shouldShow = typeof forceState === "boolean" ? forceState : sec.classList.contains("hidden");
+      sec.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) {
+        updateAdminGate();
+        renderAdminLists();
+      }
+    }
+
+    function updateAdminGate() {
+      document.getElementById("adminGateBox").classList.toggle("hidden", isAdminLoggedIn);
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll(".admin-tab-panel").forEach((el) => el.classList.add("hidden"));
+      document.getElementById("adminTab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        const active = btn.dataset.adminTab === tabName;
+        btn.className = `admin-tab-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer ${
+          active ? "font-semibold bg-indigo-600 text-white" : "font-medium bg-indigo-900 text-indigo-100"
+        }`;
+      });
+    }
+
+    function toggleUserApproval(userId) {
+      const u = managedUsers.find((item) => item.id === userId);
+      if (!u) return;
+      u.approved = !u.approved;
+      renderAdminLists();
+      showStatus(`Updated ${u.email} approval status: approved = ${u.approved}`);
+    }
+
+    function adminAddUser(e) {
+      e.preventDefault();
+      const name = document.getElementById("newUserName").value.trim();
+      const email = document.getElementById("newUserEmail").value.trim().toLowerCase();
+      const approved = document.getElementById("newUserApproved").value === "true";
+      managedUsers.push({
+        id: "u_" + Date.now(),
+        name,
+        email,
+        approved,
+        answered: 0,
+        correct: 0
+      });
+      e.target.reset();
+      renderAdminLists();
+      showStatus(`Added user ${email} (approved: ${approved}).`);
+    }
+
+    function adminAddSingleQuestion(e) {
+      e.preventDefault();
+      const maxId = questions.reduce((acc, q) => Math.max(acc, Number(q.id) || 0), 600);
+      const nextId = maxId + 1;
+      const pool = document.getElementById("singlePool").value;
+      const specialty = document.getElementById("singleSpecialty").value;
+      const answer = Number(document.getElementById("singleAnswer").value);
+      const stem = document.getElementById("singleStem").value.trim();
+      const options = [
+        document.getElementById("optA").value.trim(),
+        document.getElementById("optB").value.trim(),
+        document.getElementById("optC").value.trim(),
+        document.getElementById("optD").value.trim()
+      ];
+      const rationale = document.getElementById("singleRationale").value.trim() || "Clinical Rationale provided by Admin.";
+      const fileInput = document.getElementById("singleImageFile");
+
+      const pushQuestion = (imageUrl = null) => {
+        questions.push({
+          id: nextId,
+          pool,
+          poolLabel: pool === "core" ? "Core Bank" : "Expansion Bank",
+          specialty,
+          stem,
+          options,
+          answer,
+          rationale: "Clinical Rationale: " + rationale.replace(/^Clinical Rationale:\s*/i, ""),
+          imageUrl
+        });
+        e.target.reset();
+        activePool = [...questions];
+        applyFilters();
+        showStatus(`Added Question ID #${nextId} to bank.`);
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => pushQuestion(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        pushQuestion(null);
+      }
+    }
+
+    function handleBulkFileUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("bulkTextArea").value = String(reader.result || "");
+      };
+      reader.readAsText(file);
+    }
+
+    function parseBulkQuestions() {
+      const raw = document.getElementById("bulkTextArea").value.trim();
+      if (!raw) {
+        showStatus("No bulk text found to parse.");
+        return;
+      }
+      const blocks = raw.split(/\n\s*\n/).filter(Boolean);
+      let addedCount = 0;
+      let nextId = questions.reduce((acc, q) => Math.max(acc, Number(q.id) || 0), 600) + 1;
+
+      blocks.forEach((blk) => {
+        const lines = blk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 5) return;
+        const stemLine = lines[0].replace(/^(Questions?\s*\d+\s*[-:.]?|\d+[.)])\s*/i, "");
+        const opts = [];
+        let ansIdx = 0;
+        let rationale = "Clinical Rationale: Standard nursing licensing review.";
+
+        lines.slice(1).forEach((ln) => {
+          const optMatch = ln.match(/^(?:Option\s*)?([A-D])[.):-]\s*(.+)$/i);
+          const ansMatch = ln.match(/^(?:Right\s*answer|Answer|Ans)\s*[-:]\s*([A-D])/i);
+          const ratMatch = ln.match(/^(?:Clinical\s*rationale?|Rationale)\s*[-:]\s*(.+)$/i);
+          if (ansMatch) {
+            ansIdx = { A: 0, B: 1, C: 2, D: 3 }[ansMatch[1].toUpperCase()] ?? 0;
+          } else if (ratMatch) {
+            rationale = "Clinical Rationale: " + ratMatch[1].trim();
+          } else if (optMatch && opts.length < 4) {
+            opts.push(optMatch[2].trim());
+          }
+        });
+
+        if (stemLine && opts.length === 4) {
+          questions.push({
+            id: nextId++,
+            pool: "expansion",
+            poolLabel: "Expansion Bank",
+            specialty: "Adult Health / Med-Surg",
+            stem: stemLine,
+            options: opts,
+            answer: ansIdx,
+            rationale
+          });
+          addedCount++;
+        }
+      });
+
+      activePool = [...questions];
+      applyFilters();
+      showStatus(`Bulk import completed: ${addedCount} question(s) added.`);
+    }
+
+    function renderAdminLists() {
+      const pending = managedUsers.filter((u) => !u.approved);
+      document.getElementById("pendingApprovalCount").textContent = `${pending.length} Pending`;
+
+      document.getElementById("approvalsList").innerHTML = managedUsers.map((u) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50">
+          <div>
+            <div class="text-sm font-semibold text-slate-900">${escapeHtml(u.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(u.email)})</span></div>
+            <div class="text-xs ${u.approved ? "text-emerald-700" : "text-amber-700"} font-medium">
+              Status: approved = ${u.approved}
+            </div>
+          </div>
+          <button type="button" onclick="toggleUserApproval('${u.id}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              u.approved
+                ? "bg-amber-100 hover:bg-amber-200 text-amber-900"
+                : "bg-emerald-700 hover:bg-emerald-800 text-white"
+            }">
+            ${u.approved ? "Revoke Approval" : "Approve User"}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("usersReportList").innerHTML = managedUsers.map((u) => {
+        const acc = u.answered ? Math.round((u.correct / u.answered) * 100) : 0;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-white">
+            <div>
+              <div class="text-sm font-semibold text-slate-900">${escapeHtml(u.name)} • ${escapeHtml(u.email)}</div>
+              <div class="text-xs text-slate-500">Approved: ${u.approved ? "Yes" : "No"}</div>
+            </div>
+            <div class="text-xs font-semibold bg-slate-100 px-3 py-1.5 rounded-lg text-slate-700">
+              Answered: ${u.answered} | Correct: ${u.correct} | Accuracy: ${acc}%
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Duplicate Scanner
     function normalizeText(str = "") {
       return String(str)
         .toLowerCase()
@@ -576,14 +1146,7 @@
       showStatus(`Removed question ID #${id}. Total questions: ${questions.length}`);
     }
 
-    function escapeHtml(text = "") {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
+    // Modes, Filters, Pagination & Rendering
     function setMode(mode) {
       currentMode = mode;
       currentPage = 1;
@@ -615,6 +1178,20 @@
       showStatus(`Wrong-Answer Mock loaded (${activePool.length} questions).`);
     }
 
+    function startCustomMock() {
+      const poolVal = document.getElementById("poolFilter").value;
+      const specVal = document.getElementById("specialtyFilter").value;
+      const base = questions.filter((q) => {
+        const pOk = poolVal === "all" || (q.pool || "expansion") === poolVal;
+        const sOk = specVal === "all" || (q.specialty || "") === specVal;
+        return pOk && sOk;
+      });
+      activePool = [...base].sort(() => Math.random() - 0.5).slice(0, Math.min(20, base.length));
+      currentPage = 1;
+      renderQuestions(activePool);
+      showStatus(`Custom Mock generated with ${activePool.length} questions.`);
+    }
+
     function updateModeButtons() {
       const map = {
         study: "modeStudy",
@@ -625,11 +1202,9 @@
       Object.entries(map).forEach(([k, id]) => {
         const btn = document.getElementById(id);
         if (!btn) return;
-        if (k === currentMode) {
-          btn.className = "px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-900 text-white cursor-pointer";
-        } else {
-          btn.className = "px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer";
-        }
+        btn.className = k === currentMode
+          ? "px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-900 text-white cursor-pointer"
+          : "px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer";
       });
     }
 
@@ -764,6 +1339,8 @@
             </div>
 
             <h2 class="text-base font-semibold text-slate-900 leading-relaxed">${escapeHtml(q.stem)}</h2>
+
+            ${q.imageUrl ? `<img src="${q.imageUrl}" alt="Question diagram" class="max-h-64 rounded-lg border border-slate-200" />` : ""}
 
             <div class="space-y-2">
               ${(q.options || []).map((opt, idx) => {
