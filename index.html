@@ -563,7 +563,7 @@
     }
 
     // 2. APPLICATION STATE
-    const ADMIN_EMAILS = ["admin@nursesabroad.com", "rahmankhan@nursesabroad.com"];
+    const ADMIN_EMAILS = ["admin@nursesabroad.org", "admin@nursesabroad.com", "rahmankhan@nursesabroad.com"];
     let currentUser = null;
     let currentUserProfile = null;
     let allQuestions = [];
@@ -797,7 +797,7 @@
 
     async function handleSignIn(e) {
       e.preventDefault();
-      const email = document.getElementById("signin-email").value.trim();
+      const email = document.getElementById("signin-email").value.trim().toLowerCase();
       const password = document.getElementById("signin-password").value;
       const btn = document.getElementById("btn-signin");
       btn.disabled = true;
@@ -806,7 +806,39 @@
         await auth.signInWithEmailAndPassword(email, password);
         showToast("Signed in successfully!", "success");
       } catch (err) {
-        showToast(err.message || "Authentication failed.", "error");
+        const code = err && err.code ? err.code : "";
+        // If default admin account does not yet exist in Firebase Auth, provision it automatically
+        if (ADMIN_EMAILS.includes(email) && (code === "auth/user-not-found" || code === "auth/invalid-credential")) {
+          try {
+            const cred = await auth.createUserWithEmailAndPassword(email, password);
+            await cred.user.updateProfile({ displayName: "Portal Administrator" });
+            await db.collection("users").doc(cred.user.uid).set({
+              uid: cred.user.uid,
+              name: "Portal Administrator",
+              email,
+              category: "RN",
+              authority: "UAE - DHA",
+              role: "admin",
+              approved: true,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+              progress: { attempted: {}, bookmarked: {} }
+            }, { merge: true });
+            showToast("Admin account provisioned & signed in!", "success");
+            return;
+          } catch (createErr) {
+            if (createErr && createErr.code === "auth/email-already-in-use") {
+              showToast("Account exists in Firebase Auth, but password did not match. Reset password or check Firebase Console -> Authentication -> Users.", "error");
+              return;
+            }
+            showToast((createErr.code ? `[${createErr.code}] ` : "") + (createErr.message || "Admin creation failed."), "error");
+            return;
+          }
+        }
+        const friendlyMsg =
+          code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found"
+            ? "Invalid email or password. If you haven't created this user in Firebase Auth yet, switch to 'Create Account' or check Firebase Users."
+            : (code ? `[${code}] ` : "") + (err.message || "Authentication failed.");
+        showToast(friendlyMsg, "error");
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<span>Sign In to Portal</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
@@ -820,17 +852,27 @@
       const category = document.getElementById("signup-category").value;
       const authority = document.getElementById("signup-authority").value;
       const phone = document.getElementById("signup-phone").value.trim();
-      const email = document.getElementById("signup-email").value.trim();
+      const email = document.getElementById("signup-email").value.trim().toLowerCase();
       const password = document.getElementById("signup-password").value;
       const btn = document.getElementById("btn-signup");
+
+      if (!email || !password || password.length < 6) {
+        showToast("Please enter a valid email and password (minimum 6 characters).", "warning");
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = "Creating account...";
       try {
         const cred = await auth.createUserWithEmailAndPassword(email, password);
-        await cred.user.updateProfile({ displayName: name });
-        const isDefaultAdmin = ADMIN_EMAILS.includes(email.toLowerCase());
-        await db.collection("users").doc(cred.user.uid).set({
+        try {
+          await cred.user.updateProfile({ displayName: name });
+        } catch (profileErr) {
+          console.warn("Display name update warning:", profileErr.message);
+        }
+
+        const isDefaultAdmin = ADMIN_EMAILS.includes(email);
+        const profilePayload = {
           uid: cred.user.uid,
           name,
           email,
@@ -841,10 +883,35 @@
           approved: isDefaultAdmin ? true : false,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           progress: { attempted: {}, bookmarked: {} }
-        });
+        };
+
+        try {
+          await db.collection("users").doc(cred.user.uid).set(profilePayload, { merge: true });
+        } catch (fsErr) {
+          console.warn("Firestore user profile write warning:", fsErr.message);
+          currentUserProfile = profilePayload;
+          showToast("Auth account created! Note: Firestore rules blocked profile doc write—check Firestore Rules.", "warning");
+          return;
+        }
+
         showToast("Account created! Checking access status...", "success");
       } catch (err) {
-        showToast(err.message || "Sign up failed.", "error");
+        const code = err && err.code ? err.code : "";
+        let msg = err.message || "Sign up failed.";
+        if (code === "auth/email-already-in-use") {
+          msg = "This email is already registered in Firebase Authentication. Try Sign In or use another email.";
+        } else if (code === "auth/weak-password") {
+          msg = "Password is too weak. Use at least 6 characters.";
+        } else if (code === "auth/invalid-email") {
+          msg = "Invalid email format. Please check the email address.";
+        } else if (code === "auth/operation-not-allowed") {
+          msg = "Email/Password sign-up is disabled in Firebase Console -> Authentication -> Sign-in method.";
+        } else if (code === "auth/network-request-failed") {
+          msg = "Network error while contacting Firebase Authentication. Check internet/ad-blocker/VPN.";
+        } else if (code) {
+          msg = `[${code}] ${msg}`;
+        }
+        showToast(msg, "error");
       } finally {
         btn.disabled = false;
         btn.textContent = "Register Candidate Account";
@@ -879,25 +946,36 @@
         return;
       }
 
-      // Load or initialize user profile in Firestore
-      const userRef = db.collection("users").doc(user.uid);
-      let snap = await userRef.get();
-      if (!snap.exists) {
-        const isDefaultAdmin = ADMIN_EMAILS.includes((user.email || "").toLowerCase());
-        const newProfile = {
-          uid: user.uid,
-          name: user.displayName || user.email.split("@")[0],
-          email: user.email,
-          category: "RN",
-          authority: "UAE - DHA",
-          role: isDefaultAdmin ? "admin" : "student",
-          approved: true, // Auto-approve existing auth users without profile doc
-          progress: { attempted: {}, bookmarked: {} }
-        };
-        await userRef.set(newProfile);
-        currentUserProfile = newProfile;
-      } else {
-        currentUserProfile = snap.data();
+      // Load or initialize user profile in Firestore (with safe fallback if rules restrict)
+      const isDefaultAdmin = ADMIN_EMAILS.includes((user.email || "").toLowerCase());
+      const fallbackProfile = {
+        uid: user.uid,
+        name: user.displayName || (user.email ? user.email.split("@")[0] : "Candidate"),
+        email: user.email || "",
+        category: "RN",
+        authority: "UAE - DHA",
+        role: isDefaultAdmin ? "admin" : "student",
+        approved: true,
+        progress: { attempted: {}, bookmarked: {} }
+      };
+
+      try {
+        const userRef = db.collection("users").doc(user.uid);
+        const snap = await userRef.get();
+        if (!snap.exists) {
+          await userRef.set(fallbackProfile, { merge: true });
+          currentUserProfile = fallbackProfile;
+        } else {
+          currentUserProfile = { ...fallbackProfile, ...snap.data() };
+          if (isDefaultAdmin && currentUserProfile.role !== "admin") {
+            await userRef.set({ role: "admin", approved: true }, { merge: true });
+            currentUserProfile.role = "admin";
+            currentUserProfile.approved = true;
+          }
+        }
+      } catch (profileErr) {
+        console.warn("Firestore user profile fallback active:", profileErr.message);
+        currentUserProfile = fallbackProfile;
       }
 
       // Check Admin-gated approval
