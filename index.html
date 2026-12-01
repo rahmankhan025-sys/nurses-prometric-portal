@@ -1538,7 +1538,7 @@ Options: ${q.options.join(" | ")}`;
       }
 
       // Split blocks by question number pattern (e.g., "1.", "Q1.", "1)")
-      const blocks = raw.split(/\r?\n(?=(?:Q?\d+[\.\)]\s))/i)).map(b => b.trim()).filter(Boolean);
+      const blocks = raw.split(/\r?\n(?=(?:Q?\d+[\.\)]\s))/i).map(b => b.trim()).filter(Boolean);
       const parsed = [];
 
       blocks.forEach((block, i) => {
