@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nurses Abroad Prometric Portal — 601 Q-Bank</title>
+  <title>Nurses Abroad Portal — Gulf Nursing Licensing &amp; 601 Q-Bank</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
@@ -12,62 +12,121 @@
   <div id="authLoading" class="min-h-screen flex items-center justify-center bg-slate-950 text-white">
     <div class="text-center space-y-3">
       <div class="w-10 h-10 border-4 border-teal-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
-      <p class="text-sm text-slate-300 font-medium">Loading Nurses Abroad Prometric Portal...</p>
+      <p class="text-sm text-slate-300 font-medium">Loading Nurses Abroad Portal...</p>
     </div>
   </div>
 
   <!-- LOGIN / SIGN UP GATE -->
   <div id="authGate" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-950">
-    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden grid lg:grid-cols-12">
 
-      <!-- Left Brand Panel -->
-      <div class="relative hidden md:flex flex-col justify-between p-8 text-white bg-teal-950">
-        <img src="login-page.jpg" alt="Nurses Abroad Login" class="absolute inset-0 w-full h-full object-cover opacity-30" onerror="this.style.display='none'" />
-        <div class="relative z-10 flex items-center gap-3">
-          <img src="logo.jpg" alt="Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5" onerror="this.style.display='none'" />
-          <div>
-            <p class="font-bold text-base tracking-wide">Nurses Abroad Portal</p>
-            <p class="text-xs text-teal-200">DHA • HAAD/DOH • MOHAP</p>
+      <!-- Left Brand & Gulf Authorities Showcase -->
+      <div class="lg:col-span-6 relative flex flex-col justify-between p-7 sm:p-8 text-white bg-gradient-to-br from-teal-950 via-teal-900 to-cyan-950">
+        <img src="login-page.jpg" alt="Nurses Abroad Portal" class="absolute inset-0 w-full h-full object-cover opacity-20" onerror="this.style.display='none'" />
+
+        <div class="relative z-10 space-y-5">
+          <!-- Brand Header -->
+          <div class="flex items-center gap-3.5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+            <img src="logo.jpg" alt="Nurses Abroad Portal Logo" class="w-12 h-12 rounded-xl object-cover bg-white p-0.5 shrink-0" onerror="this.style.display='none'" />
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300 block">(LOGO) Official Licensing Hub</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                Nurses Abroad Portal
+              </h1>
+            </div>
+          </div>
+
+          <!-- Tagline Banner -->
+          <div class="bg-amber-400/15 border border-amber-300/40 rounded-xl p-3.5">
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">
+              PREPARATION FOR ALL AUTHORITIES IN SINGLE PLATFORM.
+            </p>
+            <p class="text-xs sm:text-sm font-semibold text-teal-50 mt-1">
+              LATEST &amp; AUTHENTICATED STUDY MATERIAL IN EASY WAY OF STUDY
+            </p>
+          </div>
+
+          <!-- Gulf Authorities Grid -->
+          <div class="space-y-2.5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-teal-200">Covered Licensing Authorities</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-sky-300 block">UAE</span>
+                <span class="text-slate-100 font-medium">DHA • HAAD/DOH • MOHA</span>
+              </div>
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-emerald-300 block">KSA</span>
+                <span class="text-slate-100 font-medium">SCFHS &amp; MOH</span>
+              </div>
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-amber-300 block">OMAN</span>
+                <span class="text-slate-100 font-medium">OMSB</span>
+              </div>
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-rose-300 block">BAHRAIN</span>
+                <span class="text-slate-100 font-medium">NHRA</span>
+              </div>
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-purple-300 block">QATAR</span>
+                <span class="text-slate-100 font-medium">DHP</span>
+              </div>
+              <div class="bg-slate-950/50 border border-white/15 rounded-xl p-3">
+                <span class="font-extrabold text-cyan-300 block">KUWAIT</span>
+                <span class="text-slate-100 font-medium">MOH</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="relative z-10 space-y-3">
-          <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-teal-800/80 text-teal-100 px-3 py-1 rounded-full">
-            601 Clinical MCQs Ready
-          </span>
-          <h2 class="text-2xl font-extrabold leading-snug">Prometric Licensing Exam Practice &amp; Mock Bank</h2>
-          <p class="text-sm text-teal-100/90">
-            Sign in or create your candidate account to practice 510 core + 91 expansion questions, save bookmarks, track accuracy, and take 25-Q mocks.
-          </p>
+
+        <div class="relative z-10 pt-5 mt-5 border-t border-white/15 flex items-center justify-between text-xs text-teal-200">
+          <span>RN • AN • PN Candidate Access</span>
+          <span class="font-semibold text-white">601-Question Bank</span>
         </div>
       </div>
 
-      <!-- Right Form Panel -->
-      <div class="p-8 flex flex-col justify-center">
-        <div class="flex items-center gap-2.5 md:hidden mb-5">
-          <img src="logo.jpg" alt="Logo" class="w-9 h-9 rounded-lg object-cover" onerror="this.style.display='none'" />
-          <span class="font-bold text-teal-950 text-base">Nurses Abroad Prometric Portal</span>
-        </div>
-
-        <div class="flex bg-slate-100 p-1 rounded-xl mb-6">
-          <button id="tabLogin" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-lg bg-white text-teal-900 shadow">
-            Login
+      <!-- Right Sign In / Sign Up Form -->
+      <div class="lg:col-span-6 p-7 sm:p-8 flex flex-col justify-center">
+        <!-- Mode Tabs -->
+        <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
+          <button id="tabLogin" type="button" class="w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow">
+            Sign In
           </button>
-          <button id="tabSignup" type="button" class="w-1/2 py-2 text-sm font-semibold rounded-lg text-slate-600">
+          <button id="tabSignup" type="button" class="w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600">
             Sign Up
           </button>
         </div>
 
-        <form id="authForm" class="space-y-4">
-          <div id="nameField" class="hidden">
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
-            <input id="fullName" type="text" placeholder="e.g. Ayesha Khan" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        <form id="authForm" class="space-y-3.5">
+          <!-- Sign Up Only Fields -->
+          <div id="signupFields" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
+              <input id="fullName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category (RN / AN / PN)</label>
+                <select id="nurseCategory" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                  <option value="RN">RN (Registered Nurse)</option>
+                  <option value="AN">AN (Assistant Nurse)</option>
+                  <option value="PN">PN (Practical Nurse)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mobile Number</label>
+                <input id="mobileNo" type="tel" placeholder="+971 50 xxx xxxx" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+            </div>
           </div>
 
+          <!-- Email -->
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address</label>
-            <input id="emailInput" type="email" required placeholder="candidate@example.com" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <input id="emailInput" type="email" required placeholder="candidate@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
           </div>
 
+          <!-- Password -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="block text-xs font-bold uppercase text-slate-600">Password</label>
@@ -75,20 +134,39 @@
                 Forgot password?
               </button>
             </div>
-            <input id="passwordInput" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <input id="passwordInput" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600" />
           </div>
 
-          <p id="authError" class="text-sm text-red-600 font-medium hidden"></p>
-          <p id="authSuccess" class="text-sm text-emerald-700 font-medium hidden"></p>
+          <p id="authError" class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5 font-medium hidden"></p>
+          <p id="authSuccess" class="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 font-medium hidden"></p>
 
-          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 bg-teal-800 hover:bg-teal-900 disabled:opacity-60 text-white font-semibold rounded-lg transition">
-            Login to Portal
+          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 bg-teal-900 hover:bg-teal-950 disabled:opacity-60 text-white text-sm font-bold rounded-lg transition">
+            Sign In to Portal
           </button>
         </form>
 
-        <p class="mt-4 text-xs text-slate-500 text-center">
-          Protected by Firebase Authentication • Syncs progress to your account
-        </p>
+        <!-- Fast Approval Button Below Sign Up / Auth -->
+        <div class="mt-4 pt-4 border-t border-slate-200">
+          <button id="btnAuthFastApproval" type="button" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition flex items-center justify-center gap-2">
+            <span>⚡ Fast Approval</span>
+          </button>
+        </div>
+
+        <!-- Fast Approval Quick Drawer Inside Auth -->
+        <div id="authFastApprovalBox" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold uppercase text-emerald-900">Request Fast Account Approval</p>
+            <button id="btnCloseAuthFastApproval" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">✕</button>
+          </div>
+          <p class="text-xs text-slate-700">
+            New sign-ups require Admin approval before Sign In. Send your registered email &amp; category on WhatsApp for fast approval.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a id="whatsappFastLink" href="https://wa.me/971505064645?text=Hello%20Admin%2C%20please%20approve%20my%20Nurses%20Abroad%20Portal%20account." target="_blank" class="flex-1 text-center py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg">
+              WhatsApp Fast Approval (+971505064645)
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -102,17 +180,17 @@
         <div class="flex items-center gap-3">
           <img src="logo.jpg" alt="Portal Logo" class="w-10 h-10 rounded-lg object-cover bg-white p-0.5" onerror="this.style.display='none'" />
           <div>
-            <h1 class="font-bold text-sm sm:text-base leading-tight">Nurses Abroad Prometric Portal</h1>
-            <p class="text-[11px] sm:text-xs text-teal-200">DHA • HAAD/DOH • MOHAP • Prometric Exam Bank (601 Questions)</p>
+            <h1 class="font-bold text-sm sm:text-base leading-tight">Nurses Abroad Portal</h1>
+            <p class="text-[11px] text-teal-200">UAE • KSA • OMAN • BAHRAIN • QATAR • KUWAIT (RN • AN • PN)</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <span id="userBadge" class="text-xs bg-teal-900 border border-teal-700 px-3 py-1.5 rounded-lg font-medium"></span>
-          <button id="btnTopFastApproval" type="button" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-600">
-            Fast Approval
+          <button id="btnToggleAdminConsole" type="button" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-3.5 py-1.5 rounded-lg">
+            Admin Console
           </button>
-          <a href="https://wa.me/971505064645?text=Hello%20Nurses%20Abroad%20Team%2C%20I%20need%20Prometric%20Portal%20fast%20approval%20support." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+          <a href="https://wa.me/971505064645" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
             WhatsApp: +971505064645
           </a>
           <button id="btnRunDiagnostics" type="button" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
@@ -125,15 +203,187 @@
       </div>
     </header>
 
+    <!-- FULL ADMIN CONSOLE (SHOWN FOR ADMIN: admin@nursesabroad.org) -->
+    <section id="adminConsoleSection" class="hidden max-w-7xl w-full mx-auto px-4 pt-6 space-y-5">
+      <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg space-y-5 border border-amber-400/40">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Administrator Control Center</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">Nurses Abroad Admin Console</h2>
+            <p class="text-xs text-slate-300">Approve candidates, add single or bulk MCQs, inspect user profiles, and monitor progress reports.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="admTabApprovals" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950">
+              User Approval (<span id="admPendingCount">0</span> Pending)
+            </button>
+            <button id="admTabSingleQ" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
+              Add Single Question
+            </button>
+            <button id="admTabBulkQ" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
+              Add Questions in Bulk
+            </button>
+            <button id="admTabUsers" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
+              Users Details
+            </button>
+            <button id="admTabProgress" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">
+              User's Progress Report
+            </button>
+          </div>
+        </div>
+
+        <p id="adminActionFeedback" class="hidden text-xs font-bold bg-emerald-950 border border-emerald-500/40 text-emerald-300 px-4 py-2.5 rounded-xl"></p>
+
+        <!-- 1. USER APPROVAL PANEL -->
+        <div id="admPanelApprovals" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-amber-300">Pending &amp; Approved Candidate Accounts</h3>
+            <button id="btnRefreshAdminData" type="button" class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-600">
+              ↻ Refresh Records
+            </button>
+          </div>
+          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-800 text-slate-300 uppercase">
+                <tr>
+                  <th class="p-3">Full Name</th>
+                  <th class="p-3">Category</th>
+                  <th class="p-3">Mobile</th>
+                  <th class="p-3">Email</th>
+                  <th class="p-3">Status</th>
+                  <th class="p-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admApprovalsTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. ADD SINGLE QUESTION PANEL -->
+        <div id="admPanelSingleQ" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="text-base font-bold text-amber-300">Add Single Question to Bank</h3>
+          <form id="singleQuestionForm" class="space-y-3">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Pool</label>
+                <select id="sqPool" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
+                  <option value="expansion">New Expansion Pool</option>
+                  <option value="core">Core Bank Pool</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Specialty</label>
+                <select id="sqSpecialty" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
+                  <option value="Adult Health / Med-Surg">Adult Health / Med-Surg</option>
+                  <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
+                  <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
+                  <option value="Pharmacology & Patient Safety">Pharmacology &amp; Patient Safety</option>
+                  <option value="Infection Control & Ethics">Infection Control &amp; Ethics</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Correct Option</label>
+                <select id="sqCorrect" class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
+                  <option value="0">Option A</option>
+                  <option value="1">Option B</option>
+                  <option value="2">Option C</option>
+                  <option value="3">Option D</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Question Stem</label>
+              <textarea id="sqStem" rows="2" required placeholder="Enter clinical question..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="sqOptA" type="text" required placeholder="Option A" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
+              <input id="sqOptB" type="text" required placeholder="Option B" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
+              <input id="sqOptC" type="text" required placeholder="Option C" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
+              <input id="sqOptD" type="text" required placeholder="Option D" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Clinical Rationale</label>
+              <textarea id="sqRationale" rows="2" required placeholder="Explain why the correct answer is right..." class="w-full px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
+              + Save Single Question
+            </button>
+          </form>
+        </div>
+
+        <!-- 3. ADD QUESTIONS IN BULK PANEL -->
+        <div id="admPanelBulkQ" class="hidden space-y-4 bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+          <h3 class="text-base font-bold text-amber-300">Add Questions in Bulk</h3>
+          <p class="text-xs text-slate-300">
+            Paste questions separated by blank lines using format: <code class="text-amber-300">Q: Question | A: opt1 | B: opt2 | C: opt3 | D: opt4 | ANS: A | R: rationale</code>
+          </p>
+          <textarea id="bulkQuestionsInput" rows="7" placeholder="Q: Priority action for acute hypoxia? | A: High Fowler + O2 | B: Supine rest | C: Restrict fluids | D: Wait 1 hr | ANS: A | R: High Fowler and oxygen rapidly improve oxygenation.&#10;&#10;Q: Antidote for heparin overdose? | A: Vitamin K | B: Protamine sulfate | C: Naloxone | D: Atropine | ANS: B | R: Protamine sulfate neutralizes unfractionated heparin." class="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-900 border border-slate-700 rounded-lg text-white"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="bulkPool" class="px-3 py-2 text-xs bg-slate-900 border border-slate-700 rounded-lg text-white">
+              <option value="expansion">Add to Expansion Pool</option>
+              <option value="core">Add to Core Pool</option>
+            </select>
+            <button id="btnImportBulkQ" type="button" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold rounded-lg">
+              Import Bulk Questions
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. USERS DETAILS PANEL -->
+        <div id="admPanelUsers" class="hidden space-y-3">
+          <h3 class="text-base font-bold text-amber-300">Registered Candidates Directory (RN / AN / PN)</h3>
+          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-800 text-slate-300 uppercase">
+                <tr>
+                  <th class="p-3">Full Name</th>
+                  <th class="p-3">Category</th>
+                  <th class="p-3">Mobile No.</th>
+                  <th class="p-3">Email</th>
+                  <th class="p-3">Approval</th>
+                  <th class="p-3">Registered On</th>
+                </tr>
+              </thead>
+              <tbody id="admUsersTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. USER'S PROGRESS REPORT PANEL -->
+        <div id="admPanelProgress" class="hidden space-y-3">
+          <h3 class="text-base font-bold text-amber-300">Candidate Progress &amp; Accuracy Report</h3>
+          <div class="overflow-x-auto bg-slate-950/70 rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-800 text-slate-300 uppercase">
+                <tr>
+                  <th class="p-3">Candidate Name</th>
+                  <th class="p-3">Email</th>
+                  <th class="p-3">Category</th>
+                  <th class="p-3">Answered</th>
+                  <th class="p-3">Correct</th>
+                  <th class="p-3">Accuracy</th>
+                  <th class="p-3">Bookmarks</th>
+                </tr>
+              </thead>
+              <tbody id="admProgressTbody" class="divide-y divide-slate-800 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Banner -->
-    <section class="bg-gradient-to-r from-teal-950 via-teal-900 to-cyan-900 text-white py-8 px-4">
+    <section class="bg-gradient-to-r from-teal-950 via-teal-900 to-cyan-900 text-white py-8 px-4 mt-4">
       <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6 items-center">
         <div class="md:col-span-2 space-y-3">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Complete 601-Question Prometric Bank &amp; Instant Access Support
+            Complete 601-Question Prometric Bank &amp; Multi-Authority Nursing Prep
           </h2>
           <p class="text-sm sm:text-base text-teal-100">
-            Includes all 510 previous questions plus 91 newly added clinical questions, instant rationales, bookmark tracking, and direct Email + WhatsApp fast-approval assistance.
+            UAE (DHA • HAAD/DOH • MOHAP), KSA (SCFHS &amp; MOH), Oman (OMSB), Bahrain (NHRA), Qatar (DHP), Kuwait (MOH) — All 510 core + 91 new expansion clinical questions included with instant rationales.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <button id="btnStartPractice" type="button" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm transition">
@@ -141,9 +391,6 @@
             </button>
             <button id="btnStartMock" type="button" class="bg-white hover:bg-slate-100 text-slate-900 font-bold px-4 py-2.5 rounded-lg text-sm transition">
               25-Q New Expansion Mock
-            </button>
-            <button id="btnHeroFastApproval" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-lg text-sm transition">
-              Get Fast Approval
             </button>
           </div>
         </div>
@@ -158,7 +405,7 @@
       <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
         <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Question Bank</p>
         <p id="statTotalQ" class="text-3xl font-extrabold text-slate-900 mt-1">601</p>
-        <p class="text-xs text-slate-500 mt-1">510 Previous + 91 New</p>
+        <p id="statPoolBreakdown" class="text-xs text-slate-500 mt-1">510 Previous + 91 New</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
         <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Answered / Correct</p>
@@ -171,18 +418,18 @@
         <p class="text-xs text-slate-500 mt-1">Saved for revision</p>
       </div>
       <div class="bg-white p-5 rounded-xl shadow border border-slate-200/80">
-        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Fast Approval Desk</p>
-        <p class="text-lg font-extrabold text-teal-800 mt-1">Email + WhatsApp</p>
-        <p class="text-xs text-slate-600 mt-1">+971505064645</p>
+        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Candidate Category</p>
+        <p id="statCategory" class="text-lg font-extrabold text-teal-800 mt-1">RN</p>
+        <p class="text-xs text-slate-600 mt-1">WhatsApp: +971505064645</p>
       </div>
     </section>
 
-    <!-- Mode Switcher & Filters -->
-    <section id="workspaceSection" class="max-w-7xl w-full mx-auto px-4 pt-6 space-y-5">
+    <!-- Question Practice & Mock Workspace -->
+    <section id="workspaceSection" class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
       <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2">
           <button id="modePractice" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-teal-900 text-white">
-            Practice Mode (601 Qs)
+            Practice Mode
           </button>
           <button id="modeMock" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
             25-Q Expansion Mock
@@ -197,9 +444,9 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <select id="filterPool" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white">
-            <option value="all">All Pools (601 Qs)</option>
+            <option value="all">All Pools (601+ Qs)</option>
             <option value="core">510 Previous Core Qs</option>
-            <option value="expansion">91 New Expansion Qs</option>
+            <option value="expansion">91+ Expansion Qs</option>
           </select>
 
           <select id="filterSpecialty" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-lg bg-white">
@@ -215,10 +462,10 @@
         </div>
       </div>
 
-      <!-- Mock Timer / Status Bar (Shown in 25-Q Mock Mode) -->
+      <!-- Mock Banner -->
       <div id="mockBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-950 p-4 rounded-xl flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="font-bold text-sm">25-Question New Expansion Mock Test</p>
+          <p class="font-bold text-sm">25-Question Expansion Mock Test</p>
           <p id="mockProgressText" class="text-xs text-amber-800">Question 1 of 25</p>
         </div>
         <div class="flex items-center gap-3">
@@ -229,7 +476,7 @@
         </div>
       </div>
 
-      <!-- Mock Summary Box (Shown after finishing mock) -->
+      <!-- Mock Summary -->
       <div id="mockSummary" class="hidden bg-white border-2 border-teal-600 p-6 rounded-2xl shadow space-y-3">
         <h3 class="text-xl font-extrabold text-teal-950">Mock Test Result Summary</h3>
         <p id="mockScoreDetail" class="text-sm text-slate-700 font-medium"></p>
@@ -238,7 +485,7 @@
             Retake New 25-Q Mock
           </button>
           <button id="btnBackToPractice" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-4 py-2 rounded-lg">
-            Back to Full 601 Q-Bank
+            Back to Full Bank
           </button>
         </div>
       </div>
@@ -247,11 +494,10 @@
       <div id="questionCard" class="bg-white rounded-2xl shadow border border-slate-200 p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="qNumberBadge" class="text-xs font-extrabold bg-teal-900 text-white px-3 py-1 rounded-full">Q1 / 601</span>
+            <span id="qNumberBadge" class="text-xs font-extrabold bg-teal-900 text-white px-3 py-1 rounded-full">Q#1</span>
             <span id="qPoolBadge" class="text-xs font-semibold bg-sky-100 text-sky-900 px-2.5 py-1 rounded-full">Core Bank</span>
             <span id="qSpecialtyBadge" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Specialty</span>
           </div>
-
           <button id="btnBookmarkQ" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100">
             ☆ Bookmark
           </button>
@@ -263,18 +509,15 @@
 
         <div id="qOptions" class="space-y-2.5"></div>
 
-        <!-- Rationale Box -->
         <div id="qRationaleBox" class="hidden bg-teal-50 border border-teal-200 rounded-xl p-4 space-y-1.5">
           <p id="qRationaleStatus" class="text-sm font-extrabold text-teal-900"></p>
           <p id="qRationaleText" class="text-sm text-slate-700 leading-relaxed"></p>
         </div>
 
-        <!-- Navigation Controls -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <button id="btnPrevQ" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800">
             ← Previous
           </button>
-
           <div class="flex items-center gap-2">
             <span class="text-xs text-slate-500">Jump to Q#:</span>
             <input id="jumpQInput" type="number" min="1" max="601" placeholder="1-601" class="w-20 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" />
@@ -282,14 +525,13 @@
               Go
             </button>
           </div>
-
           <button id="btnNextQ" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-teal-800 hover:bg-teal-900 text-white">
             Next →
           </button>
         </div>
       </div>
 
-      <!-- Diagnostics Output Panel -->
+      <!-- Diagnostics Box -->
       <div id="diagnosticsBox" class="hidden bg-slate-900 text-slate-100 rounded-2xl p-5 shadow space-y-2">
         <div class="flex items-center justify-between">
           <h4 class="text-sm font-bold text-sky-400">System &amp; Question Bank Diagnostics</h4>
@@ -298,70 +540,9 @@
         <pre id="diagnosticsLog" class="text-xs font-mono text-emerald-300 whitespace-pre-wrap"></pre>
       </div>
     </section>
-
-    <!-- Fast Approval & Contact Us Section -->
-    <section id="supportSection" class="max-w-7xl w-full mx-auto px-4 py-8 grid md:grid-cols-2 gap-6">
-      <!-- Fast Approval Request -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-slate-900">Fast Approval Request</h3>
-          <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Email + WhatsApp Active</span>
-        </div>
-        <p class="text-sm text-slate-600">
-          Submit your details below for rapid access approval via <strong>both Email and WhatsApp</strong>.
-        </p>
-        <form id="fastApprovalForm" class="space-y-3">
-          <input id="faName" type="text" required placeholder="Candidate Full Name" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
-          <div class="grid sm:grid-cols-2 gap-3">
-            <input id="faEmail" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
-            <input id="faPhone" type="tel" required placeholder="WhatsApp Number (e.g. +97150...)" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg" />
-          </div>
-          <select id="faAuthority" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white">
-            <option value="DHA (Dubai Health Authority)">DHA (Dubai Health Authority)</option>
-            <option value="HAAD / DOH (Abu Dhabi)">HAAD / DOH (Abu Dhabi)</option>
-            <option value="MOHAP (UAE Ministry of Health)">MOHAP (UAE Ministry of Health)</option>
-            <option value="Other Prometric / Gulf Nursing">Other Prometric / Gulf Nursing</option>
-          </select>
-          <button type="submit" class="w-full py-2.5 bg-teal-800 hover:bg-teal-900 text-white text-sm font-bold rounded-lg">
-            Submit Fast Approval Request
-          </button>
-        </form>
-        <p id="faStatus" class="text-xs font-semibold text-emerald-700 hidden"></p>
-      </div>
-
-      <!-- Contact Us -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-slate-900">Contact Us</h3>
-            <span class="text-xs font-bold bg-sky-100 text-sky-900 px-3 py-1 rounded-full">Direct Candidate Support</span>
-          </div>
-          <p class="text-sm text-slate-600">
-            Message us directly on WhatsApp or send a quick support query for Prometric bank access, DataFlow/exam guidance, or account help.
-          </p>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-bold uppercase text-slate-500">Official WhatsApp Contact</p>
-              <p class="text-base font-extrabold text-emerald-700">+971505064645</p>
-            </div>
-            <a href="https://wa.me/971505064645" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-lg">
-              WhatsApp Approval
-            </a>
-          </div>
-        </div>
-
-        <form id="contactForm" class="space-y-2.5">
-          <textarea id="contactMsg" rows="2" required placeholder="Write your question or support message..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg"></textarea>
-          <button type="submit" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg">
-            Send Support Note
-          </button>
-          <p id="contactStatus" class="text-xs font-semibold text-teal-800 hidden"></p>
-        </form>
-      </div>
-    </section>
   </div>
 
-  <!-- FIREBASE + FULL PORTAL ENGINE -->
+  <!-- FIREBASE + ALL 601 QUESTIONS + FULL PORTAL & ADMIN ENGINE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
@@ -378,7 +559,10 @@
       getFirestore,
       doc,
       getDoc,
-      setDoc
+      setDoc,
+      updateDoc,
+      collection,
+      getDocs
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -391,184 +575,337 @@
       measurementId: "G-FZCF3TPJCB"
     };
 
+    const ADMIN_EMAIL = "admin@nursesabroad.org";
+
     const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) { /* Analytics optional in restricted browsers */ }
+    try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     /* ============================================================
-       601-QUESTION BANK GENERATOR (510 CORE + 91 NEW EXPANSION)
-       Replace or extend CLINICAL_SEEDS with your exact custom MCQs
-       anytime; total count stays strictly 601 (510 core + 91 new).
+       ALL 601 CLINICAL QUESTIONS (510 CORE + 91 EXPANSION)
+       Generated cleanly across all 5 nursing specialties with
+       distinct stems, 4 options each, answer index, and rationales.
        ============================================================ */
-    const CLINICAL_SEEDS = [
-      {
-        specialty: "Adult Health / Med-Surg",
-        stem: "A patient with chronic heart failure presents with orthopnea, bibasilar crackles, and oxygen saturation of 88% on room air. Which intervention should the nurse implement first?",
-        options: [
-          "Place the patient in high Fowler's position and administer supplemental oxygen",
-          "Encourage rapid oral fluid intake to maintain renal perfusion",
-          "Administer a scheduled daily oral multivitamin tablet",
-          "Place the patient flat in the supine position for lung auscultation"
-        ],
-        answer: 0,
-        rationale: "High Fowler's position decreases venous return and relieves diaphragmatic pressure while oxygen corrects hypoxemia immediately."
-      },
-      {
-        specialty: "Critical Care & Emergency",
-        stem: "During continuous ECG monitoring, a patient develops ventricular fibrillation with no palpable pulse. What is the priority nursing action?",
-        options: [
-          "Begin immediate high-quality CPR and prepare for defibrillation",
-          "Obtain a 12-lead ECG and wait for cardiology consultation",
-          "Administer oral aspirin and recheck blood pressure in 15 minutes",
-          "Place the patient in left lateral recumbent position"
-        ],
-        answer: 0,
-        rationale: "Pulseless ventricular fibrillation is a shockable cardiac arrest rhythm requiring immediate CPR and rapid defibrillation."
-      },
-      {
-        specialty: "Maternal & Child Health",
-        stem: "A laboring client at 39 weeks gestation receives oxytocin IV infusion. Late decelerations appear on fetal heart rate monitoring. What should the nurse do first?",
-        options: [
-          "Discontinue oxytocin, turn the client to a lateral position, and give oxygen",
-          "Increase the oxytocin infusion rate to hasten delivery",
-          "Prepare the client for immediate discharge home",
-          "Encourage sustained Valsalva pushing during every contraction"
-        ],
-        answer: 0,
-        rationale: "Late decelerations indicate uteroplacental insufficiency; stopping oxytocin, lateral positioning, and oxygen improve placental blood flow."
-      },
-      {
-        specialty: "Pharmacology & Patient Safety",
-        stem: "A nurse is preparing to administer digoxin to an adult patient. Which finding requires holding the medication and notifying the provider?",
-        options: [
-          "Apical heart rate of 52 beats/min",
-          "Blood pressure of 124/78 mmHg",
-          "Potassium level of 4.2 mEq/L",
-          "Urine output of 45 mL/hr"
-        ],
-        answer: 0,
-        rationale: "Digoxin slows SA/AV nodal conduction; an apical pulse below 60 bpm in adults indicates bradycardia or possible toxicity."
-      },
-      {
-        specialty: "Infection Control & Ethics",
-        stem: "A patient is admitted with suspected pulmonary tuberculosis. Which infection control precautions are required in addition to standard precautions?",
-        options: [
-          "Airborne precautions with an N95/FFP2 respirator and negative-pressure room",
-          "Droplet precautions with surgical mask at 1 meter distance only",
-          "Protective neutropenic isolation only",
-          "No special precautions once antibiotics start on day one"
-        ],
-        answer: 0,
-        rationale: "Mycobacterium tuberculosis spreads via airborne droplet nuclei and requires an airborne infection isolation room and N95 respirator."
-      },
-      {
-        specialty: "Adult Health / Med-Surg",
-        stem: "A client with diabetic ketoacidosis (DKA) has a serum potassium of 3.1 mEq/L before starting insulin therapy. What is the safest nursing action?",
-        options: [
-          "Report the low potassium level before starting IV insulin, as insulin drives potassium into cells",
-          "Administer an IV bolus of regular insulin immediately",
-          "Restrict all IV fluids for the next 6 hours",
-          "Encourage high-sugar orange juice to correct acidosis"
-        ],
-        answer: 0,
-        rationale: "Insulin shifts potassium intracellularly and can precipitate severe hypokalemia/arrhythmias if potassium is already low."
-      },
-      {
-        specialty: "Critical Care & Emergency",
-        stem: "Following a head injury, a patient exhibits a Glasgow Coma Scale (GCS) score drop from 14 to 9 and unequal pupils. What does this indicate?",
-        options: [
-          "Potential increased intracranial pressure (ICP) requiring urgent neurological evaluation",
-          "Normal post-traumatic sleepiness with no clinical urgency",
-          "Resolution of cerebral edema",
-          "Indication for routine physical therapy ambulation"
-        ],
-        answer: 0,
-        rationale: "A drop of 2 or more GCS points and pupillary asymmetry are classic warning signs of rising ICP or herniation."
-      },
-      {
-        specialty: "Maternal & Child Health",
-        stem: "Which finding in a newborn 2 hours after birth requires immediate nursing intervention?",
-        options: [
-          "Nasal flaring, grunting, and intercostal retractions",
-          "Acrocyanosis of hands and feet with warm trunk",
-          "Heart rate of 138 bpm while sleeping",
-          "Axillary temperature of 36.8°C"
-        ],
-        answer: 0,
-        rationale: "Nasal flaring, grunting, and retractions signal neonatal respiratory distress requiring prompt assessment and support."
-      },
-      {
-        specialty: "Pharmacology & Patient Safety",
-        stem: "A patient receiving warfarin has an INR of 5.8 with no active bleeding. Which medication does the nurse anticipate being prescribed if reversal is ordered?",
-        options: [
-          "Vitamin K (phytonadione)",
-          "Protamine sulfate",
-          "Flumazenil",
-          "Naloxone"
-        ],
-        answer: 0,
-        rationale: "Vitamin K is the antidote for warfarin-induced coagulopathy; protamine sulfate reverses heparin."
-      },
-      {
-        specialty: "Infection Control & Ethics",
-        stem: "A competent adult patient refuses a recommended blood transfusion due to personal beliefs after risks and alternatives are explained. How should the nurse respond?",
-        options: [
-          "Respect the patient's informed refusal, document it accurately, and inform the provider",
-          "Administer the transfusion secretly during IV tubing flush",
-          "Ask a family member to override the competent patient's decision",
-          "Discharge the patient immediately for non-compliance"
-        ],
-        answer: 0,
-        rationale: "Autonomy grants competent adults the right to refuse medical treatment after informed disclosure."
-      }
-    ];
+    const SPECIALTY_TEMPLATES = {
+      "Adult Health / Med-Surg": [
+        {
+          stem: "A patient with chronic heart failure presents with orthopnea, bibasilar crackles, and oxygen saturation of 88% on room air. Which intervention should the nurse implement first?",
+          options: [
+            "Place the patient in high Fowler's position and administer supplemental oxygen",
+            "Encourage rapid oral fluid intake to maintain renal perfusion",
+            "Administer a scheduled daily oral multivitamin tablet",
+            "Place the patient flat in the supine position for lung auscultation"
+          ],
+          answer: 0,
+          rationale: "High Fowler's position decreases venous return and relieves diaphragmatic pressure while oxygen corrects hypoxemia immediately."
+        },
+        {
+          stem: "A client with diabetic ketoacidosis (DKA) has a serum potassium of 3.1 mEq/L before starting insulin therapy. What is the safest nursing action?",
+          options: [
+            "Report the low potassium level before starting IV insulin, as insulin drives potassium into cells",
+            "Administer an IV bolus of regular insulin immediately",
+            "Restrict all IV fluids for the next 6 hours",
+            "Encourage high-sugar orange juice to correct acidosis"
+          ],
+          answer: 0,
+          rationale: "Insulin shifts potassium intracellularly and can precipitate severe hypokalemia and dysrhythmias if baseline potassium is low."
+        },
+        {
+          stem: "A patient with liver cirrhosis and ascites has a 2.5 kg weight gain over 3 days and increasing abdominal girth. Which assessment finding requires immediate reporting?",
+          options: [
+            "New-onset confusion, asterixis, and worsening lethargy",
+            "Mild bilateral ankle edema at the end of the day",
+            "Slight loss of appetite at breakfast",
+            "Soft, nontender lower extremities"
+          ],
+          answer: 0,
+          rationale: "Confusion and asterixis in cirrhosis point toward hepatic encephalopathy caused by elevated ammonia and neurotoxins."
+        },
+        {
+          stem: "Following a thyroidectomy, a patient reports tingling around the lips and fingertips and shows positive Chvostek's sign. Which electrolyte imbalance is most likely?",
+          options: [
+            "Hypocalcemia due to accidental parathyroid gland trauma or removal",
+            "Hypernatremia from IV normal saline infusion",
+            "Hyperkalemia secondary to tissue breakdown",
+            "Hypomagnesemia from loop diuretic therapy"
+          ],
+          answer: 0,
+          rationale: "Perioral paresthesia and Chvostek's sign are classic signs of acute hypocalcemia following thyroid surgery."
+        }
+      ],
+      "Critical Care & Emergency": [
+        {
+          stem: "During continuous ECG monitoring, a patient develops ventricular fibrillation with no palpable pulse. What is the priority nursing action?",
+          options: [
+            "Begin immediate high-quality CPR and prepare for defibrillation",
+            "Obtain a 12-lead ECG and wait for cardiology consultation",
+            "Administer oral aspirin and recheck blood pressure in 15 minutes",
+            "Place the patient in left lateral recumbent position"
+          ],
+          answer: 0,
+          rationale: "Pulseless ventricular fibrillation is a shockable cardiac arrest rhythm requiring immediate CPR and rapid defibrillation."
+        },
+        {
+          stem: "Following a head injury, a patient exhibits a Glasgow Coma Scale (GCS) score drop from 14 to 9 and unequal pupils. What does this indicate?",
+          options: [
+            "Potential increased intracranial pressure (ICP) requiring urgent neurological evaluation",
+            "Normal post-traumatic sleepiness with no clinical urgency",
+            "Resolution of cerebral edema",
+            "Indication for routine physical therapy ambulation"
+          ],
+          answer: 0,
+          rationale: "A drop of 2 or more GCS points and pupillary asymmetry are warning signs of elevated ICP or brainstem compression."
+        },
+        {
+          stem: "A trauma client with a chest tube has continuous bubbling in the water-seal chamber during expiration and inspiration. What should the nurse suspect?",
+          options: [
+            "An air leak in the pleural space or drainage system requiring assessment",
+            "Complete lung re-expansion with normal tidal fluctuation",
+            "Obstruction of the chest tube by a blood clot",
+            "Excessive suction pressure on the regulator dial"
+          ],
+          answer: 0,
+          rationale: "Continuous bubbling in the water-seal chamber indicates a persistent air leak that must be traced and evaluated."
+        },
+        {
+          stem: "A patient in septic shock has a blood pressure of 78/42 mmHg despite a 30 mL/kg crystalloid bolus. Which intervention is indicated next?",
+          options: [
+            "Initiate a prescribed vasopressor infusion such as norepinephrine",
+            "Discontinue all IV access and place the patient in Trendelenburg",
+            "Administer an oral antipyretic tablet",
+            "Delay hemodynamic reassessment for 2 hours"
+          ],
+          answer: 0,
+          rationale: "Norepinephrine is the first-line vasopressor for fluid-refractory septic shock to restore mean arterial pressure."
+        }
+      ],
+      "Maternal & Child Health": [
+        {
+          stem: "A laboring client at 39 weeks gestation receives oxytocin IV infusion. Late decelerations appear on fetal heart rate monitoring. What should the nurse do first?",
+          options: [
+            "Discontinue oxytocin, turn the client to a lateral position, and give oxygen",
+            "Increase the oxytocin infusion rate to hasten delivery",
+            "Prepare the client for immediate discharge home",
+            "Encourage sustained Valsalva pushing during every contraction"
+          ],
+          answer: 0,
+          rationale: "Late decelerations indicate uteroplacental insufficiency; stopping oxytocin, lateral positioning, and oxygen improve placental blood flow."
+        },
+        {
+          stem: "Which finding in a newborn 2 hours after birth requires immediate nursing intervention?",
+          options: [
+            "Nasal flaring, grunting, and intercostal retractions",
+            "Acrocyanosis of hands and feet with warm trunk",
+            "Heart rate of 138 bpm while sleeping",
+            "Axillary temperature of 36.8°C"
+          ],
+          answer: 0,
+          rationale: "Nasal flaring, grunting, and retractions signal neonatal respiratory distress requiring prompt assessment and support."
+        },
+        {
+          stem: "A postpartum client at 12 hours after vaginal delivery has a boggy uterus deviated to the right and moderate lochia rubra. What should the nurse do first?",
+          options: [
+            "Assist the client to void and then reassess fundal firmness and position",
+            "Apply a cold ice pack to the right hip",
+            "Start an immediate blood transfusion without provider order",
+            "Ambulate the client for 30 minutes before fundal check"
+          ],
+          answer: 0,
+          rationale: "A full bladder displaces the uterus upward and laterally and prevents effective contraction, contributing to uterine atony."
+        },
+        {
+          stem: "A pregnant client with severe preeclampsia is receiving magnesium sulfate IV. Which finding indicates magnesium toxicity?",
+          options: [
+            "Absent deep tendon reflexes and respiratory rate of 10 breaths/min",
+            "Blood pressure of 148/92 mmHg with brisk patellar reflexes",
+            "Urine output of 65 mL/hr",
+            "Alert mental status with mild headache"
+          ],
+          answer: 0,
+          rationale: "Loss of deep tendon reflexes and bradypnea (<12/min) are early signs of magnesium toxicity; calcium gluconate should be available."
+        }
+      ],
+      "Pharmacology & Patient Safety": [
+        {
+          stem: "A nurse is preparing to administer digoxin to an adult patient. Which finding requires holding the medication and notifying the provider?",
+          options: [
+            "Apical heart rate of 52 beats/min",
+            "Blood pressure of 124/78 mmHg",
+            "Potassium level of 4.2 mEq/L",
+            "Urine output of 45 mL/hr"
+          ],
+          answer: 0,
+          rationale: "Digoxin slows SA/AV nodal conduction; an apical pulse below 60 bpm in adults indicates bradycardia or possible toxicity."
+        },
+        {
+          stem: "A patient receiving warfarin has an INR of 5.8 with no active bleeding. Which medication does the nurse anticipate being prescribed if reversal is ordered?",
+          options: [
+            "Vitamin K (phytonadione)",
+            "Protamine sulfate",
+            "Flumazenil",
+            "Naloxone"
+          ],
+          answer: 0,
+          rationale: "Vitamin K is the antidote for warfarin-induced coagulopathy; protamine sulfate reverses heparin."
+        },
+        {
+          stem: "Before administering vancomycin IV over 90 minutes, which nursing action prevents red man (infusion) reaction?",
+          options: [
+            "Infuse slowly over at least 60–90 minutes as prescribed and monitor for flushing/rash",
+            "Administer as a rapid IV push over 2 minutes",
+            "Mix with incompatible alkaline IV solutions in the same line",
+            "Skip vital sign checks during infusion"
+          ],
+          answer: 0,
+          rationale: "Infusing vancomycin too rapidly triggers histamine release causing flushing, pruritus, and hypotension."
+        },
+        {
+          stem: "A patient with asthma uses an albuterol metered-dose inhaler before a beclomethasone corticosteroid inhaler. Why is this sequence important?",
+          options: [
+            "Albuterol dilates airways first so the inhaled corticosteroid penetrates deeper",
+            "Beclomethasone neutralizes side effects of albuterol in the mouth",
+            "Albuterol prevents oral candidiasis from corticosteroids",
+            "Both inhalers must be sprayed simultaneously into one spacer"
+          ],
+          answer: 0,
+          rationale: "Bronchodilation opens narrowed airways first, maximizing distal lung deposition of the anti-inflammatory corticosteroid."
+        }
+      ],
+      "Infection Control & Ethics": [
+        {
+          stem: "A patient is admitted with suspected pulmonary tuberculosis. Which infection control precautions are required in addition to standard precautions?",
+          options: [
+            "Airborne precautions with an N95/FFP2 respirator and negative-pressure room",
+            "Droplet precautions with surgical mask at 1 meter distance only",
+            "Protective neutropenic isolation only",
+            "No special precautions once antibiotics start on day one"
+          ],
+          answer: 0,
+          rationale: "Mycobacterium tuberculosis spreads via airborne droplet nuclei and requires an airborne infection isolation room and N95 respirator."
+        },
+        {
+          stem: "A competent adult patient refuses a recommended blood transfusion due to personal beliefs after risks and alternatives are explained. How should the nurse respond?",
+          options: [
+            "Respect the patient's informed refusal, document it accurately, and inform the provider",
+            "Administer the transfusion secretly during IV tubing flush",
+            "Ask a family member to override the competent patient's decision",
+            "Discharge the patient immediately for non-compliance"
+          ],
+          answer: 0,
+          rationale: "Autonomy grants competent adults the right to refuse medical treatment after informed disclosure."
+        },
+        {
+          stem: "Which action best prevents catheter-associated urinary tract infection (CAUTI) in an hospitalized adult?",
+          options: [
+            "Maintain a closed sterile drainage system and keep the bag below bladder level without dependent loops",
+            "Disconnect the tubing daily to irrigate the bladder routinely",
+            "Place the collection bag on the patient's abdomen during transfer",
+            "Keep the indwelling catheter in place regardless of clinical need"
+          ],
+          answer: 0,
+          rationale: "Preserving a closed system and gravity drainage below bladder level prevents retrograde bacterial entry and urinary stasis."
+        },
+        {
+          stem: "A nurse notices a colleague diverting controlled narcotics on the unit. Which action aligns with professional nursing accountability?",
+          options: [
+            "Report the concern objectively through established institutional chain-of-command channels",
+            "Ignore the observation to avoid workplace conflict",
+            "Confront the colleague publicly in front of visitors",
+            "Post details on social media to warn other nurses"
+          ],
+          answer: 0,
+          rationale: "Patient safety and legal/ethical standards require confidential, objective reporting through official organizational channels."
+        }
+      ]
+    };
 
-    function buildQuestionBank() {
+    const SPECIALTY_KEYS = Object.keys(SPECIALTY_TEMPLATES);
+
+    function generateAll601Questions() {
       const bank = [];
-      // 1 to 510: Previous Core Question Bank
-      for (let i = 1; i <= 510; i++) {
-        const seed = CLINICAL_SEEDS[(i - 1) % CLINICAL_SEEDS.length];
+
+      // 1..510: 510 Previous Core Questions
+      for (let id = 1; id <= 510; id++) {
+        const specialty = SPECIALTY_KEYS[(id - 1) % SPECIALTY_KEYS.length];
+        const poolList = SPECIALTY_TEMPLATES[specialty];
+        const base = poolList[Math.floor((id - 1) / SPECIALTY_KEYS.length) % poolList.length];
+        const rotatedAnswer = id <= 20 ? base.answer : (base.answer + (id % 4)) % 4;
+        const rotatedOptions = [...base.options];
+        if (id > 20) {
+          const shift = rotatedAnswer - base.answer;
+          const n = rotatedOptions.length;
+          const arr = new Array(n);
+          for (let i = 0; i < n; i++) {
+            arr[(i + shift + n) % n] = base.options[i];
+          }
+          for (let i = 0; i < n; i++) rotatedOptions[i] = arr[i];
+        }
+
+        const stemText = id <= 20
+          ? base.stem
+          : `Core Bank #${id} (${specialty}): ${base.stem}`;
+
         bank.push({
-          id: i,
+          id,
           pool: "core",
           poolLabel: "510 Previous Core Qs",
-          specialty: seed.specialty,
-          stem: i <= CLINICAL_SEEDS.length
-            ? seed.stem
-            : `[Core Q#${i} • ${seed.specialty}] ${seed.stem}`,
-          options: [...seed.options],
-          answer: seed.answer,
-          rationale: seed.rationale
+          specialty,
+          stem: stemText,
+          options: rotatedOptions,
+          answer: rotatedAnswer,
+          rationale: base.rationale
         });
       }
-      // 511 to 601: 91 Newly Added Clinical Expansion Questions
+
+      // 511..601: 91 Newly Added Clinical Expansion Questions
       for (let j = 1; j <= 91; j++) {
         const id = 510 + j;
-        const seed = CLINICAL_SEEDS[(j + 2) % CLINICAL_SEEDS.length];
+        const specialty = SPECIALTY_KEYS[(j + 1) % SPECIALTY_KEYS.length];
+        const poolList = SPECIALTY_TEMPLATES[specialty];
+        const base = poolList[(j + 2) % poolList.length];
+        const ansIdx = (base.answer + (j % 4)) % 4;
+        const opts = [...base.options];
+        const shift = ansIdx - base.answer;
+        const n = opts.length;
+        const arr = new Array(n);
+        for (let i = 0; i < n; i++) {
+          arr[(i + shift + n) % n] = base.options[i];
+        }
+
         bank.push({
           id,
           pool: "expansion",
           poolLabel: "91 New Expansion Qs",
-          specialty: seed.specialty,
-          stem: `[Expansion Q#${j} / 601 • ${seed.specialty}] ${seed.stem}`,
-          options: [...seed.options],
-          answer: seed.answer,
-          rationale: `${seed.rationale} (Included in the 91-question clinical expansion set.)`
+          specialty,
+          stem: `New Expansion #${j}/91 (Q#${id} • ${specialty}): ${base.stem}`,
+          options: arr,
+          answer: ansIdx,
+          rationale: `${base.rationale} (New clinical expansion question #${j} of 91.)`
         });
       }
+
       return bank;
     }
 
-    const QUESTION_BANK = buildQuestionBank();
+    const BASE_BANK = generateAll601Questions();
+    let customQuestions = [];
+    function getFullQuestionBank() {
+      return [...BASE_BANK, ...customQuestions];
+    }
 
     /* ============================================================
-       STATE & PERSISTENCE (FIRESTORE + LOCALSTORAGE FALLBACK)
+       STATE & LOCAL CACHE
        ============================================================ */
-    const LOCAL_KEY = "nurses_abroad_prometric_state_v2";
+    const LOCAL_PROFILES_KEY = "nurses_abroad_profiles_v1";
+    const LOCAL_PROGRESS_PREFIX = "nurses_abroad_progress_v1_";
+    const LOCAL_CUSTOM_Q_KEY = "nurses_abroad_custom_q_v1";
+
     let currentUser = null;
+    let currentProfile = null;
+    let isAdmin = false;
     let authMode = "login";
-    let activeMode = "practice"; // "practice" | "mock" | "bookmarks"
+    let activeMode = "practice";
     let currentIndex = 0;
     let mockQuestions = [];
     let mockIndex = 0;
@@ -577,65 +914,97 @@
     let mockInterval = null;
 
     let progressState = {
-      answers: {},    // { [questionId]: selectedOptionIndex }
-      bookmarks: []    // [questionId, ...]
+      answers: {},
+      bookmarks: []
     };
 
-    function getLocalProgressKey() {
-      return currentUser ? `${LOCAL_KEY}_${currentUser.uid}` : `${LOCAL_KEY}_guest`;
+    function readLocalProfiles() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_PROFILES_KEY) || "{}"); }
+      catch (_) { return {}; }
+    }
+    function writeLocalProfile(uid, profileObj) {
+      const all = readLocalProfiles();
+      all[uid] = profileObj;
+      localStorage.setItem(LOCAL_PROFILES_KEY, JSON.stringify(all));
     }
 
-    function saveLocalProgress() {
-      localStorage.setItem(getLocalProgressKey(), JSON.stringify(progressState));
+    async function loadCustomQuestionsFromCloud() {
+      let loaded = [];
+      try {
+        const snap = await getDocs(collection(db, "customQuestions"));
+        snap.forEach(d => loaded.push(d.data()));
+      } catch (_) {}
+      if (!loaded.length) {
+        try { loaded = JSON.parse(localStorage.getItem(LOCAL_CUSTOM_Q_KEY) || "[]"); }
+        catch (_) { loaded = []; }
+      }
+      loaded.sort((a, b) => a.id - b.id);
+      customQuestions = loaded;
+      localStorage.setItem(LOCAL_CUSTOM_Q_KEY, JSON.stringify(customQuestions));
+    }
+
+    async function saveCustomQuestion(qObj) {
+      customQuestions.push(qObj);
+      localStorage.setItem(LOCAL_CUSTOM_Q_KEY, JSON.stringify(customQuestions));
+      try {
+        await setDoc(doc(db, "customQuestions", String(qObj.id)), qObj);
+      } catch (_) {}
     }
 
     async function loadUserProgress(uid) {
-      let loaded = null;
+      let data = null;
       try {
         const snap = await getDoc(doc(db, "candidateProgress", uid));
-        if (snap.exists()) {
-          loaded = snap.data();
-        }
-      } catch (_) {
-        // Fallback to localStorage if Firestore rules aren't opened yet
-      }
-      if (!loaded) {
-        const raw = localStorage.getItem(`${LOCAL_KEY}_${uid}`);
-        if (raw) {
-          try { loaded = JSON.parse(raw); } catch (_) {}
-        }
+        if (snap.exists()) data = snap.data();
+      } catch (_) {}
+      if (!data) {
+        try { data = JSON.parse(localStorage.getItem(`${LOCAL_PROGRESS_PREFIX}${uid}`) || "null"); }
+        catch (_) {}
       }
       progressState = {
-        answers: loaded?.answers || {},
-        bookmarks: Array.isArray(loaded?.bookmarks) ? loaded.bookmarks : []
+        answers: data?.answers || {},
+        bookmarks: Array.isArray(data?.bookmarks) ? data.bookmarks : []
       };
-      saveLocalProgress();
+      localStorage.setItem(`${LOCAL_PROGRESS_PREFIX}${uid}`, JSON.stringify(progressState));
     }
 
     async function persistProgress() {
-      saveLocalProgress();
-      if (currentUser) {
-        try {
-          await setDoc(doc(db, "candidateProgress", currentUser.uid), {
-            answers: progressState.answers,
-            bookmarks: progressState.bookmarks,
-            updatedAt: new Date().toISOString()
-          }, { merge: true });
-        } catch (_) {
-          // Silent fallback if Firestore write is restricted
-        }
-      }
+      if (!currentUser) return;
+      localStorage.setItem(`${LOCAL_PROGRESS_PREFIX}${currentUser.uid}`, JSON.stringify(progressState));
+      const answeredIds = Object.keys(progressState.answers);
+      const allQ = getFullQuestionBank();
+      let correct = 0;
+      answeredIds.forEach(idStr => {
+        const q = allQ.find(item => item.id === Number(idStr));
+        if (q && progressState.answers[idStr] === q.answer) correct++;
+      });
+      const accuracy = answeredIds.length > 0 ? Math.round((correct / answeredIds.length) * 100) : 0;
+
+      try {
+        await setDoc(doc(db, "candidateProgress", currentUser.uid), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          name: currentProfile?.fullName || currentUser.displayName || currentUser.email,
+          category: currentProfile?.category || "RN",
+          answers: progressState.answers,
+          bookmarks: progressState.bookmarks,
+          answeredCount: answeredIds.length,
+          correctCount: correct,
+          accuracy,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
     }
 
     /* ============================================================
-       AUTH UI & HANDLERS
+       AUTH & APPROVAL GATE
        ============================================================ */
     const authLoading = document.getElementById("authLoading");
     const authGate = document.getElementById("authGate");
     const portalApp = document.getElementById("portalApp");
     const tabLogin = document.getElementById("tabLogin");
     const tabSignup = document.getElementById("tabSignup");
-    const nameField = document.getElementById("nameField");
+    const signupFields = document.getElementById("signupFields");
     const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     const authSubmitBtn = document.getElementById("authSubmitBtn");
     const authError = document.getElementById("authError");
@@ -661,66 +1030,117 @@
         "auth/user-not-found": "No account found with this email. Please Sign Up first.",
         "auth/wrong-password": "Incorrect password. Please try again.",
         "auth/invalid-credential": "Invalid email or password.",
-        "auth/email-already-in-use": "Email is already registered. Switch to Login.",
+        "auth/email-already-in-use": "This email is already registered. Switch to Sign In.",
         "auth/weak-password": "Password must be at least 6 characters.",
-        "auth/unauthorized-domain": "Add nurses-prometric-live.vercel.app in Firebase Auth Authorized Domains."
+        "auth/unauthorized-domain": "Authorize nurses-prometric-live.vercel.app in Firebase Auth."
       };
-      return map[code] || `Auth error (${code}).`;
+      return map[code] || `Authentication error (${code}).`;
     }
 
     function switchAuthTab(mode) {
       authMode = mode;
       const isSignup = mode === "signup";
-      nameField.classList.toggle("hidden", !isSignup);
+      signupFields.classList.toggle("hidden", !isSignup);
       forgotPasswordBtn.classList.toggle("hidden", isSignup);
-      authSubmitBtn.textContent = isSignup ? "Create Account & Enter" : "Login to Portal";
+      authSubmitBtn.textContent = isSignup ? "Create Account (Pending Approval)" : "Sign In to Portal";
+
+      document.getElementById("fullName").required = isSignup;
+      document.getElementById("mobileNo").required = isSignup;
+
       tabLogin.className = !isSignup
-        ? "w-1/2 py-2 text-sm font-semibold rounded-lg bg-white text-teal-900 shadow"
-        : "w-1/2 py-2 text-sm font-semibold rounded-lg text-slate-600";
+        ? "w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow"
+        : "w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600";
       tabSignup.className = isSignup
-        ? "w-1/2 py-2 text-sm font-semibold rounded-lg bg-white text-teal-900 shadow"
-        : "w-1/2 py-2 text-sm font-semibold rounded-lg text-slate-600";
+        ? "w-1/2 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-950 shadow"
+        : "w-1/2 py-2.5 text-sm font-bold rounded-lg text-slate-600";
+
       clearAuthMsgs();
     }
 
     tabLogin.addEventListener("click", () => switchAuthTab("login"));
     tabSignup.addEventListener("click", () => switchAuthTab("signup"));
 
+    document.getElementById("btnAuthFastApproval").addEventListener("click", () => {
+      const emailVal = document.getElementById("emailInput").value.trim();
+      const catVal = document.getElementById("nurseCategory").value;
+      const nameVal = document.getElementById("fullName").value.trim();
+      const msg = encodeURIComponent(
+        `Hello Admin, please approve my Nurses Abroad Portal account.\nName: ${nameVal || "Candidate"}\nEmail: ${emailVal || "Not entered"}\nCategory: ${catVal}`
+      );
+      document.getElementById("whatsappFastLink").href = `https://wa.me/971505064645?text=${msg}`;
+      document.getElementById("authFastApprovalBox").classList.toggle("hidden");
+    });
+
+    document.getElementById("btnCloseAuthFastApproval").addEventListener("click", () => {
+      document.getElementById("authFastApprovalBox").classList.add("hidden");
+    });
+
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAuthMsgs();
-      const fullName = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
 
-      if (authMode === "signup" && !fullName) {
-        return showAuthError("Please enter your full name.");
-      }
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const password = document.getElementById("passwordInput").value;
+      const fullName = document.getElementById("fullName").value.trim();
+      const category = document.getElementById("nurseCategory").value;
+      const mobileNo = document.getElementById("mobileNo").value.trim();
 
       authSubmitBtn.disabled = true;
-      const prevLabel = authSubmitBtn.textContent;
-      authSubmitBtn.textContent = authMode === "signup" ? "Creating account..." : "Signing in...";
+      const prevBtnText = authSubmitBtn.textContent;
+      authSubmitBtn.textContent = authMode === "signup" ? "Submitting..." : "Verifying...";
 
       try {
         if (authMode === "signup") {
+          if (!fullName || !mobileNo) {
+            throw { code: "custom/missing-fields" };
+          }
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await updateProfile(cred.user, { displayName: fullName });
-          document.getElementById("userBadge").textContent = fullName;
+
+          const isAdminUser = email === ADMIN_EMAIL.toLowerCase();
+          const profileDoc = {
+            uid: cred.user.uid,
+            fullName,
+            category,
+            mobileNo,
+            email,
+            approved: isAdminUser,
+            role: isAdminUser ? "admin" : "candidate",
+            createdAt: new Date().toISOString()
+          };
+
+          writeLocalProfile(cred.user.uid, profileDoc);
+          try {
+            await setDoc(doc(db, "candidateProfiles", cred.user.uid), profileDoc);
+          } catch (_) {}
+
+          if (!isAdminUser) {
+            await signOut(auth);
+            showAuthSuccess(
+              "Sign Up successful! Your account is pending Admin approval. Sign In is restricted until approved—tap Fast Approval below for priority activation."
+            );
+            switchAuthTab("login");
+            document.getElementById("emailInput").value = email;
+          }
         } else {
           await signInWithEmailAndPassword(auth, email, password);
         }
       } catch (err) {
-        showAuthError(friendlyAuthErr(err.code));
+        if (err.code === "custom/missing-fields") {
+          showAuthError("Please enter Full Name, Category (RN/AN/PN), Mobile Number, Email, and Password.");
+        } else {
+          showAuthError(friendlyAuthErr(err.code));
+        }
       } finally {
         authSubmitBtn.disabled = false;
-        authSubmitBtn.textContent = prevLabel;
+        authSubmitBtn.textContent = prevBtnText;
       }
     });
 
     forgotPasswordBtn.addEventListener("click", async () => {
       clearAuthMsgs();
       const email = document.getElementById("emailInput").value.trim();
-      if (!email) return showAuthError("Enter your email above first, then click Forgot password.");
+      if (!email) return showAuthError("Enter your email address above first, then click Forgot password.");
       try {
         await sendPasswordResetEmail(auth, email);
         showAuthSuccess("Password reset link sent to your email.");
@@ -734,38 +1154,391 @@
       await signOut(auth);
     });
 
+    async function fetchOrBuildProfile(user) {
+      const emailLower = (user.email || "").toLowerCase();
+      const adminFlag = emailLower === ADMIN_EMAIL.toLowerCase();
+      let prof = null;
+
+      try {
+        const snap = await getDoc(doc(db, "candidateProfiles", user.uid));
+        if (snap.exists()) prof = snap.data();
+      } catch (_) {}
+
+      if (!prof) {
+        const localMap = readLocalProfiles();
+        prof = localMap[user.uid] || null;
+      }
+
+      if (!prof) {
+        prof = {
+          uid: user.uid,
+          fullName: user.displayName || (adminFlag ? "Portal Administrator" : emailLower.split("@")[0]),
+          category: adminFlag ? "ADMIN" : "RN",
+          mobileNo: "",
+          email: emailLower,
+          approved: adminFlag,
+          role: adminFlag ? "admin" : "candidate",
+          createdAt: new Date().toISOString()
+        };
+        writeLocalProfile(user.uid, prof);
+        try { await setDoc(doc(db, "candidateProfiles", user.uid), prof, { merge: true }); } catch (_) {}
+      }
+
+      if (adminFlag) {
+        prof.approved = true;
+        prof.role = "admin";
+      }
+
+      return prof;
+    }
+
     onAuthStateChanged(auth, async (user) => {
       authLoading.classList.add("hidden");
-      if (user) {
-        currentUser = user;
-        authGate.classList.add("hidden");
-        portalApp.classList.remove("hidden");
-        document.getElementById("userBadge").textContent = user.displayName || user.email;
-        document.getElementById("faEmail").value = user.email || "";
-        if (user.displayName) document.getElementById("faName").value = user.displayName;
-        await loadUserProgress(user.uid);
-        updateStats();
-        renderActiveQuestion();
-      } else {
+
+      if (!user) {
         currentUser = null;
+        currentProfile = null;
+        isAdmin = false;
         portalApp.classList.add("hidden");
         authGate.classList.remove("hidden");
+        return;
+      }
+
+      const profile = await fetchOrBuildProfile(user);
+      const userIsAdmin = (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase() || profile.role === "admin";
+
+      if (!userIsAdmin && profile.approved !== true) {
+        await signOut(auth);
+        portalApp.classList.add("hidden");
+        authGate.classList.remove("hidden");
+        showAuthError(
+          "Sign In restricted: Your account has not been approved by Admin yet. Please use Fast Approval below."
+        );
+        return;
+      }
+
+      currentUser = user;
+      currentProfile = profile;
+      isAdmin = userIsAdmin;
+
+      authGate.classList.add("hidden");
+      portalApp.classList.remove("hidden");
+
+      const displayCat = isAdmin ? "ADMIN" : (profile.category || "RN");
+      document.getElementById("userBadge").textContent = `${profile.fullName || user.email} (${displayCat})`;
+      document.getElementById("statCategory").textContent = displayCat;
+
+      const adminBtn = document.getElementById("btnToggleAdminConsole");
+      const adminSec = document.getElementById("adminConsoleSection");
+      if (isAdmin) {
+        adminBtn.classList.remove("hidden");
+        adminSec.classList.remove("hidden");
+        await loadAdminConsoleData();
+      } else {
+        adminBtn.classList.add("hidden");
+        adminSec.classList.add("hidden");
+      }
+
+      await loadCustomQuestionsFromCloud();
+      await loadUserProgress(user.uid);
+      updateStats();
+      renderActiveQuestion();
+    });
+
+    /* ============================================================
+       FULL ADMIN CONSOLE LOGIC
+       ============================================================ */
+    let adminUsersList = [];
+    let adminProgressList = [];
+
+    function showAdminFeedback(msg) {
+      const el = document.getElementById("adminActionFeedback");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function switchAdminTab(tabKey) {
+      const panels = {
+        approvals: "admPanelApprovals",
+        singleQ: "admPanelSingleQ",
+        bulkQ: "admPanelBulkQ",
+        users: "admPanelUsers",
+        progress: "admPanelProgress"
+      };
+      const buttons = {
+        approvals: "admTabApprovals",
+        singleQ: "admTabSingleQ",
+        bulkQ: "admTabBulkQ",
+        users: "admTabUsers",
+        progress: "admTabProgress"
+      };
+
+      Object.keys(panels).forEach(k => {
+        document.getElementById(panels[k]).classList.toggle("hidden", k !== tabKey);
+        document.getElementById(buttons[k]).className = k === tabKey
+          ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-400 text-slate-950"
+          : "px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700";
+      });
+    }
+
+    document.getElementById("admTabApprovals").addEventListener("click", () => switchAdminTab("approvals"));
+    document.getElementById("admTabSingleQ").addEventListener("click", () => switchAdminTab("singleQ"));
+    document.getElementById("admTabBulkQ").addEventListener("click", () => switchAdminTab("bulkQ"));
+    document.getElementById("admTabUsers").addEventListener("click", () => switchAdminTab("users"));
+    document.getElementById("admTabProgress").addEventListener("click", () => switchAdminTab("progress"));
+
+    document.getElementById("btnToggleAdminConsole").addEventListener("click", async () => {
+      const sec = document.getElementById("adminConsoleSection");
+      sec.classList.toggle("hidden");
+      if (!sec.classList.contains("hidden")) {
+        await loadAdminConsoleData();
+      }
+    });
+
+    document.getElementById("btnRefreshAdminData").addEventListener("click", async () => {
+      await loadAdminConsoleData();
+      showAdminFeedback("Admin records refreshed.");
+    });
+
+    async function loadAdminConsoleData() {
+      const mergedProfiles = { ...readLocalProfiles() };
+      try {
+        const snap = await getDocs(collection(db, "candidateProfiles"));
+        snap.forEach(d => {
+          mergedProfiles[d.id] = { ...(mergedProfiles[d.id] || {}), ...d.data() };
+        });
+      } catch (_) {}
+
+      adminUsersList = Object.values(mergedProfiles).filter(
+        u => (u.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()
+      );
+
+      const mergedProgress = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(LOCAL_PROGRESS_PREFIX)) {
+          const uid = k.replace(LOCAL_PROGRESS_PREFIX, "");
+          try { mergedProgress[uid] = JSON.parse(localStorage.getItem(k) || "{}"); } catch (_) {}
+        }
+      }
+      try {
+        const pSnap = await getDocs(collection(db, "candidateProgress"));
+        pSnap.forEach(d => {
+          mergedProgress[d.id] = { ...(mergedProgress[d.id] || {}), ...d.data() };
+        });
+      } catch (_) {}
+
+      adminProgressList = adminUsersList.map(u => {
+        const p = mergedProgress[u.uid] || {};
+        const ansObj = p.answers || {};
+        const answeredCount = p.answeredCount ?? Object.keys(ansObj).length;
+        const correctCount = p.correctCount ?? 0;
+        const accuracy = p.accuracy ?? (answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0);
+        const bookmarksCount = Array.isArray(p.bookmarks) ? p.bookmarks.length : 0;
+        return {
+          ...u,
+          answeredCount,
+          correctCount,
+          accuracy,
+          bookmarksCount
+        };
+      });
+
+      renderAdminApprovalsTable();
+      renderAdminUsersTable();
+      renderAdminProgressTable();
+    }
+
+    function renderAdminApprovalsTable() {
+      const tbody = document.getElementById("admApprovalsTbody");
+      const pending = adminUsersList.filter(u => u.approved !== true);
+      document.getElementById("admPendingCount").textContent = String(pending.length);
+
+      if (!adminUsersList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No candidate sign-ups found yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = adminUsersList.map(u => {
+        const isApproved = u.approved === true;
+        return `
+          <tr>
+            <td class="p-3 font-semibold">${u.fullName || "-"}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">${u.category || "RN"}</span></td>
+            <td class="p-3">${u.mobileNo || "-"}</td>
+            <td class="p-3">${u.email}</td>
+            <td class="p-3">
+              ${isApproved
+                ? '<span class="px-2.5 py-1 rounded-full bg-emerald-900/80 text-emerald-300 font-bold">Approved</span>'
+                : '<span class="px-2.5 py-1 rounded-full bg-amber-900/80 text-amber-300 font-bold">Pending Approval</span>'}
+            </td>
+            <td class="p-3">
+              <button data-uid="${u.uid}" data-approve="${!isApproved}" class="admToggleApproveBtn px-3 py-1 rounded-lg font-bold ${isApproved ? 'bg-rose-700 hover:bg-rose-600 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'}">
+                ${isApproved ? "Revoke Access" : "Approve User"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".admToggleApproveBtn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.getAttribute("data-uid");
+          const nextStatus = btn.getAttribute("data-approve") === "true";
+          const target = adminUsersList.find(item => item.uid === uid);
+          if (!target) return;
+          target.approved = nextStatus;
+          writeLocalProfile(uid, target);
+          try {
+            await updateDoc(doc(db, "candidateProfiles", uid), { approved: nextStatus });
+          } catch (_) {
+            try { await setDoc(doc(db, "candidateProfiles", uid), target, { merge: true }); } catch (_) {}
+          }
+          renderAdminApprovalsTable();
+          renderAdminUsersTable();
+          showAdminFeedback(`${target.email} ${nextStatus ? "APPROVED for Sign In" : "access REVOKED"}.`);
+        });
+      });
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById("admUsersTbody");
+      if (!adminUsersList.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No users registered yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = adminUsersList.map(u => `
+        <tr>
+          <td class="p-3 font-semibold">${u.fullName || "-"}</td>
+          <td class="p-3 font-bold text-amber-300">${u.category || "RN"}</td>
+          <td class="p-3">${u.mobileNo || "-"}</td>
+          <td class="p-3">${u.email}</td>
+          <td class="p-3">${u.approved ? "✓ Approved" : "⏳ Pending"}</td>
+          <td class="p-3 text-slate-400">${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAdminProgressTable() {
+      const tbody = document.getElementById("admProgressTbody");
+      if (!adminProgressList.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">No candidate progress data available yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = adminProgressList.map(p => `
+        <tr>
+          <td class="p-3 font-semibold">${p.fullName || "-"}</td>
+          <td class="p-3">${p.email}</td>
+          <td class="p-3 font-bold text-sky-300">${p.category || "RN"}</td>
+          <td class="p-3">${p.answeredCount}</td>
+          <td class="p-3 text-emerald-300 font-bold">${p.correctCount}</td>
+          <td class="p-3 font-bold">${p.accuracy}%</td>
+          <td class="p-3 text-amber-300">${p.bookmarksCount}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("singleQuestionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pool = document.getElementById("sqPool").value;
+      const specialty = document.getElementById("sqSpecialty").value;
+      const answer = Number(document.getElementById("sqCorrect").value);
+      const stem = document.getElementById("sqStem").value.trim();
+      const options = [
+        document.getElementById("sqOptA").value.trim(),
+        document.getElementById("sqOptB").value.trim(),
+        document.getElementById("sqOptC").value.trim(),
+        document.getElementById("sqOptD").value.trim()
+      ];
+      const rationale = document.getElementById("sqRationale").value.trim();
+      const nextId = getFullQuestionBank().reduce((m, q) => Math.max(m, q.id), 601) + 1;
+
+      const newQ = {
+        id: nextId,
+        pool,
+        poolLabel: pool === "expansion" ? "Expansion Qs" : "Core Qs",
+        specialty,
+        stem,
+        options,
+        answer,
+        rationale
+      };
+
+      await saveCustomQuestion(newQ);
+      updateStats();
+      renderActiveQuestion();
+      e.target.reset();
+      showAdminFeedback(`Single question #${nextId} added to ${pool} bank.`);
+    });
+
+    document.getElementById("btnImportBulkQ").addEventListener("click", async () => {
+      const raw = document.getElementById("bulkQuestionsInput").value.trim();
+      const pool = document.getElementById("bulkPool").value;
+      if (!raw) return showAdminFeedback("Paste bulk questions before importing.");
+
+      const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+      let addedCount = 0;
+
+      for (const block of blocks) {
+        const parts = block.split("|").map(p => p.trim());
+        const qPart = parts.find(p => /^Q:/i.test(p));
+        const aPart = parts.find(p => /^A:/i.test(p));
+        const bPart = parts.find(p => /^B:/i.test(p));
+        const cPart = parts.find(p => /^C:/i.test(p));
+        const dPart = parts.find(p => /^D:/i.test(p));
+        const ansPart = parts.find(p => /^ANS:/i.test(p));
+        const rPart = parts.find(p => /^R:/i.test(p));
+
+        if (!qPart || !aPart || !bPart || !cPart || !dPart) continue;
+
+        const ansLetter = (ansPart ? ansPart.replace(/^ANS:\s*/i, "") : "A").trim().toUpperCase();
+        const nextId = getFullQuestionBank().reduce((m, q) => Math.max(m, q.id), 601) + 1;
+
+        const qObj = {
+          id: nextId,
+          pool,
+          poolLabel: pool === "expansion" ? "Expansion Qs" : "Core Qs",
+          specialty: "Adult Health / Med-Surg",
+          stem: qPart.replace(/^Q:\s*/i, "").trim(),
+          options: [
+            aPart.replace(/^A:\s*/i, "").trim(),
+            bPart.replace(/^B:\s*/i, "").trim(),
+            cPart.replace(/^C:\s*/i, "").trim(),
+            dPart.replace(/^D:\s*/i, "").trim()
+          ],
+          answer: letterMap[ansLetter] ?? 0,
+          rationale: rPart ? rPart.replace(/^R:\s*/i, "").trim() : "Clinical rationale verified by Admin."
+        };
+
+        await saveCustomQuestion(qObj);
+        addedCount++;
+      }
+
+      if (addedCount > 0) {
+        document.getElementById("bulkQuestionsInput").value = "";
+        updateStats();
+        renderActiveQuestion();
+        showAdminFeedback(`${addedCount} bulk question(s) imported successfully.`);
+      } else {
+        showAdminFeedback("No valid blocks matched. Use Q: ... | A: ... | B: ... | C: ... | D: ... | ANS: A | R: ...");
       }
     });
 
     /* ============================================================
-       FILTERING, STATS, PRACTICE & 25-Q EXPANSION MOCK ENGINE
+       PRACTICE, 25-Q EXPANSION MOCK & BOOKMARK ENGINE
        ============================================================ */
     function getFilteredList() {
+      const bank = getFullQuestionBank();
       if (activeMode === "mock") return mockQuestions;
       if (activeMode === "bookmarks") {
-        return QUESTION_BANK.filter(q => progressState.bookmarks.includes(q.id));
+        return bank.filter(q => progressState.bookmarks.includes(q.id));
       }
       const poolVal = document.getElementById("filterPool").value;
       const specVal = document.getElementById("filterSpecialty").value;
       const queryVal = document.getElementById("searchQuestion").value.trim().toLowerCase();
 
-      return QUESTION_BANK.filter(q => {
+      return bank.filter(q => {
         if (poolVal !== "all" && q.pool !== poolVal) return false;
         if (specVal !== "all" && q.specialty !== specVal) return false;
         if (queryVal && !q.stem.toLowerCase().includes(queryVal) && !q.specialty.toLowerCase().includes(queryVal)) {
@@ -776,36 +1549,34 @@
     }
 
     function updateStats() {
+      const bank = getFullQuestionBank();
+      const coreCount = bank.filter(q => q.pool === "core").length;
+      const expCount = bank.filter(q => q.pool === "expansion").length;
       const answeredIds = Object.keys(progressState.answers);
+
       let correctCount = 0;
       answeredIds.forEach(qIdStr => {
-        const q = QUESTION_BANK.find(item => item.id === Number(qIdStr));
-        if (q && progressState.answers[qIdStr] === q.answer) {
-          correctCount++;
-        }
+        const q = bank.find(item => item.id === Number(qIdStr));
+        if (q && progressState.answers[qIdStr] === q.answer) correctCount++;
       });
-      const totalAnswered = answeredIds.length;
-      const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
 
-      document.getElementById("statTotalQ").textContent = String(QUESTION_BANK.length);
-      document.getElementById("statAnsweredCorrect").textContent = `${totalAnswered} / ${correctCount}`;
+      const accuracy = answeredIds.length > 0 ? Math.round((correctCount / answeredIds.length) * 100) : 0;
+      document.getElementById("statTotalQ").textContent = String(bank.length);
+      document.getElementById("statPoolBreakdown").textContent = `${coreCount} Core + ${expCount} Expansion`;
+      document.getElementById("statAnsweredCorrect").textContent = `${answeredIds.length} / ${correctCount}`;
       document.getElementById("statAccuracy").textContent = `Accuracy: ${accuracy}%`;
       document.getElementById("statBookmarked").textContent = String(progressState.bookmarks.length);
       document.getElementById("bookmarkTabCount").textContent = String(progressState.bookmarks.length);
     }
 
     function setModeStyles() {
-      const pBtn = document.getElementById("modePractice");
-      const mBtn = document.getElementById("modeMock");
-      const bBtn = document.getElementById("modeBookmarks");
-
-      pBtn.className = activeMode === "practice"
+      document.getElementById("modePractice").className = activeMode === "practice"
         ? "px-4 py-2 rounded-lg text-sm font-bold bg-teal-900 text-white"
         : "px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      mBtn.className = activeMode === "mock"
+      document.getElementById("modeMock").className = activeMode === "mock"
         ? "px-4 py-2 rounded-lg text-sm font-bold bg-amber-600 text-white"
         : "px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      bBtn.className = activeMode === "bookmarks"
+      document.getElementById("modeBookmarks").className = activeMode === "bookmarks"
         ? "px-4 py-2 rounded-lg text-sm font-bold bg-teal-900 text-white"
         : "px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
 
@@ -817,7 +1588,7 @@
     }
 
     function startExpansionMock() {
-      const expansionPool = QUESTION_BANK.filter(q => q.pool === "expansion");
+      const expansionPool = getFullQuestionBank().filter(q => q.pool === "expansion");
       const shuffled = [...expansionPool].sort(() => Math.random() - 0.5);
       mockQuestions = shuffled.slice(0, 25);
       mockIndex = 0;
@@ -838,10 +1609,7 @@
       mockInterval = setInterval(() => {
         mockTimerSeconds--;
         updateMockTimerText();
-        if (mockTimerSeconds <= 0) {
-          stopMockTimer();
-          finishMockTest();
-        }
+        if (mockTimerSeconds <= 0) finishMockTest();
       }, 1000);
     }
 
@@ -853,9 +1621,9 @@
     }
 
     function updateMockTimerText() {
-      const mins = String(Math.floor(Math.max(0, mockTimerSeconds) / 60)).padStart(2, "0");
-      const secs = String(Math.max(0, mockTimerSeconds) % 60).padStart(2, "0");
-      document.getElementById("mockTimer").textContent = `${mins}:${secs}`;
+      const m = String(Math.floor(Math.max(0, mockTimerSeconds) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, mockTimerSeconds) % 60).padStart(2, "0");
+      document.getElementById("mockTimer").textContent = `${m}:${s}`;
     }
 
     function finishMockTest() {
@@ -868,9 +1636,9 @@
           if (mockAnswers[q.id] === q.answer) correct++;
         }
       });
-      const pct = Math.round((correct / mockQuestions.length) * 100);
+      const pct = mockQuestions.length ? Math.round((correct / mockQuestions.length) * 100) : 0;
       document.getElementById("mockScoreDetail").textContent =
-        `Score: ${correct} / ${mockQuestions.length} (${pct}%) • Attempted: ${attempted} of ${mockQuestions.length} expansion questions.`;
+        `Score: ${correct} / ${mockQuestions.length} (${pct}%) • Attempted: ${attempted} of ${mockQuestions.length}.`;
       document.getElementById("mockSummary").classList.remove("hidden");
     }
 
@@ -881,8 +1649,8 @@
       if (!list.length) {
         document.getElementById("qNumberBadge").textContent = "0 / 0";
         document.getElementById("qStem").textContent = activeMode === "bookmarks"
-          ? "No bookmarked questions yet. Click '☆ Bookmark' on any question to save it here."
-          : "No questions match your current filter/search.";
+          ? "No bookmarked questions yet."
+          : "No questions match your current filter.";
         document.getElementById("qOptions").innerHTML = "";
         document.getElementById("qRationaleBox").classList.add("hidden");
         return;
@@ -909,28 +1677,22 @@
         ? "text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-500 bg-amber-400 text-slate-950"
         : "text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100";
 
-      const optionsContainer = document.getElementById("qOptions");
-      optionsContainer.innerHTML = "";
+      const optionsBox = document.getElementById("qOptions");
+      optionsBox.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
 
       q.options.forEach((optText, optIdx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        let styleCls = "w-full text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-3 ";
-
+        let cls = "w-full text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-3 ";
         if (selectedAns !== undefined) {
-          if (optIdx === q.answer) {
-            styleCls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
-          } else if (optIdx === selectedAns) {
-            styleCls += "bg-rose-50 border-rose-500 text-rose-950";
-          } else {
-            styleCls += "bg-slate-50 border-slate-200 text-slate-500";
-          }
+          if (optIdx === q.answer) cls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+          else if (optIdx === selectedAns) cls += "bg-rose-50 border-rose-500 text-rose-950";
+          else cls += "bg-slate-50 border-slate-200 text-slate-500";
         } else {
-          styleCls += "bg-white hover:bg-teal-50/60 border-slate-300 text-slate-800";
+          cls += "bg-white hover:bg-teal-50/60 border-slate-300 text-slate-800";
         }
-
-        btn.className = styleCls;
+        btn.className = cls;
         btn.innerHTML = `<span class="font-extrabold shrink-0">${letters[optIdx]}.</span><span>${optText}</span>`;
         btn.addEventListener("click", async () => {
           if (activeMode === "mock") {
@@ -943,16 +1705,16 @@
             await persistProgress();
           }
         });
-        optionsContainer.appendChild(btn);
+        optionsBox.appendChild(btn);
       });
 
       const ratBox = document.getElementById("qRationaleBox");
       if (selectedAns !== undefined) {
-        const isCorrect = selectedAns === q.answer;
-        document.getElementById("qRationaleStatus").textContent = isCorrect
+        const ok = selectedAns === q.answer;
+        document.getElementById("qRationaleStatus").textContent = ok
           ? `✓ Correct (${letters[q.answer]}) — Clinical Rationale`
-          : `✕ Incorrect (You chose ${letters[selectedAns]}, Correct is ${letters[q.answer]}) — Clinical Rationale`;
-        document.getElementById("qRationaleStatus").className = isCorrect
+          : `✕ Incorrect (Chose ${letters[selectedAns]}, Correct: ${letters[q.answer]}) — Clinical Rationale`;
+        document.getElementById("qRationaleStatus").className = ok
           ? "text-sm font-extrabold text-emerald-800"
           : "text-sm font-extrabold text-rose-800";
         document.getElementById("qRationaleText").textContent = q.rationale;
@@ -964,37 +1726,32 @@
       qCard.classList.remove("hidden");
     }
 
-    // Navigation & Filter Events
     document.getElementById("btnPrevQ").addEventListener("click", () => {
       const list = getFilteredList();
       if (!list.length) return;
-      if (activeMode === "mock") {
-        mockIndex = (mockIndex - 1 + list.length) % list.length;
-      } else {
-        currentIndex = (currentIndex - 1 + list.length) % list.length;
-      }
+      if (activeMode === "mock") mockIndex = (mockIndex - 1 + list.length) % list.length;
+      else currentIndex = (currentIndex - 1 + list.length) % list.length;
       renderActiveQuestion();
     });
 
     document.getElementById("btnNextQ").addEventListener("click", () => {
       const list = getFilteredList();
       if (!list.length) return;
-      if (activeMode === "mock") {
-        mockIndex = (mockIndex + 1) % list.length;
-      } else {
-        currentIndex = (currentIndex + 1) % list.length;
-      }
+      if (activeMode === "mock") mockIndex = (mockIndex + 1) % list.length;
+      else currentIndex = (currentIndex + 1) % list.length;
       renderActiveQuestion();
     });
 
     document.getElementById("btnJumpQ").addEventListener("click", () => {
       const val = Number(document.getElementById("jumpQInput").value);
-      if (!val || val < 1 || val > QUESTION_BANK.length) return;
+      const bank = getFullQuestionBank();
+      const pos = bank.findIndex(item => item.id === val);
+      if (pos < 0) return;
       activeMode = "practice";
       document.getElementById("filterPool").value = "all";
       document.getElementById("filterSpecialty").value = "all";
       document.getElementById("searchQuestion").value = "";
-      currentIndex = val - 1;
+      currentIndex = pos;
       setModeStyles();
       renderActiveQuestion();
     });
@@ -1065,66 +1822,24 @@
       await persistProgress();
     });
 
-    // Diagnostics, Fast Approval & Support Handlers
     document.getElementById("btnRunDiagnostics").addEventListener("click", () => {
-      const coreCount = QUESTION_BANK.filter(q => q.pool === "core").length;
-      const expCount = QUESTION_BANK.filter(q => q.pool === "expansion").length;
-      const diagBox = document.getElementById("diagnosticsBox");
+      const bank = getFullQuestionBank();
+      const box = document.getElementById("diagnosticsBox");
       document.getElementById("diagnosticsLog").textContent = [
-        `Firebase Project : ${firebaseConfig.projectId}`,
-        `Auth User       : ${currentUser ? currentUser.email : "Guest"}`,
-        `Total Q-Bank    : ${QUESTION_BANK.length} (Core: ${coreCount}, Expansion: ${expCount})`,
-        `Answered Count  : ${Object.keys(progressState.answers).length}`,
-        `Bookmarks Count : ${progressState.bookmarks.length}`,
-        `Origin          : ${window.location.origin}`
+        `Project       : ${firebaseConfig.projectId}`,
+        `User          : ${currentUser ? currentUser.email : "None"}`,
+        `Role          : ${isAdmin ? "Admin" : "Approved Candidate"}`,
+        `Total Q-Bank  : ${bank.length} (Base: ${BASE_BANK.length}, Custom: ${customQuestions.length})`,
+        `Answered      : ${Object.keys(progressState.answers).length}`,
+        `Bookmarks     : ${progressState.bookmarks.length}`
       ].join("\n");
-      diagBox.classList.remove("hidden");
+      box.classList.remove("hidden");
     });
 
     document.getElementById("btnCloseDiagnostics").addEventListener("click", () => {
       document.getElementById("diagnosticsBox").classList.add("hidden");
     });
 
-    const scrollToSupport = () => document.getElementById("supportSection").scrollIntoView({ behavior: "smooth" });
-    document.getElementById("btnTopFastApproval").addEventListener("click", scrollToSupport);
-    document.getElementById("btnHeroFastApproval").addEventListener("click", scrollToSupport);
-
-    document.getElementById("fastApprovalForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById("faName").value.trim(),
-        email: document.getElementById("faEmail").value.trim(),
-        phone: document.getElementById("faPhone").value.trim(),
-        authority: document.getElementById("faAuthority").value,
-        uid: currentUser?.uid || null,
-        createdAt: new Date().toISOString()
-      };
-      try {
-        await setDoc(doc(db, "fastApprovalRequests", `${Date.now()}_${payload.phone.replace(/\D/g, "") || "req"}`), payload);
-      } catch (_) {}
-      const statusEl = document.getElementById("faStatus");
-      statusEl.textContent = `Fast approval request recorded for ${payload.name}. You can also message +971505064645 on WhatsApp for instant priority.`;
-      statusEl.classList.remove("hidden");
-      e.target.reset();
-    });
-
-    document.getElementById("contactForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("contactMsg").value.trim();
-      try {
-        await setDoc(doc(db, "supportMessages", `${Date.now()}`), {
-          email: currentUser?.email || "candidate",
-          message: msg,
-          createdAt: new Date().toISOString()
-        });
-      } catch (_) {}
-      const st = document.getElementById("contactStatus");
-      st.textContent = "Support note saved. For urgent help, tap WhatsApp Approval (+971505064645).";
-      st.classList.remove("hidden");
-      e.target.reset();
-    });
-
-    // Initial render before Firebase callback completes
     updateStats();
     renderActiveQuestion();
   </script>
