@@ -5,22 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nurses Abroad Prometric Portal — Question Bank & Practice Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-  <!-- Top Header -->
+  <!-- Top Navigation & Action Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg sm:text-xl font-bold text-slate-900">Nurses Abroad Prometric Portal</h1>
-        <p class="text-xs text-slate-500">AN / RN / PN Licensing Exam Practice Bank • External JSON Sync + Duplicate Checker</p>
+        <p class="text-xs text-slate-500">AN / RN / PN Licensing Exam Practice Bank • External JSON Sync + Duplicate Scanner</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnFindDuplicates" onclick="openDuplicateModal()"
+        <button id="btnFindDuplicates" type="button" onclick="openDuplicateModal()"
           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
           <span>Find Duplicate Questions</span>
           <span id="dupBadge" class="bg-amber-700 text-amber-50 text-xs px-2 py-0.5 rounded-full">0</span>
         </button>
-        <button onclick="syncExternalBank()"
+        <button type="button" onclick="syncExternalBank()"
           class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer">
           Sync JSON
         </button>
@@ -28,24 +31,24 @@
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Main Workspace -->
   <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-4">
-    <!-- Mode & Mock Controls Bar -->
+    <!-- Study & Mock Mode Bar -->
     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
-        <button id="modeStudy" onclick="setMode('study')"
+        <button id="modeStudy" type="button" onclick="setMode('study')"
           class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-emerald-900 text-white cursor-pointer">
           Study Material (25/Page)
         </button>
-        <button id="modeMock30" onclick="startMock30()"
+        <button id="modeMock30" type="button" onclick="startMock30()"
           class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
           30-Q Mock Test
         </button>
-        <button id="modeWrong" onclick="startWrongMock()"
+        <button id="modeWrong" type="button" onclick="startWrongMock()"
           class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
           Wrong-Answer Mock (<span id="wrongCount">0</span>)
         </button>
-        <button id="modeBookmarked" onclick="setMode('bookmarked')"
+        <button id="modeBookmarked" type="button" onclick="setMode('bookmarked')"
           class="px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
           Bookmarked (<span id="bookmarkCount">0</span>)
         </button>
@@ -54,14 +57,14 @@
         <span id="scoreSummary" class="text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
           Answered: 0 • Correct: 0
         </span>
-        <button onclick="resetProgress()"
+        <button type="button" onclick="resetProgress()"
           class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
           Reset Progress
         </button>
       </div>
     </div>
 
-    <!-- Filters Bar -->
+    <!-- Pool, Specialty & Keyword Filters -->
     <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-wrap items-center gap-3">
       <select id="poolFilter" onchange="applyFilters()"
         class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -84,29 +87,29 @@
         class="flex-1 min-w-[200px] px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
     </div>
 
-    <!-- Pagination & Shuffle Bar -->
+    <!-- Pagination & Shuffle Controls -->
     <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
       <div id="pageInfo" class="text-sm font-semibold text-slate-700">
         Page 1 of 1 • Questions
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="prevPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Prev</button>
-        <button onclick="nextPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Next</button>
-        <button onclick="shuffleCurrentView()"
+        <button type="button" onclick="prevPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Prev</button>
+        <button type="button" onclick="nextPage()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100 cursor-pointer">Next</button>
+        <button type="button" onclick="shuffleCurrentView()"
           class="px-3.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer">
           Shuffle Qs
         </button>
       </div>
     </div>
 
-    <!-- Status Banner -->
+    <!-- Status Notification Banner -->
     <div id="statusBanner" class="hidden text-xs px-4 py-2.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200"></div>
 
-    <!-- Questions List -->
+    <!-- Rendered Question Cards -->
     <div id="questionsContainer" class="space-y-4"></div>
   </main>
 
-  <!-- Duplicate Questions Modal -->
+  <!-- Duplicate & Near-Duplicate Questions Modal -->
   <div id="duplicateModal" class="fixed inset-0 bg-slate-900/60 hidden z-50 items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -114,7 +117,7 @@
           <h2 class="text-base sm:text-lg font-bold text-slate-900">Duplicate & Near-Duplicate Question Scanner</h2>
           <p id="dupModalSubtitle" class="text-xs text-slate-500 mt-0.5">Scanning question bank...</p>
         </div>
-        <button onclick="closeDuplicateModal()" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
+        <button type="button" onclick="closeDuplicateModal()" class="px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
           Close
         </button>
       </div>
@@ -123,7 +126,7 @@
   </div>
 
   <script>
-    // Initial Question Bank including the 19 Nursing Practice Questions (IDs 602-620)
+    // Question Bank initialized with all 19 Nursing Practice Questions (IDs 602-620)
     let questions = [
       {
         id: 602,
@@ -412,13 +415,13 @@
       }
     ];
 
-    // App State
+    // Application State
     let currentMode = "study"; // study | mock30 | wrong | bookmarked
     let activePool = [];
     let filteredQuestions = [];
     let currentPage = 1;
     const perPage = 25;
-    let userAnswers = {};     // { [id]: selectedOptionIndex }
+    let userAnswers = {};
     let bookmarks = new Set();
     let wrongIds = new Set();
 
@@ -434,7 +437,6 @@
           throw new Error('question-bank.json must contain a JSON array');
         }
 
-        // Existing IDs ka set banayein taaki duplicates merge na hon
         const existingIds = new Set(existingQuestions.map((q) => String(q.id)));
         const newUniqueQuestions = externalQuestions.filter(
           (q) => q && q.id !== undefined && !existingIds.has(String(q.id))
@@ -483,7 +485,6 @@
       const groups = [];
       const visitedIds = new Set();
 
-      // 1. Exact duplicate stems
       for (const [, items] of exactMap.entries()) {
         if (items.length > 1) {
           groups.push({ type: "Exact Match", similarity: 100, items });
@@ -491,7 +492,6 @@
         }
       }
 
-      // 2. High similarity (>= 0.80 Jaccard) near-duplicates
       for (let i = 0; i < list.length; i++) {
         for (let j = i + 1; j < list.length; j++) {
           const q1 = list[i];
@@ -543,10 +543,10 @@
               ${g.items.map((item) => `
                 <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start justify-between gap-3">
                   <div>
-                    <span class="text-xs font-semibold text-slate-500">[ID #${item.id} • ${item.specialty || "General"}]</span>
+                    <span class="text-xs font-semibold text-slate-500">[ID #${item.id} • ${escapeHtml(item.specialty || "General")}]</span>
                     <p class="text-sm font-medium text-slate-900 mt-0.5">${escapeHtml(item.stem)}</p>
                   </div>
-                  <button onclick="removeQuestionById(${item.id}); openDuplicateModal();"
+                  <button type="button" onclick="removeQuestionById(${item.id}); openDuplicateModal();"
                     class="shrink-0 px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium cursor-pointer">
                     Remove
                   </button>
@@ -753,7 +753,7 @@
                 <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">${escapeHtml(q.poolLabel || "Expansion Bank")}</span>
                 <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(q.specialty || "General Nursing")}</span>
               </div>
-              <button onclick="toggleBookmark(${q.id})"
+              <button type="button" onclick="toggleBookmark(${q.id})"
                 class="px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
                   isBookmarked
                     ? "bg-amber-100 text-amber-900 border-amber-300"
@@ -776,7 +776,7 @@
                   }
                 }
                 return `
-                  <button onclick="selectOption(${q.id}, ${idx})"
+                  <button type="button" onclick="selectOption(${q.id}, ${idx})"
                     class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition cursor-pointer flex items-start gap-2.5 ${optClass}">
                     <span class="font-bold shrink-0">${letters[idx] || idx + 1}.</span>
                     <span>${escapeHtml(opt)}</span>
@@ -811,7 +811,6 @@
       );
     }
 
-    // Initialize app on load
     document.addEventListener("DOMContentLoaded", async () => {
       activePool = [...questions];
       filteredQuestions = [...questions];
