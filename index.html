@@ -24,6 +24,10 @@
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .nav-active { background-color: #0d9488 !important; color: #ffffff !important; border-color: #0d9488 !important; }
+    .dup-badge { animation: pulseDup 1.6s infinite; }
+    @keyframes pulseDup { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -273,9 +277,13 @@
             <i data-lucide="help-circle" class="w-3.5 h-3.5 text-teal-700"></i>
             <span class="hidden sm:inline">Help Center</span>
           </button>
-          <button id="nav-study-btn" onclick="switchMainView('study')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1.5">
+          <button id="nav-study-btn" onclick="switchMainView('study')" class="nav-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-4 h-4"></i>
             <span>Study &amp; Exam</span>
+          </button>
+          <button id="nav-candidate-btn" onclick="switchMainView('candidate')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-1.5 transition">
+            <i data-lucide="user-check" class="w-4 h-4 text-teal-700"></i>
+            <span>Candidate View</span>
           </button>
           <button id="nav-admin-btn" onclick="switchMainView('admin')" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent flex items-center gap-1.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
@@ -498,6 +506,47 @@
     </main>
 
     <!-- ===================================================================
+         CANDIDATE VIEW INTERFACE (PROFILE, READINESS, DRILLS & QUICK LAUNCH)
+         =================================================================== -->
+    <section id="candidate-view-panel" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 fade-in">
+      <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white rounded-2xl p-6 shadow-md border border-teal-700/40 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-extrabold uppercase tracking-wider">Candidate Dashboard</span>
+          <h2 id="cv-welcome-title" class="text-xl sm:text-2xl font-extrabold">Welcome, Nursing Candidate</h2>
+          <p id="cv-target-summary" class="text-xs sm:text-sm text-teal-100">Registered Nurse (RN) • Target Authority: UAE - DHA • Prometric Passing Target: 70%</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="switchMainView('study'); setStudyMode('study');" class="px-4 py-2.5 rounded-xl bg-white text-teal-950 hover:bg-teal-50 text-xs font-extrabold shadow-xs transition">
+            Open Study Bank
+          </button>
+          <button onclick="switchMainView('study'); startMockTest();" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shadow-xs transition">
+            Launch Prometric Exam
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Exam Readiness</div>
+          <div id="cv-readiness-score" class="text-3xl font-extrabold text-teal-700">0%</div>
+          <p id="cv-readiness-note" class="text-xs text-slate-600">Complete practice questions and full mock exams to build Gulf licensing readiness.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Mistake &amp; Bookmark Recovery</div>
+          <div id="cv-drill-counts" class="text-lg font-extrabold text-slate-900">0 Wrong • 0 Bookmarked</div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="switchMainView('study'); startCustomMode('wrong');" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">Drill Mistakes</button>
+            <button onclick="switchMainView('study'); startCustomMode('bookmarked');" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">Review Bookmarks</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Specialty Breakdown</div>
+          <div id="cv-specialty-list" class="space-y-1.5 text-xs text-slate-700 max-h-28 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
          ADMIN CONSOLE INTERFACE
          =================================================================== -->
     <main id="admin-interface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -679,6 +728,7 @@
               <span class="text-xs font-bold uppercase text-slate-600">Parsed Preview (<span id="parsed-count">0</span> Questions Ready)</span>
               <span class="text-[11px] text-teal-700 font-semibold">Publishes 100% of parsed items</span>
             </div>
+            <div id="bulk-dup-summary" class="hidden mb-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950"></div>
             <div id="parsed-preview-list" class="flex-1 overflow-y-auto max-h-80 space-y-2 text-xs text-slate-700">
               <p class="text-slate-400 italic py-10 text-center">Upload a file or click "Parse &amp; Preview MCQs" to inspect extracted questions before publishing.</p>
             </div>
@@ -714,7 +764,8 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Clinical Stem / Question Text</label>
-              <textarea id="sq-stem" required rows="3" placeholder="Enter nursing scenario question..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="sq-stem" oninput="autoSearchDuplicateQuestion(this.value)" required rows="3" placeholder="Enter nursing scenario question..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <div id="sq-dup-alert" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1.5"></div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input type="text" id="sq-opt-a" required placeholder="Option A" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
@@ -1697,6 +1748,9 @@
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                   <span>AI Rationale</span>
                 </button>
+                <button onclick="deleteQuestionItem('${q.id}')" title="Delete Question" class="p-1.5 rounded-lg border border-rose-200 bg-rose-50/70 text-rose-600 hover:bg-rose-600 hover:text-white transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
                 <button onclick="toggleBookmark('${q.id}')" title="Bookmark Question" class="p-1.5 rounded-lg border ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-500' : 'border-slate-200 text-slate-400 hover:text-amber-500'} transition">
                   <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400' : ''}"></i>
                 </button>
@@ -2194,9 +2248,20 @@ Options: ${q.options.join(" | ")}`;
     // 11. ADMIN CONSOLE LOGIC (USERS, FIXED MULTI-FORMAT BULK PARSER & FULL PUBLISH, SINGLE EDITOR)
     function switchMainView(view) {
       const isAdminView = view === "admin";
-      document.getElementById("user-interface").classList.toggle("hidden", isAdminView);
+      const isCandidateView = view === "candidate";
+      const isStudyView = !isAdminView && !isCandidateView;
+
+      document.getElementById("user-interface").classList.toggle("hidden", !isStudyView);
+      document.getElementById("candidate-view-panel").classList.toggle("hidden", !isCandidateView);
       document.getElementById("admin-interface").classList.toggle("hidden", !isAdminView);
+
+      document.getElementById("nav-study-btn")?.classList.toggle("nav-active", isStudyView);
+      document.getElementById("nav-candidate-btn")?.classList.toggle("nav-active", isCandidateView);
+      document.getElementById("nav-admin-btn")?.classList.toggle("nav-active", isAdminView);
+
+      if (isCandidateView) refreshCandidateView();
       if (isAdminView) loadAdminUsers();
+      lucide.createIcons();
     }
 
     function switchAdminTab(tab) {
@@ -2361,12 +2426,34 @@ Options: ${q.options.join(" | ")}`;
       document.getElementById("parsed-count").textContent = parsed.length;
       document.getElementById("btn-commit-bulk").disabled = parsed.length === 0;
 
+      const dupSummaryEl = document.getElementById("bulk-dup-summary");
+      let dupBatchCount = 0;
+      const annotatedParsed = parsed.map((q, idx) => {
+        const bankMatches = findDuplicateMatches(q.stem, 1);
+        const batchDup = parsed.slice(0, idx).some(prev => computeTextSimilarity(prev.stem, q.stem) >= 0.72);
+        const isDup = bankMatches.length > 0 || batchDup;
+        if (isDup) dupBatchCount++;
+        return { ...q, _isDup: isDup, _dupPct: bankMatches[0] ? Math.round(bankMatches[0].sim * 100) : (batchDup ? 85 : 0) };
+      });
+      if (dupSummaryEl) {
+        if (dupBatchCount > 0) {
+          dupSummaryEl.classList.remove("hidden");
+          dupSummaryEl.innerHTML = `<strong>Duplicate Auto-Search:</strong> Detected <strong>${dupBatchCount}</strong> potential duplicate question(s) matching existing bank items or earlier items in this batch. All parsed questions can still be published.`;
+        } else {
+          dupSummaryEl.classList.add("hidden");
+          dupSummaryEl.innerHTML = "";
+        }
+      }
+
       const preview = document.getElementById("parsed-preview-list");
-      preview.innerHTML = parsed.slice(0, 60).map(q => `
-        <div class="p-2.5 bg-white rounded-lg border border-slate-200">
-          <div class="font-bold text-slate-800">${q.id}: ${escapeHtml(q.stem)}</div>
+      preview.innerHTML = annotatedParsed.slice(0, 60).map(q => `
+        <div class="p-2.5 bg-white rounded-lg border ${q._isDup ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-slate-800">${q.id}: ${escapeHtml(q.stem)}</div>
+            ${q._isDup ? `<span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold shrink-0 dup-badge">Dup ~${q._dupPct}%</span>` : ""}
+          </div>
           <div class="text-[11px] text-emerald-700 mt-1">Correct: ${escapeHtml(q.options[q.correct])}</div>
-        </div>`).join("") + (parsed.length > 60 ? `<div class="text-center text-slate-400 py-2">...plus ${parsed.length - 60} more parsed questions ready to publish</div>` : "");
+        </div>`).join("") + (annotatedParsed.length > 60 ? `<div class="text-center text-slate-400 py-2">...plus ${annotatedParsed.length - 60} more parsed questions ready to publish</div>` : "");
 
       showToast(`Parsed ${parsed.length} questions successfully. Click "Publish All to Live Bank".`, "success");
     }
@@ -2699,6 +2786,167 @@ Options: ${q.options.join(" | ")}`;
     } catch (e) { adminAlertsCache = []; }
     renderAdminAlerts();
     loadCandidateNotifications();
+
+
+    // =====================================================================
+    // 14. CANDIDATE VIEW, DUPLICATE AUTO-SEARCH & QUESTION DELETE OPTION
+    // =====================================================================
+    function refreshCandidateView() {
+      const name = currentUserProfile?.name || (isGuestDemoMode ? "Guest Nurse" : "Nursing Candidate");
+      const cat = currentUserProfile?.category || "RN";
+      const authName = currentUserProfile?.authority || "UAE - DHA";
+      document.getElementById("cv-welcome-title").textContent = `Welcome, ${name}`;
+      document.getElementById("cv-target-summary").textContent =
+        `${cat} Candidate • Target Licensing Authority: ${authName} • Passing Benchmark: 70%`;
+
+      const total = Math.max(1, allQuestions.length);
+      const attempts = Object.values(userProgress.attempted || {});
+      const attemptedCount = attempts.length;
+      const correctCount = attempts.filter(a => a.isCorrect).length;
+      const wrongCount = attemptedCount - correctCount;
+      const bmCount = Object.keys(userProgress.bookmarked || {}).length;
+      const acc = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
+      const cov = Math.min(100, Math.round((attemptedCount / total) * 100));
+      const readiness = attemptedCount > 0 ? Math.min(100, Math.round(acc * 0.75 + cov * 0.25)) : 0;
+
+      document.getElementById("cv-readiness-score").textContent = `${readiness}%`;
+      document.getElementById("cv-readiness-note").textContent =
+        `Accuracy: ${acc}% across ${attemptedCount} attempted questions (${cov}% bank coverage).`;
+      document.getElementById("cv-drill-counts").textContent = `${wrongCount} Wrong • ${bmCount} Bookmarked`;
+
+      const specCounts = {};
+      allQuestions.forEach(q => {
+        const sp = q.specialty || "General Nursing";
+        if (!specCounts[sp]) specCounts[sp] = { total: 0, done: 0 };
+        specCounts[sp].total++;
+        if (userProgress.attempted?.[q.id]) specCounts[sp].done++;
+      });
+      document.getElementById("cv-specialty-list").innerHTML = Object.entries(specCounts).map(([sp, st]) => {
+        const p = Math.round((st.done / Math.max(1, st.total)) * 100);
+        return `<div class="flex items-center justify-between gap-2">
+          <span class="truncate font-medium">${escapeHtml(sp)}</span>
+          <span class="font-bold text-teal-700 shrink-0">${st.done}/${st.total} (${p}%)</span>
+        </div>`;
+      }).join("");
+    }
+
+    function normalizeForDupCheck(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/^\[[^\]]+\]\s*/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function computeTextSimilarity(a, b) {
+      const na = normalizeForDupCheck(a);
+      const nb = normalizeForDupCheck(b);
+      if (!na || !nb) return 0;
+      if (na === nb || na.includes(nb) || nb.includes(na)) return 1;
+      const setA = new Set(na.split(" ").filter(w => w.length > 2));
+      const setB = new Set(nb.split(" ").filter(w => w.length > 2));
+      if (!setA.size || !setB.size) return 0;
+      let inter = 0;
+      setA.forEach(w => { if (setB.has(w)) inter++; });
+      const union = new Set([...setA, ...setB]).size;
+      return union > 0 ? inter / union : 0;
+    }
+
+    function findDuplicateMatches(stemText, limit = 3) {
+      const clean = normalizeForDupCheck(stemText);
+      if (clean.length < 15) return [];
+      const matches = [];
+      for (const q of allQuestions) {
+        const sim = computeTextSimilarity(stemText, q.stem);
+        if (sim >= 0.62) {
+          matches.push({ q, sim });
+        }
+      }
+      matches.sort((x, y) => y.sim - x.sim);
+      return matches.slice(0, limit);
+    }
+
+    let dupSearchTimer = null;
+    function autoSearchDuplicateQuestion(stemValue) {
+      clearTimeout(dupSearchTimer);
+      const box = document.getElementById("sq-dup-alert");
+      if (!box) return;
+      dupSearchTimer = setTimeout(() => {
+        const matches = findDuplicateMatches(stemValue, 3);
+        if (!matches.length) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+            <span>Potential Duplicate Question${matches.length > 1 ? "s" : ""} Found (${matches.length})</span>
+          </div>
+          <div class="space-y-1.5">
+            ${matches.map(m => `
+              <div class="p-2 rounded-lg bg-white border border-amber-200 flex items-start justify-between gap-2">
+                <div class="text-[11px] text-slate-700">
+                  <span class="font-bold text-slate-900">${escapeHtml(m.q.id)}</span>
+                  <span class="ml-1 px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">${Math.round(m.sim * 100)}% match</span>
+                  <div class="mt-0.5 line-clamp-2">${escapeHtml(m.q.stem)}</div>
+                </div>
+                <button type="button" onclick="jumpToQuestionInStudy('${m.q.id}')" class="px-2 py-1 rounded bg-teal-600 text-white text-[10px] font-bold shrink-0">View</button>
+              </div>`).join("")}
+          </div>`;
+      }, 220);
+    }
+
+    function jumpToQuestionInStudy(qId) {
+      switchMainView("study");
+      setStudyMode("study");
+      document.getElementById("bank-selector").value = "ALL";
+      document.getElementById("search-input").value = "";
+      applyFilters();
+      const idx = filteredQuestions.findIndex(item => item.id === qId);
+      if (idx >= 0) {
+        currentPage = Math.floor(idx / PAGE_SIZE) + 1;
+        renderQuestions();
+        setTimeout(() => {
+          const el = document.getElementById(`card-${qId}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.add("ring-2", "ring-amber-400");
+            setTimeout(() => el.classList.remove("ring-2", "ring-amber-400"), 2200);
+          }
+        }, 120);
+      }
+    }
+
+    async function deleteQuestionItem(qId) {
+      const target = allQuestions.find(q => q.id === qId);
+      if (!target) return;
+      const confirmed = window.confirm(`Delete question ${qId}?\n\n"${target.stem.slice(0, 110)}..."`);
+      if (!confirmed) return;
+
+      allQuestions = allQuestions.filter(q => q.id !== qId);
+      filteredQuestions = filteredQuestions.filter(q => q.id !== qId);
+      if (userProgress.attempted && userProgress.attempted[qId]) {
+        delete userProgress.attempted[qId];
+      }
+      if (userProgress.bookmarked && userProgress.bookmarked[qId]) {
+        delete userProgress.bookmarked[qId];
+      }
+
+      updateStatsUI();
+      renderQuestions();
+      syncProgressToCloud();
+
+      if (!isGuestDemoMode && currentUser) {
+        try {
+          await db.collection("questions").doc(qId).delete();
+        } catch (err) {
+          console.warn("Firestore delete notice:", err.message);
+        }
+      }
+      showToast(`Deleted question ${qId}.`, "success");
+    }
 
     // 13. UTILITIES
     function escapeHtml(str) {
