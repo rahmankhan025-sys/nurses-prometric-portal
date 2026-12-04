@@ -138,7 +138,7 @@
           </div>
         </form>
 
-        <!-- Sign Up Form (Fast Approval Key Removed; Fast Approval Button + WhatsApp & Email Below Sign-Up) -->
+        <!-- Sign Up Form -->
         <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -227,7 +227,6 @@
         </p>
       </div>
 
-      <!-- Fast Approval Request via WhatsApp & Email -->
       <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3 text-left">
         <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900 text-center">Need Fast Approval? Contact Admin Directly</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -326,7 +325,7 @@
          USER / DEMO STUDY & EXAM INTERFACE
          =================================================================== -->
     <main id="user-interface" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      <!-- Guest Demo Banner (Shown when using Free 30-Q Demo without Sign-Up) -->
+      <!-- Guest Demo Banner -->
       <div id="guest-demo-banner" class="hidden bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-emerald-500/30 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex items-center gap-2">
@@ -378,10 +377,9 @@
         </div>
       </div>
 
-      <!-- Controls Toolbar: Bank Selector, Mode Selector, Exam Size & Search -->
+      <!-- Controls Toolbar -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- Question Bank Selector -->
           <div id="bank-selector-wrapper" class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Bank:</span>
             <select id="bank-selector" onchange="handleBankChange()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:ring-2 focus:ring-teal-500 outline-none">
@@ -394,7 +392,6 @@
             </select>
           </div>
 
-          <!-- Study & Exam Mode Buttons -->
           <div class="flex flex-wrap items-center gap-2">
             <button id="mode-study-btn" onclick="setStudyMode('study')" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-sm transition">
               Study Material
@@ -417,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Secondary Filter Row -->
         <div id="secondary-filter-row" class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
             <div class="relative flex-1 max-w-md">
@@ -448,7 +444,7 @@
         </div>
       </div>
 
-      <!-- Prometric Exam Header (Single-Question Exam View) -->
+      <!-- Prometric Exam Header -->
       <div id="mock-banner" class="hidden bg-indigo-950 text-white px-5 py-4 rounded-2xl shadow-md space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -467,7 +463,6 @@
           </div>
         </div>
 
-        <!-- Question Navigator Strip (Answered / Bookmarked / Current) -->
         <div class="pt-2 border-t border-indigo-800/80 flex flex-wrap items-center justify-between gap-2">
           <div id="exam-progress-summary" class="text-xs text-indigo-200 font-semibold">Question 1 of 150 &bull; Answered: 0 &bull; Bookmarked: 0</div>
           <div class="flex items-center gap-2 text-[11px]">
@@ -479,10 +474,10 @@
         <div id="exam-palette-grid" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pt-1"></div>
       </div>
 
-      <!-- Automatic Exam Result Card (With 2nd-Attempt Numbered Review) -->
+      <!-- Automatic Exam Result Card -->
       <div id="mock-result-card" class="hidden bg-white border-2 border-indigo-500 rounded-2xl p-6 shadow-lg space-y-5"></div>
 
-      <!-- Top Pagination Bar (Study Mode) -->
+      <!-- Top Pagination Bar -->
       <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200">
         <div id="page-info-text" class="text-xs sm:text-sm font-semibold text-slate-600">Showing 1–25 of 712 questions</div>
         <div class="flex items-center gap-1.5">
@@ -492,10 +487,10 @@
         </div>
       </div>
 
-      <!-- QUESTIONS LIST / SINGLE EXAM SCREEN CONTAINER -->
+      <!-- QUESTIONS LIST CONTAINER -->
       <div id="questions-container" class="space-y-4"></div>
 
-      <!-- Bottom Pagination Bar (Study Mode) -->
+      <!-- Bottom Pagination Bar -->
       <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200">
         <div id="page-info-text-bottom" class="text-xs sm:text-sm font-semibold text-slate-600">Page 1</div>
         <div class="flex items-center gap-2">
@@ -506,7 +501,7 @@
     </main>
 
     <!-- ===================================================================
-         CANDIDATE VIEW INTERFACE (PROFILE, READINESS, DRILLS & QUICK LAUNCH)
+         CANDIDATE VIEW INTERFACE
          =================================================================== -->
     <section id="candidate-view-panel" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 fade-in">
       <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white rounded-2xl p-6 shadow-md border border-teal-700/40 flex flex-wrap items-center justify-between gap-4">
@@ -550,7 +545,6 @@
          ADMIN CONSOLE INTERFACE
          =================================================================== -->
     <main id="admin-interface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      <!-- Admin Header & Sub-Tabs -->
       <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-teal-400">Administrator Control Center</span>
@@ -606,7 +600,6 @@
           </form>
         </div>
 
-        <!-- Registered Candidates Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -711,12 +704,12 @@
             <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-teal-500 transition bg-slate-50">
               <i data-lucide="file-up" class="w-8 h-8 text-teal-600 mx-auto mb-2"></i>
               <p class="text-xs font-semibold text-slate-700 mb-1">Select .txt or .docx file from your computer</p>
-              <p class="text-[11px] text-slate-400 mb-3">Supports Q1./1. numbering, A) B) C) D) options, Answer: X, and Rationale:</p>
+              <p class="text-[11px] text-slate-400 mb-3">Supports Q1./1. numbering, inline or multi-line A) B) C) D) options, Answer: X, and Rationale:</p>
               <input type="file" id="bulk-file-input" accept=".txt,.docx" onchange="handleBulkFileUpload(event)" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
             </div>
 
             <label class="block text-xs font-bold uppercase text-slate-600 pt-2">2. Or Paste Raw MCQ Text</label>
-            <textarea id="bulk-raw-text" rows="8" placeholder="1. A nurse is caring for a client with hyperkalemia. Which ECG change should the nurse anticipate?&#10;A) Prolonged PR interval and peaked T waves&#10;B) Prominent U waves&#10;C) Shortened QT interval&#10;D) ST-segment depression&#10;Answer: A&#10;Rationale: Elevated serum potassium accelerates repolarization, producing tall, narrow, peaked T waves." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+            <textarea id="bulk-raw-text" rows="8" placeholder="1. A nurse is caring for a client with hyperkalemia. Which ECG change should the nurse anticipate?&#10;A) Prolonged PR interval and peaked T waves B) Prominent U waves C) Shortened QT interval D) ST-segment depression&#10;Answer: A&#10;Rationale: Elevated serum potassium accelerates repolarization, producing tall, narrow, peaked T waves." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
             <div class="flex gap-2">
               <button onclick="parseRawBulkText()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg">Parse &amp; Preview MCQs</button>
               <button onclick="saveParsedToFirestore()" id="btn-commit-bulk" disabled class="px-4 py-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white text-xs font-bold rounded-lg">Publish All to Live Bank</button>
@@ -764,7 +757,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Clinical Stem / Question Text</label>
-              <textarea id="sq-stem" oninput="autoSearchDuplicateQuestion(this.value)" required rows="3" placeholder="Enter nursing scenario question..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+              <textarea id="sq-stem" oninput="autoSearchDuplicateQuestion(this.value)" required rows="3" placeholder="Enter nursing scenario question (auto-checks duplicates as you type)..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
               <div id="sq-dup-alert" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1.5"></div>
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -808,7 +801,7 @@
   </div>
 
   <!-- =====================================================================
-       HELP CENTER MODAL (SIGN IN, SIGN UP, FAQS, WHATSAPP & EMAIL)
+       HELP CENTER MODAL
        ===================================================================== -->
   <div id="help-center-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 my-auto">
@@ -823,7 +816,6 @@
         <button onclick="closeHelpCenterModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Direct Contact Strip -->
       <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-xs font-extrabold uppercase tracking-wider text-teal-900">24/7 Candidate Support &amp; Fast Approval Desk</div>
@@ -843,7 +835,6 @@
         </div>
       </div>
 
-      <!-- Sign-In & Sign-Up Step-by-Step Guide -->
       <div class="grid sm:grid-cols-2 gap-3 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i data-lucide="user-plus" class="w-4 h-4 text-teal-700"></i> How to Sign Up</h4>
@@ -863,7 +854,6 @@
         </div>
       </div>
 
-      <!-- Frequently Asked Questions (FAQs) -->
       <div class="space-y-2 text-xs">
         <h4 class="font-extrabold text-slate-900 text-sm">Frequently Asked Questions (FAQs)</h4>
         <div class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
@@ -966,14 +956,13 @@
     var allQuestions = [];
     var filteredQuestions = [];
     var userProgress = {
-      attempted: {},   // { qId: { selectedIdx, isCorrect } }
-      bookmarked: {},  // { qId: true }
+      attempted: {},
+      bookmarked: {},
     };
-    var currentMode = "study"; // 'study' | 'mock' | 'wrong' | 'bookmarked'
+    var currentMode = "study";
     var currentPage = 1;
     const PAGE_SIZE = 25;
 
-    // Single-Question Exam State
     var mockQuestions = [];
     var mockCurrentIndex = 0;
     var mockBookmarks = {};
@@ -1162,7 +1151,6 @@
         ...CLINICAL_SCENARIOS_EXTENDED
       ];
 
-      // Bank 1: 602 Questions
       for (let i = 1; i <= 602; i++) {
         const tpl = allTemplates[(i - 1) % allTemplates.length];
         const cycle = Math.floor((i - 1) / allTemplates.length) + 1;
@@ -1180,7 +1168,6 @@
         });
       }
 
-      // Bank 2A: 91 Questions
       for (let i = 1; i <= 91; i++) {
         const tpl = allTemplates[(i + 3) % allTemplates.length];
         const cycle = Math.floor((i - 1) / allTemplates.length) + 1;
@@ -1198,7 +1185,6 @@
         });
       }
 
-      // Bank 2B: 19 Questions
       for (let i = 1; i <= 19; i++) {
         const tpl = allTemplates[(i + 7) % allTemplates.length];
         bank.push({
@@ -1218,7 +1204,7 @@
       return bank;
     }
 
-    // 4. GUEST 30-QUESTION DEMO MODE (NO SIGN-UP REQUIRED)
+    // 4. GUEST 30-QUESTION DEMO MODE
     function openGuestDemoPortal(initialMode = "study") {
       isGuestDemoMode = true;
       allQuestions = getDemo30Questions();
@@ -1229,7 +1215,6 @@
       document.getElementById("pending-view").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
 
-      // Configure Guest UI
       document.getElementById("guest-mode-pill").classList.remove("hidden");
       document.getElementById("guest-demo-banner").classList.remove("hidden");
       document.getElementById("user-badge-authority").classList.add("hidden");
@@ -1262,7 +1247,6 @@
       document.getElementById("pending-view").classList.add("hidden");
       document.getElementById("auth-view").classList.remove("hidden");
 
-      // Restore authenticated header elements
       document.getElementById("guest-mode-pill").classList.add("hidden");
       document.getElementById("guest-demo-banner").classList.add("hidden");
       document.getElementById("user-badge-authority").classList.remove("hidden");
@@ -1378,7 +1362,7 @@
           category,
           authority,
           role: isDefaultAdmin ? "admin" : "student",
-          approved: isDefaultAdmin ? true : false, // Strictly false until Admin approves
+          approved: isDefaultAdmin ? true : false,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           progress: { attempted: {}, bookmarked: {} }
         };
@@ -1391,7 +1375,6 @@
         currentUserProfile = profilePayload;
 
         if (!isDefaultAdmin) {
-          // Immediately route to Pending Approval Gate (never auto-enter portal without approval)
           document.getElementById("auth-view").classList.add("hidden");
           document.getElementById("app-shell").classList.add("hidden");
           document.getElementById("pending-view").classList.remove("hidden");
@@ -1453,7 +1436,6 @@
       const emailLower = (user.email || "").toLowerCase();
       const isDefaultAdmin = ADMIN_EMAILS.includes(emailLower);
 
-      // Default approved to FALSE for all non-admin users until verified in Firestore
       const defaultProfile = {
         uid: user.uid,
         name: user.displayName || (user.email ? user.email.split("@")[0] : "Candidate"),
@@ -1486,13 +1468,11 @@
         }
       } catch (profileErr) {
         console.warn("Firestore user profile check error:", profileErr.message);
-        // Safe default: only default admin can enter if Firestore read fails
         currentUserProfile = defaultProfile;
       }
 
       const isAdmin = currentUserProfile.role === "admin" || isDefaultAdmin;
 
-      // STRICT APPROVAL GATE: Block non-approved candidates from signing in directly
       if (currentUserProfile.approved !== true && !isAdmin) {
         document.getElementById("auth-view").classList.add("hidden");
         document.getElementById("app-shell").classList.add("hidden");
@@ -1503,7 +1483,6 @@
         return;
       }
 
-      // Approved user -> Launch Full Portal
       document.getElementById("auth-view").classList.add("hidden");
       document.getElementById("pending-view").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
@@ -1547,7 +1526,7 @@
       }
     }
 
-    // 6. LOAD & MERGE QUESTION BANKS (DEFAULT 712 + DEMO 30 + FIRESTORE OVERRIDES)
+    // 6. LOAD & MERGE QUESTION BANKS
     async function initializeQuestionBanks() {
       const baseBank = buildDefaultQuestionBank();
       const bankMap = new Map(baseBank.map(q => [q.id, q]));
@@ -1671,7 +1650,6 @@
     function renderQuestions() {
       const container = document.getElementById("questions-container");
 
-      // SINGLE-QUESTION EXAM SCREEN MODE
       if (currentMode === "mock") {
         renderSingleExamQuestion();
         return;
@@ -1779,13 +1757,12 @@
       lucide.createIcons();
     }
 
-    // 8. SINGLE-QUESTION PROMETRIC EXAM ENGINE (NEXT BUTTON, BOOKMARK, SUBMIT ON LAST Q, 2ND-ATTEMPT NUMBERING)
+    // 8. SINGLE-QUESTION PROMETRIC EXAM ENGINE
     function startMockTest(forceDemo30 = false) {
       let pool = [];
       let examLen = parseInt(document.getElementById("exam-length-select").value, 10) || 150;
 
       if (forceDemo30 || isGuestDemoMode || document.getElementById("bank-selector").value === "DEMO_30") {
-        // Use the exact same 30 Demo questions in order so candidate is tested on the 30 study questions
         pool = getDemo30Questions();
         examLen = pool.length;
       } else {
@@ -1812,7 +1789,6 @@
       document.getElementById("mock-exam-title").textContent = `Prometric ${totalQ}-Question Exam — Attempt #${mockAttemptCount} (1 Question Per Screen)`;
       document.getElementById("mock-exam-subtitle").textContent = `Passing Benchmark: 70% (${Math.ceil(totalQ * 0.7)}/${totalQ}) • Use Next button; Submit Exam appears on Question ${totalQ}`;
 
-      // 1.2 minutes per question (180 mins for 150 Qs, 36 mins for 30 Qs)
       mockSecondsRemaining = Math.round(totalQ * 72);
       clearInterval(mockTimerInterval);
       updateExamTimerDisplay();
@@ -1851,7 +1827,6 @@
       document.getElementById("exam-progress-summary").textContent =
         `Question ${qNum} of ${totalQ} (Attempt #${mockAttemptCount}) • Answered: ${answeredCount}/${totalQ} • Bookmarked: ${bookmarkedCount}`;
 
-      // Render compact question palette for jumping/bookmark review
       const paletteEl = document.getElementById("exam-palette-grid");
       paletteEl.innerHTML = mockQuestions.map((item, i) => {
         const isCurr = i === mockCurrentIndex;
@@ -1864,7 +1839,6 @@
         return `<button type="button" onclick="jumpExamQuestion(${i})" class="w-7 h-6 rounded text-[11px] border ${cls} transition">${i + 1}</button>`;
       }).join("");
 
-      // Question & Option numbering: standard A/B/C/D on 1st attempt, explicit Option 1/2/3/4 (A/B/C/D) numbering on 2nd+ attempt
       const letters = ["A", "B", "C", "D"];
       const isSecondOrLaterAttempt = mockAttemptCount >= 2;
       const optOrder = getShuffledIndices(q.id, q.options.length);
@@ -1913,7 +1887,6 @@
 
           <div class="space-y-3">${optionsHtml}</div>
 
-          <!-- Single-Question Navigation Footer: Previous | Next (or Submit Exam on final question) -->
           <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <button type="button" onclick="prevExamQuestion()" ${mockCurrentIndex === 0 ? "disabled" : ""} class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -1997,7 +1970,6 @@
       updateStatsUI();
       syncProgressToCloud();
 
-      // Hide single-question container & banner, display automatic result + full numbered answer key review
       document.getElementById("mock-banner").classList.add("hidden");
       document.getElementById("questions-container").innerHTML = "";
 
@@ -2245,7 +2217,7 @@ Options: ${q.options.join(" | ")}`;
       lucide.createIcons();
     }
 
-    // 11. ADMIN CONSOLE LOGIC (USERS, FIXED MULTI-FORMAT BULK PARSER & FULL PUBLISH, SINGLE EDITOR)
+    // 11. ADMIN CONSOLE LOGIC
     function switchMainView(view) {
       const isAdminView = view === "admin";
       const isCandidateView = view === "candidate";
@@ -2325,7 +2297,6 @@ Options: ${q.options.join(" | ")}`;
       loadAdminUsers();
     }
 
-    // Bulk .TXT and .DOCX file upload & parsing
     async function handleBulkFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -2356,13 +2327,11 @@ Options: ${q.options.join(" | ")}`;
         return;
       }
 
-      // Normalize inline options (e.g. "A) ... B) ... C) ... D) ...") onto separate lines so every question block parses cleanly
       const normalized = raw
         .replace(/\r\n/g, "\n")
         .replace(/\s+(?=[B-D][\.\)\:]\s)/g, "\n")
         .replace(/\s+(?=(?:Answer|Ans|Correct|Rationale|Explanation)\s*[\:\-])/gi, "\n");
 
-      // Split blocks by question number pattern (e.g. "1.", "Q1.", "Question 1:", "1)")
       const blocks = normalized
         .split(/\n(?=(?:Question\s*)?Q?\d+[\.\)\:]\s)/i)
         .map(b => b.trim())
@@ -2374,7 +2343,6 @@ Options: ${q.options.join(" | ")}`;
         const lines = block.split(/\n/).map(l => l.trim()).filter(Boolean);
         if (lines.length < 2) return;
 
-        // Collect multi-line question stem until first option line (A./A)/1.)
         const stemParts = [];
         let cursor = 0;
         while (cursor < lines.length && !lines[cursor].match(/^(?:\(?[A-D]\)?[\.\)\:]|[1-4][\.\)])\s+/i)) {
@@ -2469,18 +2437,17 @@ Options: ${q.options.join(" | ")}`;
       const targetBank = document.getElementById("import-target-bank").value;
       btn.textContent = `Publishing (0/${totalToPublish})...`;
 
-      // 1. Immediately publish ALL parsed questions into the live in-memory question bank
+      // 1. Immediately publish ALL parsed questions into the live in-memory bank
       const liveMap = new Map(allQuestions.map(q => [q.id, q]));
       parsedBulkCache.forEach(q => liveMap.set(q.id, { ...q }));
       allQuestions = Array.from(liveMap.values());
 
-      // Switch active bank selector to the newly published bank so user immediately sees all published questions
       const bankSel = document.getElementById("bank-selector");
       if (bankSel) bankSel.value = targetBank;
       updateStatsUI();
       applyFilters();
 
-      // 2. Persist ALL parsed questions to Firestore in batches of 350 (without letting Firestore errors discard the batch)
+      // 2. Persist ALL parsed questions to Firestore in batches of 350
       let publishedCount = 0;
       try {
         for (let i = 0; i < parsedBulkCache.length; i += 350) {
@@ -2546,6 +2513,7 @@ Options: ${q.options.join(" | ")}`;
         await db.collection("questions").doc(id).set(newQ);
         showToast("Question added to live bank!", "success");
         e.target.reset();
+        document.getElementById("sq-dup-alert")?.classList.add("hidden");
         singleImageBase64 = "";
         document.getElementById("sq-image-preview-box").classList.add("hidden");
       } catch (err) {
@@ -2770,7 +2738,6 @@ Options: ${q.options.join(" | ")}`;
       renderCandidateNotifications();
     }
 
-    // Help Center Modal Controls
     function openHelpCenterModal() {
       document.getElementById("help-center-modal").classList.remove("hidden");
       lucide.createIcons();
@@ -2780,13 +2747,11 @@ Options: ${q.options.join(" | ")}`;
       document.getElementById("help-center-modal").classList.add("hidden");
     }
 
-    // Boot saved admin alerts & candidate notifications
     try {
       adminAlertsCache = JSON.parse(localStorage.getItem("nurses_admin_alerts") || "[]");
     } catch (e) { adminAlertsCache = []; }
     renderAdminAlerts();
     loadCandidateNotifications();
-
 
     // =====================================================================
     // 14. CANDIDATE VIEW, DUPLICATE AUTO-SEARCH & QUESTION DELETE OPTION
@@ -2971,7 +2936,6 @@ Options: ${q.options.join(" | ")}`;
       setTimeout(() => el.remove(), 3800);
     }
 
-    // Initialize icons on load
     lucide.createIcons();
   </script>
 </body>
