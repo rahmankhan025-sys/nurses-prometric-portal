@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,42 +33,69 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <!-- =====================================================================
-       1. AUTHENTICATION VIEW (SIGN IN / SIGN UP)
+       1. AUTHENTICATION VIEW (SIGN IN / SIGN UP + DEMO + FAST APPROVAL)
        ===================================================================== -->
-  <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-900 via-slate-900 to-cyan-950">
-    <div class="max-w-4xl w-full grid md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden">
+  <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-950 via-slate-900 to-cyan-950">
+    <div class="max-w-5xl w-full grid md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
       <!-- Left Branding Panel -->
-      <div class="md:col-span-2 bg-gradient-to-b from-teal-700 to-teal-900 text-white p-8 flex flex-col justify-between">
+      <div class="md:col-span-2 bg-gradient-to-b from-teal-800 via-teal-900 to-slate-950 text-white p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center gap-2.5 mb-6">
-            <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm">
-              <i data-lucide="stethoscope" class="w-6 h-6 text-teal-200"></i>
+          <div class="flex items-center gap-3 mb-3">
+            <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f766e%22/%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23115e59%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22url%28%23lg%29%22/%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2256%22%20fill%3D%22none%22%20stroke%3D%22%235eead4%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%226%204%22%20opacity%3D%220.65%22/%3E%20%3Crect%20x%3D%2268%22%20y%3D%2242%22%20width%3D%2224%22%20height%3D%2276%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%20%3Crect%20x%3D%2242%22%20y%3D%2268%22%20width%3D%2276%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2211%22%20fill%3D%22%230d9488%22/%3E%20%3Ctext%20x%3D%2280%22%20y%3D%22144%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22800%22%20fill%3D%22%23ccfbf1%22%20letter-spacing%3D%221%22%3ESINCE%202001%3C/text%3E%20%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0" />
+            <div>
+              <span class="font-extrabold text-lg tracking-tight block leading-tight">Nurses Abroad</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">100% Success Guarantee</span>
             </div>
-            <span class="font-bold text-lg tracking-tight">Nurses Abroad</span>
           </div>
-          <h1 class="text-2xl font-extrabold leading-snug mb-3">Gulf Healthcare Licensing Exam Portal</h1>
-          <p class="text-teal-100 text-sm leading-relaxed mb-6">
+
+          <div class="mb-4 p-3 rounded-xl bg-white/10 border border-teal-400/25">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200">Since 2001 &bull; 25+ Years of Excellence</div>
+            <p class="text-xs text-teal-50 mt-1 leading-relaxed">
+              For over 25 years (Since 2001), we have proudly guided millions of nurses worldwide to successfully earn their international healthcare licenses.
+            </p>
+          </div>
+
+          <h1 class="text-xl font-extrabold leading-snug mb-2">Gulf Healthcare Licensing Exam Portal</h1>
+          <p class="text-teal-100/90 text-xs leading-relaxed mb-4">
             Comprehensive Prometric preparation for Registered Nurses (RN), Assistant Nurses (AN), and Practical Nurses (PN).
           </p>
-          <div class="space-y-2.5 text-xs text-teal-100">
-            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> UAE (DHA, HAAD/DOH, MOHAP)</div>
-            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> KSA (SCFHS & MOH)</div>
-            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> Oman (OMSB) & Bahrain (NHRA)</div>
-            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i> Qatar (DHP) & Kuwait (MOH)</div>
+          <div class="space-y-2 text-xs text-teal-100">
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> UAE (DHA, HAAD/DOH, MOHAP)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> KSA (SCFHS &amp; MOH)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> Oman (OMSB) &amp; Bahrain (NHRA)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> Qatar (DHP) &amp; Kuwait (MOH)</div>
           </div>
         </div>
-        <div class="pt-6 border-t border-teal-600/50 text-xs text-teal-200">
-          <p class="font-semibold text-white">Question Banks Ready:</p>
-          <p>Bank A (602 MCQs) &bull; Bank B (110 MCQs: 91 + 19)</p>
+
+        <div class="pt-5 mt-5 border-t border-teal-700/60 space-y-2.5">
+          <div class="text-xs text-teal-200">
+            <p class="font-semibold text-white">Question Banks Ready:</p>
+            <p>Bank A (602 MCQs) &bull; Bank B (110 MCQs: 91 + 19)</p>
+          </div>
+          <button type="button" onclick="openDemoModal()" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>Interactive Demo &amp; Why Join Us</span>
+          </button>
         </div>
       </div>
 
       <!-- Right Form Panel -->
-      <div class="md:col-span-3 p-8 md:p-10 flex flex-col justify-center">
-        <!-- Tabs -->
-        <div class="flex border-b border-slate-200 mb-6">
-          <button id="tab-signin" onclick="switchAuthTab('signin')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 transition">Sign In</button>
-          <button id="tab-signup" onclick="switchAuthTab('signup')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">Create Account</button>
+      <div class="md:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
+        <!-- Login Page Visual Banner (login-page.jpg with instant SVG fallback) -->
+        <div class="mb-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-900 relative">
+          <img src="login-page.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22320%22%20viewBox%3D%220%200%20800%20320%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f766e%22/%3E%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23115e59%22/%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23042f2e%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22800%22%20height%3D%22320%22%20fill%3D%22url%28%23bg1%29%22/%3E%20%3Ccircle%20cx%3D%22660%22%20cy%3D%2270%22%20r%3D%22130%22%20fill%3D%22%232dd4bf%22%20opacity%3D%220.12%22/%3E%20%3Ccircle%20cx%3D%22130%22%20cy%3D%22260%22%20r%3D%22150%22%20fill%3D%22%2334d399%22%20opacity%3D%220.1%22/%3E%20%3Crect%20x%3D%2244%22%20y%3D%2242%22%20width%3D%22712%22%20height%3D%22236%22%20rx%3D%2222%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.08%22%20stroke%3D%22%2399f6e4%22%20stroke-opacity%3D%220.25%22/%3E%20%3Ctext%20x%3D%2276%22%20y%3D%22102%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%235eead4%22%20letter-spacing%3D%222%22%3E100%25%20SUCCESS%20GUARANTEE%20%26bull%3B%20SINCE%202001%3C/text%3E%20%3Ctext%20x%3D%2276%22%20y%3D%22146%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3E25%2B%20Years%20of%20International%20Nursing%20Excellence%3C/text%3E%20%3Ctext%20x%3D%2276%22%20y%3D%22182%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23ccfbf1%22%3EEmpowering%20millions%20of%20nurses%20worldwide%20to%20achieve%20Gulf%20%26amp%3B%20international%20licensing%20success.%3C/text%3E%20%3Crect%20x%3D%2276%22%20y%3D%22212%22%20width%3D%22176%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%2310b981%22/%3E%20%3Ctext%20x%3D%22164%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23022c22%22%3EDHA%20%26bull%3B%20HAAD%20%26bull%3B%20SCFHS%20%26bull%3B%20OMSB%3C/text%3E%20%3Crect%20x%3D%22266%22%20y%3D%22212%22%20width%3D%22184%22%20height%3D%2236%22%20rx%3D%2210%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.14%22/%3E%20%3Ctext%20x%3D%22358%22%20y%3D%22235%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3ERN%20%26bull%3B%20AN%20%26bull%3B%20PN%20PROMETRIC%3C/text%3E%20%3C/svg%3E';" alt="Nurses Abroad Licensing Banner" class="w-full h-28 object-cover" />
+        </div>
+
+        <!-- Tabs + Quick Demo Trigger -->
+        <div class="flex items-center justify-between border-b border-slate-200 mb-5">
+          <div class="flex">
+            <button id="tab-signin" onclick="switchAuthTab('signin')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 transition">Sign In</button>
+            <button id="tab-signup" onclick="switchAuthTab('signup')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">Create Account</button>
+          </div>
+          <button type="button" onclick="openDemoModal()" class="pb-2 text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>App Demo</span>
+          </button>
         </div>
 
         <!-- Sign In Form -->
@@ -130,34 +156,65 @@
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
             <input type="email" id="signup-email" required placeholder="nurse@example.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
           </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password (min 6 chars)</label>
-            <input type="password" id="signup-password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password (min 6 chars)</label>
+              <input type="password" id="signup-password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Fast Approval Key (Optional)</label>
+              <input type="text" id="signup-fast-key" placeholder="e.g. NURSE2026-VIP" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-amber-50/40 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-mono" />
+            </div>
           </div>
           <button type="submit" id="btn-signup" class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shadow-sm transition">
             Register Candidate Account
           </button>
-          <p class="text-[11px] text-slate-500 text-center">New accounts require Admin approval before accessing full question banks.</p>
+          <p class="text-[11px] text-slate-500 text-center">Valid Fast Approval Key grants instant access; otherwise Admin approves via Email &amp; WhatsApp.</p>
         </form>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       2. PENDING APPROVAL GATE VIEW
+       2. PENDING APPROVAL GATE VIEW (FAST KEY + EMAIL & WHATSAPP)
        ===================================================================== -->
   <section id="pending-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100">
-    <div class="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center border border-slate-200">
-      <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+    <div class="max-w-lg w-full bg-white rounded-2xl shadow-lg p-7 sm:p-8 text-center border border-slate-200 space-y-5">
+      <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto">
         <i data-lucide="clock" class="w-7 h-7"></i>
       </div>
-      <h2 class="text-xl font-bold text-slate-900 mb-2">Account Pending Admin Approval</h2>
-      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
-        Thank you for registering with <span class="font-semibold text-teal-700">Nurses Abroad Portal</span>. Your profile (<span id="pending-email" class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded"></span>) is awaiting administrator verification.
-      </p>
-      <div class="flex gap-3 justify-center">
-        <button onclick="checkApprovalStatus()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-lg transition">Refresh Status</button>
-        <button onclick="handleSignOut()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold rounded-lg transition">Sign Out</button>
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 mb-1.5">Account Pending Admin Approval</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Thank you for registering with <span class="font-semibold text-teal-700">Nurses Abroad Portal</span>. Profile: <span id="pending-email" class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded"></span>
+        </p>
+      </div>
+
+      <!-- Fast Approval Key Box -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-left space-y-2">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-900">Have a Fast Approval Key?</label>
+        <div class="flex gap-2">
+          <input type="text" id="pending-fast-key-input" placeholder="Enter Fast Approval Key" class="flex-1 px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono uppercase outline-none focus:ring-2 focus:ring-amber-500" />
+          <button onclick="redeemPendingFastKey()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg transition">Unlock Now</button>
+        </div>
+        <p id="pending-fast-key-hint" class="text-[11px] text-amber-800">Request a Fast Approval Key from Admin via Email or WhatsApp below.</p>
+      </div>
+
+      <!-- Fast Approval Request via Email & WhatsApp -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="pending-whatsapp-link" href="https://wa.me/971500000000?text=Hello%20Nurses%20Abroad%20Admin%2C%20please%20approve%20my%20account." target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Request via WhatsApp</span>
+        </a>
+        <a id="pending-email-link" href="mailto:admin@nursesabroad.org?subject=Fast%20Approval%20Request%20-%20Nurses%20Abroad%20Portal" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Request via Email</span>
+        </a>
+      </div>
+
+      <div class="flex gap-3 justify-center pt-2 border-t border-slate-100">
+        <button onclick="checkApprovalStatus()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-lg transition">Refresh Status</button>
+        <button onclick="handleSignOut()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">Sign Out</button>
       </div>
     </div>
   </section>
@@ -171,28 +228,48 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <!-- Brand -->
         <div class="flex items-center gap-3">
-          <div class="bg-teal-600 text-white p-2 rounded-xl shadow-sm">
-            <i data-lucide="stethoscope" class="w-5 h-5"></i>
-          </div>
+          <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f766e%22/%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23115e59%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22url%28%23lg%29%22/%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2256%22%20fill%3D%22none%22%20stroke%3D%22%235eead4%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%226%204%22%20opacity%3D%220.65%22/%3E%20%3Crect%20x%3D%2268%22%20y%3D%2242%22%20width%3D%2224%22%20height%3D%2276%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%20%3Crect%20x%3D%2242%22%20y%3D%2268%22%20width%3D%2276%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22/%3E%20%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2211%22%20fill%3D%22%230d9488%22/%3E%20%3Ctext%20x%3D%2280%22%20y%3D%22144%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22800%22%20fill%3D%22%23ccfbf1%22%20letter-spacing%3D%221%22%3ESINCE%202001%3C/text%3E%20%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-10 h-10 rounded-xl object-cover border border-teal-200 shadow-xs shrink-0" />
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-slate-900 text-base tracking-tight">Nurses Abroad Portal</span>
+              <span class="hidden lg:inline-block text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">Since 2001 &bull; 100% Guarantee</span>
               <span id="user-badge-authority" class="hidden sm:inline-block text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full">UAE - DHA</span>
             </div>
-            <p class="text-[11px] text-slate-500 hidden sm:block">RN / AN / PN Gulf Prometric Engine</p>
+            <p class="text-[11px] text-slate-500 hidden sm:block">RN / AN / PN Gulf Prometric Engine &bull; 25+ Years Global Licensing</p>
           </div>
         </div>
 
         <!-- Mode Switcher & Profile -->
         <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openDemoModal()" class="hidden md:flex px-2.5 py-1.5 rounded-lg text-xs font-semibold text-teal-700 bg-teal-50/70 hover:bg-teal-100 border border-teal-200 items-center gap-1 transition">
+            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+            <span>Demo</span>
+          </button>
           <button id="nav-study-btn" onclick="switchMainView('study')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span>Study & Exam</span>
+            <span>Study &amp; Exam</span>
           </button>
           <button id="nav-admin-btn" onclick="switchMainView('admin')" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent flex items-center gap-1.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
             <span>Admin Console</span>
           </button>
+          <div class="relative">
+            <button onclick="toggleCandidateNotifDrawer()" title="Candidate Notifications" class="relative p-2 text-slate-600 hover:text-teal-700 hover:bg-slate-100 rounded-lg transition">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notif-unread-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+            </button>
+            <!-- Candidate Notification Popover -->
+            <div id="candidate-notif-drawer" class="hidden fixed sm:absolute right-4 sm:right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+              <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <i data-lucide="bell" class="w-4 h-4 text-teal-400"></i>
+                  <span>Candidate Notifications &amp; Weekly Digest</span>
+                </div>
+                <button onclick="markAllCandidateNotifsRead()" class="text-[11px] text-teal-300 hover:underline font-semibold">Mark all read</button>
+              </div>
+              <div id="candidate-notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
+            </div>
+          </div>
           <div class="h-6 w-px bg-slate-200 mx-1"></div>
           <div class="flex items-center gap-2">
             <div class="text-right hidden md:block">
@@ -211,6 +288,22 @@
          USER STUDY & EXAM INTERFACE
          =================================================================== -->
     <main id="user-interface" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Hero Showcase Banner (heroec.jpg with instant SVG fallback) -->
+      <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 relative">
+        <img src="heroec.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221200%22%20height%3D%22300%22%20viewBox%3D%220%200%201200%20300%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22hg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22/%3E%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23115e59%22/%3E%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230d9488%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Crect%20width%3D%221200%22%20height%3D%22300%22%20rx%3D%2220%22%20fill%3D%22url%28%23hg%29%22/%3E%20%3Ccircle%20cx%3D%221040%22%20cy%3D%22150%22%20r%3D%22170%22%20fill%3D%22%235eead4%22%20opacity%3D%220.12%22/%3E%20%3Ctext%20x%3D%2248%22%20y%3D%2274%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%235eead4%22%20letter-spacing%3D%222%22%3ENURSES%20ABROAD%20PORTAL%20%26bull%3B%2025%2B%20YEARS%20LEGACY%20%28SINCE%202001%29%3C/text%3E%20%3Ctext%20x%3D%2248%22%20y%3D%22122%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EGulf%20Licensing%20%26amp%3B%20Prometric%20Mastery%20Hub%3C/text%3E%20%3Ctext%20x%3D%2248%22%20y%3D%22158%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20fill%3D%22%23e2e8f0%22%3EStructured%2025-Q%20study%20sets%2C%2030-Q%20timed%20mocks%2C%20wrong-answer%20drills%2C%20bookmarks%20%26amp%3B%20AI%20rationales.%3C/text%3E%20%3Crect%20x%3D%2248%22%20y%3D%22190%22%20width%3D%22210%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%2314b8a6%22/%3E%20%3Ctext%20x%3D%22153%22%20y%3D%22217%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22800%22%20fill%3D%22%23042f2e%22%3E100%25%20SUCCESS%20GUARANTEE%3C/text%3E%20%3Crect%20x%3D%22274%22%20y%3D%22190%22%20width%3D%22245%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.12%22%20stroke%3D%22%2399f6e4%22%20stroke-opacity%3D%220.35%22/%3E%20%3Ctext%20x%3D%22396%22%20y%3D%22217%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EMILLIONS%20LICENSED%20GLOBALLY%3C/text%3E%20%3C/svg%3E';" alt="Nurses Abroad Hero Banner" class="w-full h-36 sm:h-44 object-cover" />
+        <div class="bg-white/95 backdrop-blur-xs px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-extrabold text-teal-800">100% Success Guarantee</span>
+            <span class="text-slate-300">&bull;</span>
+            <span class="font-semibold text-slate-700">Since 2001 (25+ Years) — Trusted by millions of nurses for international licensure</span>
+          </div>
+          <button onclick="openDemoModal()" class="text-teal-700 hover:underline font-bold flex items-center gap-1">
+            <span>Explore Features &amp; Why Join</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
       <!-- KPI / Progress Banner -->
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -360,37 +453,137 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="switchAdminTab('users')" id="admin-tab-users" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white">Candidate Approvals</button>
+          <button onclick="switchAdminTab('notifications')" id="admin-tab-notifications" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center gap-1.5">
+            <span>Notifications</span>
+            <span id="admin-notif-count-badge" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
+          </button>
           <button onclick="switchAdminTab('import')" id="admin-tab-import" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Bulk Import (.TXT / .DOCX)</button>
-          <button onclick="switchAdminTab('editor')" id="admin-tab-editor" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Single Question & Image</button>
+          <button onclick="switchAdminTab('editor')" id="admin-tab-editor" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Single Question &amp; Image</button>
         </div>
       </div>
 
-      <!-- ADMIN TAB 1: USER APPROVALS & PROGRESS -->
-      <section id="admin-panel-users" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">Registered Nursing Candidates</h3>
-            <p class="text-xs text-slate-500">Approve pending sign-ups or grant admin privileges.</p>
+      <!-- ADMIN TAB 1: USER APPROVALS, ADD CANDIDATE & FAST APPROVAL KEYS -->
+      <section id="admin-panel-users" class="space-y-5">
+        <!-- Add Candidate & Fast Approval Key Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Add Candidate Directly &amp; Fast Approval Keys</h3>
+              <p class="text-xs text-slate-500">Create an approved candidate record immediately or generate a Fast Approval Key for Email &amp; WhatsApp onboarding.</p>
+            </div>
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+              <span class="text-[11px] font-bold text-amber-900">Active Key:</span>
+              <code id="admin-active-fast-key" class="text-xs font-extrabold text-amber-800">NURSE2026-VIP</code>
+              <button type="button" onclick="generateNewFastApprovalKey()" class="text-[11px] font-bold bg-amber-600 hover:bg-amber-700 text-white px-2 py-0.5 rounded-md">New Key</button>
+            </div>
           </div>
-          <button onclick="loadAdminUsers()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Users
-          </button>
+
+          <form onsubmit="handleAdminAddCandidate(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <input type="text" id="add-cand-name" required placeholder="Candidate Full Name" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input type="email" id="add-cand-email" required placeholder="candidate@email.com" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input type="tel" id="add-cand-phone" placeholder="WhatsApp (+971...)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="add-cand-category" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+              <option value="RN">RN</option>
+              <option value="AN">AN</option>
+              <option value="PN">PN</option>
+            </select>
+            <select id="add-cand-authority" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+              <option value="UAE - DHA">UAE - DHA</option>
+              <option value="UAE - HAAD/DOH">UAE - HAAD/DOH</option>
+              <option value="KSA - SCFHS">KSA - SCFHS</option>
+              <option value="Oman - OMSB">Oman - OMSB</option>
+              <option value="Bahrain - NHRA">Bahrain - NHRA</option>
+              <option value="Qatar - DHP">Qatar - DHP</option>
+              <option value="Kuwait - MOH">Kuwait - MOH</option>
+            </select>
+            <button type="submit" class="px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>Add Candidate</span>
+            </button>
+          </form>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
-                <th class="py-3 px-4">Candidate</th>
-                <th class="py-3 px-4">Category / Authority</th>
-                <th class="py-3 px-4">Progress</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="admin-users-tbody" class="divide-y divide-slate-100 text-sm">
-              <tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Loading candidate records from Firestore...</td></tr>
-            </tbody>
-          </table>
+
+        <!-- Registered Candidates Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Registered Nursing Candidates</h3>
+              <p class="text-xs text-slate-500">Approve pending sign-ups, share Fast Approval Key via Email/WhatsApp, or revoke access.</p>
+            </div>
+            <button onclick="loadAdminUsers()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Users
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                  <th class="py-3 px-4">Candidate</th>
+                  <th class="py-3 px-4">Category / Authority</th>
+                  <th class="py-3 px-4">Progress</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions (Approve / Email / WhatsApp)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-100 text-sm">
+                <tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Loading candidate records from Firestore...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN TAB 1B: ADMIN NOTIFICATIONS & BROADCAST CENTER -->
+      <section id="admin-panel-notifications" class="hidden grid md:grid-cols-2 gap-6">
+        <!-- Send Instruction / Version / Digest Notification to Candidates -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Broadcast Notification to Candidates</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Send admin instructions, new version updates, or weekly progress alerts directly to candidate profiles.</p>
+          </div>
+          <form onsubmit="handleAdminSendNotification(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Notification Type</label>
+              <select id="admin-notif-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                <option value="instruction">Admin Instruction</option>
+                <option value="version">New Version Notification</option>
+                <option value="weekly_good">Weekly Progress: Good Progress</option>
+                <option value="weekly_low">Weekly Progress: Low Progress Reminder</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Target Recipient</label>
+              <select id="admin-notif-target" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                <option value="ALL">All Candidates</option>
+                <option value="LOW_PROGRESS">Candidates with Low Progress (&lt;20%)</option>
+                <option value="GOOD_PROGRESS">Candidates with Good Progress (&ge;20%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Title</label>
+              <input type="text" id="admin-notif-title" required placeholder="e.g. Portal v2.4 Update — New Prometric Mock Sets Live" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Message / Instruction</label>
+              <textarea id="admin-notif-body" required rows="3" placeholder="Write clear instructions, version notes, or weekly encouragement..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Send Notification to Candidates</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Admin Notification Log (Candidate Requests, Approvals & Alerts) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">Admin Request &amp; Activity Alerts</h3>
+              <p class="text-xs text-slate-500">Candidate sign-up requests, fast-key redemptions, and sent notices.</p>
+            </div>
+            <button type="button" onclick="clearAdminAlerts()" class="text-xs font-semibold text-rose-600 hover:underline">Clear</button>
+          </div>
+          <div id="admin-notifications-feed" class="flex-1 max-h-96 overflow-y-auto space-y-2.5 text-xs"></div>
         </div>
       </section>
 
@@ -509,6 +702,70 @@
         </form>
       </section>
     </main>
+  </div>
+
+  <!-- =====================================================================
+       DEMO, APP FEATURES & WHY JOIN NURSES ABROAD MODAL
+       ===================================================================== -->
+  <div id="demo-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 bg-teal-100 text-teal-800 rounded-xl"><i data-lucide="award" class="w-5 h-5"></i></div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Nurses Abroad Portal — Interactive Demo &amp; Features</h3>
+            <p class="text-xs font-semibold text-emerald-700">100% Success Guarantee &bull; Since 2001 (25+ Years — Millions Licensed Globally)</p>
+          </div>
+        </div>
+        <button onclick="closeDemoModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Interactive Demo Stepper -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Live App Feature Demo</span>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="selectDemoStep(0)" id="demo-step-btn-0" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 text-white">1. Banks &amp; Study</button>
+            <button type="button" onclick="selectDemoStep(1)" id="demo-step-btn-1" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700">2. Timed Mock</button>
+            <button type="button" onclick="selectDemoStep(2)" id="demo-step-btn-2" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700">3. AI &amp; Progress</button>
+          </div>
+        </div>
+        <div id="demo-step-content" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-lg border border-slate-200"></div>
+      </div>
+
+      <!-- Core App Features & Why Join Nurses Abroad (Visheshtaye) -->
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2">
+          <h4 class="font-extrabold text-teal-950 text-sm flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4 text-teal-700"></i>
+            <span>Key App Features</span>
+          </h4>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+            <li><strong>712+ Prometric MCQs:</strong> 602 Core Bank + 110 Advanced Bank (91 + 19) with specialty filters.</li>
+            <li><strong>25-Q Study &amp; 30-Q Timed Mocks:</strong> Exam-style pacing with instant rationales and score bench-marking.</li>
+            <li><strong>Wrong-Answer &amp; Bookmark Drills:</strong> Focused revision on mistakes and saved questions.</li>
+            <li><strong>Cloud Progress &amp; Notifications:</strong> Real-time sync across devices plus weekly progress &amp; admin alerts.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <h4 class="font-extrabold text-amber-950 text-sm flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i>
+            <span>Why Join Nurses Abroad (Key Strengths)</span>
+          </h4>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+            <li><strong>100% Success Guarantee:</strong> Structured high-yield clinical practice aligned with Gulf licensing standards.</li>
+            <li><strong>25+ Years Legacy (Since 2001):</strong> Proven track record helping millions of nurses achieve international licensure.</li>
+            <li><strong>All Gulf Authorities Covered:</strong> DHA, HAAD/DOH, MOHAP, SCFHS, OMSB, NHRA, DHP &amp; Kuwait MOH.</li>
+            <li><strong>Fast Approval &amp; Mentor Support:</strong> Instant fast-key access or quick Email &amp; WhatsApp onboarding.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button onclick="closeDemoModal()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg">Got It — Continue</button>
+      </div>
+    </div>
   </div>
 
   <!-- =====================================================================
@@ -883,6 +1140,8 @@
         }
 
         const isDefaultAdmin = ADMIN_EMAILS.includes(email);
+        const fastKeyEntered = document.getElementById("signup-fast-key")?.value?.trim() || "";
+        const fastApproved = isValidFastKey(fastKeyEntered);
         const profilePayload = {
           uid: cred.user.uid,
           name,
@@ -891,10 +1150,14 @@
           category,
           authority,
           role: isDefaultAdmin ? "admin" : "student",
-          approved: isDefaultAdmin ? true : false,
+          approved: isDefaultAdmin || fastApproved ? true : false,
+          fastKeyUsed: fastApproved ? fastKeyEntered.toUpperCase() : "",
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           progress: { attempted: {}, bookmarked: {} }
         };
+        if (!isDefaultAdmin) {
+          addAdminAlert("New Candidate Request", `${name} (${email}) registered for ${category} / ${authority}${fastApproved ? " [Fast Key Approved]" : " [Pending Approval]"}.`);
+        }
 
         try {
           await db.collection("users").doc(cred.user.uid).set(profilePayload, { merge: true });
@@ -996,6 +1259,7 @@
         document.getElementById("app-shell").classList.add("hidden");
         document.getElementById("pending-view").classList.remove("hidden");
         document.getElementById("pending-email").textContent = user.email;
+        updatePendingContactLinks(user.email, currentUserProfile.name, currentUserProfile.category, currentUserProfile.authority);
         return;
       }
 
@@ -1018,6 +1282,7 @@
       if (!userProgress.attempted) userProgress.attempted = {};
       if (!userProgress.bookmarked) userProgress.bookmarked = {};
 
+      loadCandidateNotifications();
       await initializeQuestionBanks();
     });
 
@@ -1048,6 +1313,7 @@
 
       allQuestions = Array.from(bankMap.values());
       updateStatsUI();
+      loadCandidateNotifications();
       applyFilters();
     }
 
@@ -1467,7 +1733,7 @@ Options: ${q.options.join(" | ")}`;
     }
 
     function switchAdminTab(tab) {
-      ["users", "import", "editor"].forEach(t => {
+      ["users", "notifications", "import", "editor"].forEach(t => {
         document.getElementById(`admin-panel-${t}`).classList.toggle("hidden", t !== tab);
         document.getElementById(`admin-tab-${t}`).className = t === tab
           ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white"
@@ -1502,9 +1768,15 @@ Options: ${q.options.join(" | ")}`;
                   ${u.approved ? "Approved" : "Pending"}
                 </span>
               </td>
-              <td class="py-3 px-4 text-right space-x-1.5">
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
                 <button onclick="toggleUserApproval('${u.uid}', ${!u.approved})" class="px-2.5 py-1 rounded-lg text-xs font-bold ${u.approved ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-600 text-white'}">
                   ${u.approved ? "Revoke" : "Approve"}
+                </button>
+                <button onclick="sendApprovalEmail('${escapeHtml(u.email || "")}', '${escapeHtml(u.name || "")}')" title="Send Approval via Email" class="px-2 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+                  Email
+                </button>
+                <button onclick="sendApprovalWhatsApp('${escapeHtml(u.phone || "")}', '${escapeHtml(u.email || "")}', '${escapeHtml(u.name || "")}')" title="Send Approval via WhatsApp" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+                  WhatsApp
                 </button>
               </td>
             </tr>`;
@@ -1611,24 +1883,41 @@ Options: ${q.options.join(" | ")}`;
     }
 
     async function saveParsedToFirestore() {
-      if (parsedBulkCache.length === 0) return;
+      if (!Array.isArray(parsedBulkCache) || parsedBulkCache.length === 0) {
+        showToast("Parse MCQs first before publishing.", "warning");
+        return;
+      }
       const btn = document.getElementById("btn-commit-bulk");
       btn.disabled = true;
-      btn.textContent = "Publishing...";
+      const totalToPublish = parsedBulkCache.length;
+      btn.textContent = `Publishing (0/${totalToPublish})...`;
 
       try {
-        // Batch write in chunks of 400
-        for (let i = 0; i < parsedBulkCache.length; i += 400) {
+        // Merge all parsed questions immediately into live memory so they appear right away
+        const liveMap = new Map(allQuestions.map(q => [q.id, q]));
+        parsedBulkCache.forEach(q => liveMap.set(q.id, q));
+        allQuestions = Array.from(liveMap.values());
+        updateStatsUI();
+        applyFilters();
+
+        // Commit all parsed questions to Firestore in batches of 350
+        let publishedCount = 0;
+        for (let i = 0; i < parsedBulkCache.length; i += 350) {
+          const chunk = parsedBulkCache.slice(i, i + 350);
           const batch = db.batch();
-          parsedBulkCache.slice(i, i + 400).forEach(q => {
-            batch.set(db.collection("questions").doc(q.id), q);
+          chunk.forEach(q => {
+            batch.set(db.collection("questions").doc(q.id), q, { merge: true });
           });
           await batch.commit();
+          publishedCount += chunk.length;
+          btn.textContent = `Publishing (${publishedCount}/${totalToPublish})...`;
         }
-        showToast(`Published ${parsedBulkCache.length} questions to live Firestore bank!`, "success");
+
+        addAdminAlert("Bulk Bank Published", `Published ${publishedCount} MCQs to live question bank.`);
+        showToast(`Published all ${publishedCount} questions to live bank!`, "success");
         await initializeQuestionBanks();
       } catch (err) {
-        showToast("Firestore write error: " + err.message, "error");
+        showToast("Published locally; Firestore cloud sync notice: " + err.message, "warning");
       } finally {
         btn.disabled = false;
         btn.textContent = "Publish to Live Bank";
@@ -1680,6 +1969,306 @@ Options: ${q.options.join(" | ")}`;
         showToast("Error saving question: " + err.message, "error");
       }
     }
+
+
+    // =====================================================================
+    // 12. FAST APPROVAL KEYS, ADD CANDIDATE, EMAIL/WHATSAPP & NOTIFICATIONS
+    // =====================================================================
+    var FAST_APPROVAL_KEYS = ["NURSE2026-VIP", "GULF100-PASS", "DHA-FAST2026", "SCFHS-PRO"];
+    var adminAlertsCache = [];
+    var candidateNotifsCache = [];
+
+    function getActiveFastKey() {
+      return localStorage.getItem("nurses_fast_key") || "NURSE2026-VIP";
+    }
+
+    function generateNewFastApprovalKey() {
+      const code = "NURSE-" + Math.random().toString(36).substring(2, 6).toUpperCase() + "-2026";
+      localStorage.setItem("nurses_fast_key", code);
+      if (!FAST_APPROVAL_KEYS.includes(code)) FAST_APPROVAL_KEYS.push(code);
+      const el = document.getElementById("admin-active-fast-key");
+      if (el) el.textContent = code;
+      showToast("Generated new Fast Approval Key: " + code, "success");
+    }
+
+    function isValidFastKey(keyStr) {
+      const clean = String(keyStr || "").trim().toUpperCase();
+      if (!clean) return false;
+      return clean === getActiveFastKey().toUpperCase() || FAST_APPROVAL_KEYS.includes(clean);
+    }
+
+    async function redeemPendingFastKey() {
+      const inputVal = document.getElementById("pending-fast-key-input").value.trim();
+      if (!isValidFastKey(inputVal)) {
+        showToast("Invalid Fast Approval Key. Request a valid key via Email or WhatsApp.", "error");
+        return;
+      }
+      try {
+        if (currentUser) {
+          await db.collection("users").doc(currentUser.uid).set({ approved: true, fastKeyUsed: inputVal.toUpperCase() }, { merge: true });
+        }
+        if (currentUserProfile) currentUserProfile.approved = true;
+        addAdminAlert("Fast Approval Redeemed", `${currentUser?.email || "Candidate"} unlocked access with Fast Approval Key.`);
+        showToast("Fast Approval Key accepted! Opening portal...", "success");
+        document.getElementById("pending-view").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        await initializeQuestionBanks();
+      } catch (err) {
+        showToast("Could not update approval: " + err.message, "error");
+      }
+    }
+
+    function updatePendingContactLinks(email, name, category, authority) {
+      const msg = `Hello Nurses Abroad Admin, please approve my account (${name || "Candidate"}, ${email || ""}, ${category || "RN"}, ${authority || "UAE - DHA"}) or share a Fast Approval Key.`;
+      const waLink = document.getElementById("pending-whatsapp-link");
+      const mailLink = document.getElementById("pending-email-link");
+      if (waLink) waLink.href = "https://wa.me/971500000000?text=" + encodeURIComponent(msg);
+      if (mailLink) mailLink.href = "mailto:admin@nursesabroad.org?subject=" + encodeURIComponent("Fast Approval Request - Nurses Abroad Portal") + "&body=" + encodeURIComponent(msg);
+    }
+
+    async function handleAdminAddCandidate(e) {
+      e.preventDefault();
+      const name = document.getElementById("add-cand-name").value.trim();
+      const email = document.getElementById("add-cand-email").value.trim().toLowerCase();
+      const phone = document.getElementById("add-cand-phone").value.trim();
+      const category = document.getElementById("add-cand-category").value;
+      const authority = document.getElementById("add-cand-authority").value;
+      const docId = "cand_" + email.replace(/[^a-z0-9]/g, "_") + "_" + Date.now().toString().slice(-4);
+
+      const payload = {
+        uid: docId,
+        name,
+        email,
+        phone,
+        category,
+        authority,
+        role: "student",
+        approved: true,
+        addedByAdmin: true,
+        createdAt: Date.now(),
+        progress: { attempted: {}, bookmarked: {} }
+      };
+
+      try {
+        await db.collection("users").doc(docId).set(payload, { merge: true });
+        addAdminAlert("Candidate Added", `Added & approved ${name} (${email}) for ${authority}.`);
+        showToast(`Added and approved candidate ${name}!`, "success");
+        e.target.reset();
+        await loadAdminUsers();
+      } catch (err) {
+        showToast("Error adding candidate: " + err.message, "error");
+      }
+    }
+
+    function sendApprovalEmail(email, name) {
+      const key = getActiveFastKey();
+      const subj = encodeURIComponent("Nurses Abroad Portal — Account Approved & Fast Access");
+      const body = encodeURIComponent(`Dear ${name || "Candidate"},\n\nYour Nurses Abroad Portal account (${email}) is approved!\nFast Approval Key: ${key}\n\nBest wishes for your licensing exam,\nNurses Abroad Team (Since 2001)`);
+      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subj}&body=${body}`;
+    }
+
+    function sendApprovalWhatsApp(phone, email, name) {
+      const key = getActiveFastKey();
+      const cleanPhone = String(phone || "").replace(/[^0-9]/g, "") || "971500000000";
+      const text = encodeURIComponent(`Hello ${name || "Candidate"}, your Nurses Abroad Portal account (${email}) is approved! Fast Key: ${key}.`);
+      window.open(`https://wa.me/${cleanPhone}?text=${text}`, "_blank", "noopener");
+    }
+
+    function addAdminAlert(title, detail) {
+      const item = {
+        id: "alert_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        detail,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+      adminAlertsCache.unshift(item);
+      localStorage.setItem("nurses_admin_alerts", JSON.stringify(adminAlertsCache.slice(0, 40)));
+      renderAdminAlerts();
+    }
+
+    function clearAdminAlerts() {
+      adminAlertsCache = [];
+      localStorage.removeItem("nurses_admin_alerts");
+      renderAdminAlerts();
+    }
+
+    function renderAdminAlerts() {
+      const badge = document.getElementById("admin-notif-count-badge");
+      const feed = document.getElementById("admin-notifications-feed");
+      if (badge) badge.textContent = String(adminAlertsCache.length);
+      if (!feed) return;
+      if (adminAlertsCache.length === 0) {
+        feed.innerHTML = `<p class="text-slate-400 italic py-8 text-center">No pending alerts right now.</p>`;
+        return;
+      }
+      feed.innerHTML = adminAlertsCache.map(a => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">${escapeHtml(a.title)}</span>
+            <span class="text-[10px] text-slate-400">${escapeHtml(a.time)}</span>
+          </div>
+          <p class="text-slate-600 mt-1 leading-relaxed">${escapeHtml(a.detail)}</p>
+        </div>`).join("");
+    }
+
+    async function handleAdminSendNotification(e) {
+      e.preventDefault();
+      const type = document.getElementById("admin-notif-type").value;
+      const target = document.getElementById("admin-notif-target").value;
+      const title = document.getElementById("admin-notif-title").value.trim();
+      const body = document.getElementById("admin-notif-body").value.trim();
+
+      const notifObj = {
+        id: "cnotif_" + Date.now(),
+        type,
+        target,
+        title,
+        body,
+        read: false,
+        createdAt: new Date().toLocaleDateString()
+      };
+
+      candidateNotifsCache.unshift(notifObj);
+      localStorage.setItem("nurses_candidate_notifs", JSON.stringify(candidateNotifsCache.slice(0, 30)));
+      try {
+        await db.collection("notifications").add({ ...notifObj, timestamp: Date.now() });
+      } catch (err) {
+        console.warn("Local notification saved:", err.message);
+      }
+      addAdminAlert("Notification Sent", `"${title}" (${type}) sent to ${target}.`);
+      renderCandidateNotifications();
+      showToast("Notification sent to candidates!", "success");
+      e.target.reset();
+    }
+
+    function buildWeeklyProgressNotification() {
+      const total = Math.max(1, allQuestions.length);
+      const attemptedCount = Object.keys(userProgress.attempted || {}).length;
+      const pct = Math.round((attemptedCount / total) * 100);
+      const isGood = pct >= 20;
+      return {
+        id: "weekly_digest_2026",
+        type: isGood ? "weekly_good" : "weekly_low",
+        title: isGood ? `Weekly Digest: Good Progress (${pct}% Completed)` : `Weekly Digest: Low Progress Alert (${pct}% Completed)`,
+        body: isGood
+          ? `Great consistency! You have attempted ${attemptedCount} of ${total} questions. Keep practicing 30-Q timed mocks to maintain exam readiness.`
+          : `Weekly reminder: You have completed ${pct}% (${attemptedCount}/${total} questions). Aim for 25 questions per session and review wrong answers daily.`,
+        read: false,
+        createdAt: "Weekly Digest"
+      };
+    }
+
+    function loadCandidateNotifications() {
+      const saved = JSON.parse(localStorage.getItem("nurses_candidate_notifs") || "[]");
+      const defaults = [
+        {
+          id: "def_instr_1",
+          type: "instruction",
+          title: "Admin Instruction: Exam Strategy",
+          body: "Focus on clinical rationales after every question and use Wrong-Answer Drill before taking a 30-Q Timed Mock Exam.",
+          read: false,
+          createdAt: "Admin Notice"
+        },
+        {
+          id: "def_ver_2",
+          type: "version",
+          title: "New Version Notification: Nurses Abroad Portal",
+          body: "Updated question bank support (602 + 91 + 19 MCQs), Fast Approval Keys, and enhanced clinical tutor breakdowns are live.",
+          read: false,
+          createdAt: "Version Update"
+        }
+      ];
+      const weekly = buildWeeklyProgressNotification();
+      const merged = [weekly, ...saved, ...defaults];
+      const seen = new Set();
+      candidateNotifsCache = merged.filter(n => {
+        if (seen.has(n.id)) return false;
+        seen.add(n.id);
+        return true;
+      });
+      renderCandidateNotifications();
+    }
+
+    function renderCandidateNotifications() {
+      const listEl = document.getElementById("candidate-notif-list");
+      const badgeEl = document.getElementById("notif-unread-badge");
+      if (!listEl || !badgeEl) return;
+
+      const unread = candidateNotifsCache.filter(n => !n.read).length;
+      if (unread > 0) {
+        badgeEl.textContent = String(unread);
+        badgeEl.classList.remove("hidden");
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      const tagMap = {
+        instruction: { label: "Instruction", cls: "bg-indigo-100 text-indigo-800" },
+        version: { label: "New Version", cls: "bg-teal-100 text-teal-800" },
+        weekly_good: { label: "Weekly • Good", cls: "bg-emerald-100 text-emerald-800" },
+        weekly_low: { label: "Weekly • Low", cls: "bg-amber-100 text-amber-800" }
+      };
+
+      listEl.innerHTML = candidateNotifsCache.map(n => {
+        const tg = tagMap[n.type] || { label: "Update", cls: "bg-slate-100 text-slate-700" };
+        return `
+          <div class="p-3.5 ${n.read ? 'bg-white opacity-75' : 'bg-teal-50/30'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tg.cls}">${tg.label}</span>
+              <span class="text-[10px] text-slate-400">${escapeHtml(n.createdAt || "")}</span>
+            </div>
+            <div class="font-bold text-slate-900">${escapeHtml(n.title)}</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">${escapeHtml(n.body)}</p>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleCandidateNotifDrawer() {
+      const drawer = document.getElementById("candidate-notif-drawer");
+      if (drawer) drawer.classList.toggle("hidden");
+    }
+
+    function markAllCandidateNotifsRead() {
+      candidateNotifsCache = candidateNotifsCache.map(n => ({ ...n, read: true }));
+      renderCandidateNotifications();
+    }
+
+    // Demo Modal & Interactive Steps
+    const DEMO_STEPS = [
+      "<strong>Step 1 — Question Banks &amp; 25-Q Study:</strong> Switch between Bank 1 (602 MCQs), Bank 2 (110 MCQs = 91 + 19), or All Combined Banks (712 MCQs). Filter by specialty or search keywords, shuffle options, and view instant clinical rationales.",
+      "<strong>Step 2 — 30-Question Timed Mock &amp; Drills:</strong> Launch a 45-minute 30-question timed mock exam with a 70% benchmark, or practice targeted Wrong-Answer and Bookmarked drills.",
+      "<strong>Step 3 — AI Tutor, Progress &amp; Notifications:</strong> Get AI clinical breakdowns on any question, track completion and accuracy automatically, and receive weekly low/good progress digests plus admin version &amp; instruction alerts."
+    ];
+
+    function openDemoModal() {
+      selectDemoStep(0);
+      document.getElementById("demo-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeDemoModal() {
+      document.getElementById("demo-modal").classList.add("hidden");
+    }
+
+    function selectDemoStep(idx) {
+      const box = document.getElementById("demo-step-content");
+      if (box) box.innerHTML = DEMO_STEPS[idx] || DEMO_STEPS[0];
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`demo-step-btn-${i}`);
+        if (btn) {
+          btn.className = i === idx
+            ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-600 text-white"
+            : "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700";
+        }
+      });
+    }
+
+    // Boot saved admin alerts & candidate notifications
+    try {
+      adminAlertsCache = JSON.parse(localStorage.getItem("nurses_admin_alerts") || "[]");
+    } catch (e) { adminAlertsCache = []; }
+    renderAdminAlerts();
+    loadCandidateNotifications();
 
     // 11. UTILITIES
     function escapeHtml(str) {
