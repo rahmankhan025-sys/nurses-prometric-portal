@@ -557,6 +557,11 @@
          PROGRESS & REVIEW PAGE (REPLACED CANDIDATE VIEW FOR USERS)
          =================================================================== -->
     <section id="progress-review-panel" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 fade-in">
+      <!-- Progress & Review Hero Banner (heroec.jpg) -->
+      <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-900">
+        <img src="heroec.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221200%22%20height%3D%22280%22%20viewBox%3D%220%200%201200%20280%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f766e%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%221200%22%20height%3D%22280%22%20fill%3D%22url(%23g)%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%22130%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2232%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ENurses%20Abroad%20%E2%80%A2%20Progress%20%26amp%3B%20Clinical%20Review%3C/text%3E%3Ctext%20x%3D%2260%22%20y%3D%22172%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%2399f6e4%22%3ETrack%20Prometric%20readiness%2C%20specialty%20mastery%2C%20and%20attempted%20rationales%3C/text%3E%3C/svg%3E';" alt="Nurses Abroad Progress & Review Hero" class="w-full h-44 sm:h-56 object-cover" />
+      </div>
+
       <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white rounded-2xl p-6 shadow-md border border-teal-700/40 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-extrabold uppercase tracking-wider">Progress &amp; Review</span>
@@ -880,12 +885,36 @@
           </form>
         </div>
 
+        <!-- Admin Auto Duplicate Scanner & Delete Manager -->
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Auto Duplicate Detector</span>
+              <h3 class="font-bold text-slate-900 text-base">Duplicate Questions Scanner &amp; Delete</h3>
+              <p class="text-xs text-slate-500">Automatically scans the active question bank for exact or near-duplicate stems so you can delete duplicates individually or remove all extras at once.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="scanAllDuplicateQuestions()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="search-check" class="w-4 h-4"></i>
+                <span>Scan Duplicates Now</span>
+              </button>
+              <button type="button" id="btn-delete-all-dups" onclick="deleteAllDuplicateExtras()" class="hidden px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs flex items-center gap-1.5 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Delete All Duplicate Copies</span>
+              </button>
+            </div>
+          </div>
+          <div id="admin-duplicate-scan-list" class="space-y-2.5 max-h-96 overflow-y-auto text-xs">
+            <p class="text-slate-400 italic py-3 text-center">Click "Scan Duplicates Now" or open this tab to auto-detect duplicate questions.</p>
+          </div>
+        </div>
+
         <!-- Admin Question Delete Manager -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 class="font-bold text-slate-900 text-base">Admin Question Delete Manager</h3>
-              <p class="text-xs text-slate-500">Search and delete unwanted questions from the bank (Admin Console only).</p>
+              <p class="text-xs text-slate-500">Search any question by ID, specialty, or text and delete it from the live bank &amp; Firestore.</p>
             </div>
             <input type="text" id="admin-q-search" oninput="renderAdminQuestionManager()" placeholder="Search question ID or text to delete..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs w-full sm:w-72" />
           </div>
@@ -2164,7 +2193,10 @@
           : "px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
       });
       if (tab === "candidate_view") refreshAdminCandidateView();
-      if (tab === "editor") renderAdminQuestionManager();
+      if (tab === "editor") {
+        scanAllDuplicateQuestions();
+        renderAdminQuestionManager();
+      }
     }
 
     function refreshProgressAndReviewPage() {
@@ -2407,18 +2439,43 @@
         }
       });
 
+      // Auto-check duplicates against existing bank & within this batch
+      const seenNorms = new Set(allQuestions.map(q => normalizeForDupCheck(q.stem)).filter(Boolean));
+      let dupInBatchCount = 0;
+      parsed.forEach(q => {
+        const norm = normalizeForDupCheck(q.stem);
+        const existingMatches = findDuplicateMatches(q.stem, 1);
+        if ((norm && seenNorms.has(norm)) || existingMatches.length > 0) {
+          q._isDuplicate = true;
+          q._dupMatchId = existingMatches[0]?.q?.id || "Batch Duplicate";
+          dupInBatchCount++;
+        } else {
+          q._isDuplicate = false;
+          if (norm) seenNorms.add(norm);
+        }
+      });
+
       parsedBulkCache = parsed;
       document.getElementById("parsed-count").textContent = parsed.length;
       document.getElementById("btn-commit-bulk").disabled = parsed.length === 0;
 
-      const preview = document.getElementById("parsed-preview-list");
-      preview.innerHTML = parsed.slice(0, 60).map(q => `
-        <div class="p-2.5 bg-white rounded-lg border border-slate-200">
-          <div class="font-bold text-slate-800">#${q.number} (${q.id}): ${escapeHtml(q.stem)}</div>
-          <div class="text-[11px] text-emerald-700 mt-1">Correct: ${escapeHtml(q.options[q.correct])}</div>
-        </div>`).join("") + (parsed.length > 60 ? `<div class="text-center text-slate-400 py-2">...plus ${parsed.length - 60} more parsed questions ready to publish</div>` : "");
+      const dupBanner = document.getElementById("bulk-dup-summary");
+      if (dupBanner) {
+        if (dupInBatchCount > 0) {
+          dupBanner.classList.remove("hidden");
+          dupBanner.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span><strong>Auto Duplicate Check:</strong> Found <strong>${dupInBatchCount}</strong> duplicate question(s) in this batch.</span>
+              <button type="button" onclick="removeDuplicatesFromBulkPreview()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px]">Remove ${dupInBatchCount} Duplicates</button>
+            </div>`;
+        } else {
+          dupBanner.classList.add("hidden");
+          dupBanner.innerHTML = "";
+        }
+      }
 
-      showToast(`Parsed ${parsed.length} questions successfully. Click "Publish All to Live Bank".`, "success");
+      renderBulkPreviewList();
+      showToast(`Parsed ${parsed.length} questions${dupInBatchCount > 0 ? ` (${dupInBatchCount} potential duplicates flagged)` : ""}.`, "success");
     }
 
     async function saveParsedToFirestore() {
@@ -2788,6 +2845,142 @@
       return matches.slice(0, limit);
     }
 
+    function renderBulkPreviewList() {
+      const preview = document.getElementById("parsed-preview-list");
+      if (!preview) return;
+      document.getElementById("parsed-count").textContent = parsedBulkCache.length;
+      document.getElementById("btn-commit-bulk").disabled = parsedBulkCache.length === 0;
+      preview.innerHTML = parsedBulkCache.slice(0, 60).map((q, idx) => `
+        <div class="p-2.5 bg-white rounded-lg border ${q._isDuplicate ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-800">
+              #${q.number} (${q.id}): ${escapeHtml(q.stem)}
+              ${q._isDuplicate ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">Duplicate (${escapeHtml(q._dupMatchId || "")})</span>` : ""}
+            </div>
+            <div class="text-[11px] text-emerald-700 mt-1">Correct: ${escapeHtml(q.options[q.correct])}</div>
+          </div>
+          <button type="button" onclick="removeSingleBulkItem(${idx})" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[10px] shrink-0">Delete</button>
+        </div>`).join("") + (parsedBulkCache.length > 60 ? `<div class="text-center text-slate-400 py-2">...plus ${parsedBulkCache.length - 60} more parsed questions ready to publish</div>` : "");
+    }
+
+    function removeSingleBulkItem(idx) {
+      parsedBulkCache.splice(idx, 1);
+      renderBulkPreviewList();
+    }
+
+    function removeDuplicatesFromBulkPreview() {
+      const before = parsedBulkCache.length;
+      parsedBulkCache = parsedBulkCache.filter(q => !q._isDuplicate);
+      const removed = before - parsedBulkCache.length;
+      const dupBanner = document.getElementById("bulk-dup-summary");
+      if (dupBanner) {
+        dupBanner.classList.add("hidden");
+        dupBanner.innerHTML = "";
+      }
+      renderBulkPreviewList();
+      showToast(`Removed ${removed} duplicate question(s) from import batch.`, "success");
+    }
+
+    var detectedDuplicatePairs = [];
+    function scanAllDuplicateQuestions() {
+      const listEl = document.getElementById("admin-duplicate-scan-list");
+      const delAllBtn = document.getElementById("btn-delete-all-dups");
+      if (!listEl) return;
+
+      const groups = new Map();
+      allQuestions.forEach(q => {
+        const key = normalizeForDupCheck(q.stem);
+        if (!key) return;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(q);
+      });
+
+      detectedDuplicatePairs = [];
+      groups.forEach((items) => {
+        if (items.length > 1) {
+          const original = items[0];
+          items.slice(1).forEach(dup => {
+            detectedDuplicatePairs.push({ original, duplicate: dup, similarity: 100 });
+          });
+        }
+      });
+
+      // Also check high-similarity (>75%) near-duplicates across distinct stems
+      const uniqueFirsts = Array.from(groups.values()).map(arr => arr[0]);
+      for (let i = 0; i < uniqueFirsts.length; i++) {
+        for (let j = i + 1; j < uniqueFirsts.length; j++) {
+          const sim = computeTextSimilarity(uniqueFirsts[i].stem, uniqueFirsts[j].stem);
+          if (sim >= 0.75) {
+            detectedDuplicatePairs.push({
+              original: uniqueFirsts[i],
+              duplicate: uniqueFirsts[j],
+              similarity: Math.round(sim * 100)
+            });
+          }
+        }
+      }
+
+      if (delAllBtn) {
+        delAllBtn.classList.toggle("hidden", detectedDuplicatePairs.length === 0);
+      }
+
+      if (!detectedDuplicatePairs.length) {
+        listEl.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-center">No duplicate questions detected across ${allQuestions.length} active questions.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = detectedDuplicatePairs.map(pair => `
+        <div class="p-3 rounded-xl border border-amber-300 bg-amber-50/60 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[10px]">${pair.similarity}% Match</span>
+              <span class="font-bold text-slate-900">Duplicate: ${escapeHtml(pair.duplicate.id)}</span>
+              <span class="text-slate-500">matches</span>
+              <span class="font-bold text-teal-800">Original: ${escapeHtml(pair.original.id)}</span>
+            </div>
+            <div class="text-slate-700 line-clamp-2">${escapeHtml(pair.duplicate.stem)}</div>
+          </div>
+          <button type="button" onclick="deleteDuplicateAndRescan('${pair.duplicate.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shrink-0 flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Delete Duplicate</span>
+          </button>
+        </div>`).join("");
+      lucide.createIcons();
+    }
+
+    async function deleteDuplicateAndRescan(qId) {
+      await deleteQuestionItem(qId);
+      scanAllDuplicateQuestions();
+    }
+
+    async function deleteAllDuplicateExtras() {
+      if (!detectedDuplicatePairs.length) return;
+      const dupIds = Array.from(new Set(detectedDuplicatePairs.map(p => p.duplicate.id)));
+      const confirmed = window.confirm(`Delete all ${dupIds.length} duplicate question copy/copies from the live bank & Firestore?`);
+      if (!confirmed) return;
+
+      const idSet = new Set(dupIds);
+      allQuestions = allQuestions.filter(q => !idSet.has(q.id));
+      filteredQuestions = filteredQuestions.filter(q => !idSet.has(q.id));
+      dupIds.forEach(id => {
+        if (userProgress.attempted?.[id]) delete userProgress.attempted[id];
+        if (userProgress.bookmarked?.[id]) delete userProgress.bookmarked[id];
+      });
+
+      updateStatsUI();
+      renderQuestions();
+      renderAdminQuestionManager();
+      scanAllDuplicateQuestions();
+      syncProgressToCloud();
+
+      if (!isGuestDemoMode && currentUser) {
+        for (const id of dupIds) {
+          try { await db.collection("questions").doc(id).delete(); } catch (_) {}
+        }
+      }
+      showToast(`Deleted ${dupIds.length} duplicate question(s).`, "success");
+    }
+
     let dupSearchTimer = null;
     function autoSearchDuplicateQuestion(stemValue) {
       clearTimeout(dupSearchTimer);
@@ -2805,10 +2998,13 @@
           <div class="font-extrabold text-amber-900">Potential Duplicate Question${matches.length > 1 ? "s" : ""} Found (${matches.length})</div>
           <div class="space-y-1.5">
             ${matches.map(m => `
-              <div class="p-2 rounded-lg bg-white border border-amber-200 text-[11px] text-slate-700">
-                <span class="font-bold text-slate-900">${escapeHtml(m.q.id)}</span>
-                <span class="ml-1 px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">${Math.round(m.sim * 100)}% match</span>
-                <div class="mt-0.5 line-clamp-2">${escapeHtml(m.q.stem)}</div>
+              <div class="p-2 rounded-lg bg-white border border-amber-200 text-[11px] text-slate-700 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-bold text-slate-900">${escapeHtml(m.q.id)}</span>
+                  <span class="ml-1 px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-bold">${Math.round(m.sim * 100)}% match</span>
+                  <div class="mt-0.5 line-clamp-2">${escapeHtml(m.q.stem)}</div>
+                </div>
+                <button type="button" onclick="deleteQuestionItem('${m.q.id}'); autoSearchDuplicateQuestion(document.getElementById('sq-stem').value);" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px] shrink-0">Delete</button>
               </div>`).join("")}
           </div>`;
       }, 220);
