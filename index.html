@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nurses Abroad Org — Prometric & NCLEX Live MCQ Portal</title>
+  <title>Nurses Abroad Org — Complete MCQ Portal (Login • Admin Console • User Page)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
   <style>
@@ -16,6 +16,7 @@
     }
     body.mcq-protected textarea,
     body.mcq-protected input,
+    body.mcq-protected select,
     body.mcq-protected .allow-copy {
       -webkit-user-select: text;
       -moz-user-select: text;
@@ -30,9 +31,9 @@
       background-image: repeating-linear-gradient(
         -28deg,
         transparent,
-        transparent 150px,
-        rgba(15, 23, 42, 0.9) 150px,
-        rgba(15, 23, 42, 0.9) 151px
+        transparent 160px,
+        rgba(15, 23, 42, 0.9) 160px,
+        rgba(15, 23, 42, 0.9) 161px
       );
     }
     .anti-capture-veil {
@@ -60,50 +61,99 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen mcq-protected">
   <div class="mcq-watermark-layer" aria-hidden="true"></div>
 
+  <!-- Anti-Capture Veil -->
   <div id="anti-capture-veil" class="anti-capture-veil" aria-hidden="true">
     <div class="max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl">
       <div class="text-lg font-bold text-amber-400 mb-2">Screen Masked for Content Protection</div>
-      <p id="veil-user-label" class="text-xs text-slate-300">Nurses Abroad Org • Protected Exam Session</p>
-      <p class="text-[11px] text-slate-400 mt-3">Copying, printing, screen capture shortcuts, and tab-switching are monitored and restricted during active study/test sessions.</p>
+      <p id="veil-user-label" class="text-xs text-slate-300">Nurses Abroad Org • Protected Session</p>
+      <p class="text-[11px] text-slate-400 mt-3">Copying, printing, screenshot shortcuts, and tab-switching are restricted during active sessions.</p>
     </div>
   </div>
 
-  <!-- Toast Banner -->
+  <!-- Toast Notifications -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
 
-  <!-- Top Navigation -->
+  <!-- Top Bar -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 font-black flex items-center justify-center">NA</div>
         <div>
-          <h1 class="text-sm sm:text-base font-bold tracking-tight">Nurses Abroad Org — Live MCQ Bank</h1>
-          <p class="text-[11px] text-slate-400">Bulk .TXT / .DOCX Parser • Auto Answer Key & Rationales • Copy & Screen Shield</p>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight">Nurses Abroad Org — Prometric & NCLEX Portal</h1>
+          <p id="session-status-sub" class="text-[11px] text-slate-400">Login Required • Admin Console & Student Practice Page</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 text-xs">
-        <span id="live-bank-badge" class="px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 font-semibold">
-          0 Live MCQs
-        </span>
-        <button onclick="switchTab('practice')" id="tab-btn-practice" class="px-3 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold">
-          Practice Mode
+      <div id="header-controls" class="flex items-center gap-2 text-xs">
+        <span id="live-bank-badge" class="px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 font-semibold">0 Live MCQs</span>
+        <button id="nav-btn-user" onclick="openPage('user')" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
+          User Page
         </button>
-        <button onclick="switchTab('admin')" id="tab-btn-admin" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
-          Bulk Import & Manage
+        <button id="nav-btn-admin" onclick="openPage('admin')" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
+          Admin Console
+        </button>
+        <button id="nav-btn-logout" onclick="logoutSession()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">
+          Logout
         </button>
       </div>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 relative z-20">
-    <!-- PRACTICE VIEW -->
-    <section id="view-practice" class="space-y-5">
+    <!-- ==================== 1. LOGIN PAGE ==================== -->
+    <section id="page-login" class="max-w-xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+          Nurses Abroad Org • Secure Access
+        </span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Portal Login</h2>
+        <p class="text-xs text-slate-500">Sign in to access the <strong>User Practice Page</strong> or <strong>Admin Console</strong>.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+        <button type="button" onclick="fillDemoRole('user')" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm">
+          Demo Student Login
+        </button>
+        <button type="button" onclick="fillDemoRole('admin')" class="py-2 rounded-lg text-slate-700 hover:bg-white/70">
+          Demo Admin Login
+        </button>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email or User ID</label>
+          <input id="login-email" type="text" required placeholder="student@nursesabroad.org or admin@nursesabroad.org" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 allow-copy" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 allow-copy" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Account Role</label>
+          <select id="login-role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white allow-copy">
+            <option value="user">User / Student (Practice Page)</option>
+            <option value="admin">Admin (Bulk Importer & Console)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <div class="border-t border-slate-100 pt-4 text-[11px] text-slate-500 space-y-1">
+        <div><strong>Default Demo Credentials:</strong></div>
+        <div>• Student/User: <code class="allow-copy">student@nursesabroad.org</code> / <code class="allow-copy">Nurse@2026</code></div>
+        <div>• Admin Console: <code class="allow-copy">admin@nursesabroad.org</code> / <code class="allow-copy">Admin@2026</code></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. USER / STUDENT PAGE ==================== -->
+    <section id="page-user" class="hidden space-y-5">
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-3">
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 uppercase">Question Bank</label>
-            <select id="filter-bank" onchange="applyFilters()" class="mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white">
+            <select id="user-filter-bank" onchange="applyUserFilters()" class="mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white">
               <option value="ALL">All Banks</option>
               <option value="BANK_602">Bank 1 (Core Set)</option>
               <option value="PART_91">Bank 2A (Part I)</option>
@@ -111,58 +161,67 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 uppercase">Search Stem</label>
-            <input id="filter-search" oninput="applyFilters()" type="text" placeholder="e.g., potassium, measles, digoxin..." class="mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+            <label class="block text-[11px] font-semibold text-slate-500 uppercase">Search Topic / Stem</label>
+            <input id="user-filter-search" oninput="applyUserFilters()" type="text" placeholder="e.g., potassium, measles, digoxin..." class="mt-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
           </div>
         </div>
 
-        <div class="flex items-center gap-4 text-xs">
+        <div class="flex items-center gap-3 text-xs">
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
             <span class="text-slate-500">Score:</span>
-            <strong id="score-display" class="text-teal-700 ml-1">0 / 0</strong>
+            <strong id="user-score-display" class="text-teal-700 ml-1">0 / 0</strong>
           </div>
-          <button onclick="resetPracticeSession()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 font-semibold text-slate-700">
+          <button onclick="resetUserSession()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 font-semibold text-slate-700">
             Reset Score
           </button>
         </div>
       </div>
 
-      <div id="question-stage" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 min-h-[320px]">
-        <div class="text-center py-12 text-slate-500">
-          <p class="font-semibold text-slate-700 mb-2">No Live Questions Published Yet</p>
-          <p class="text-sm mb-4">Go to <strong>Bulk Import & Manage</strong> to upload/paste your .txt or .docx questions and publish them with auto-matched answers & rationales.</p>
-          <button onclick="switchTab('admin')" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">
-            Open Bulk Import
-          </button>
-        </div>
-      </div>
+      <div id="user-question-stage" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 min-h-[320px]"></div>
 
-      <div id="question-nav" class="flex items-center justify-between gap-3">
-        <button onclick="prevQuestion()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-sm font-semibold">
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="prevUserQuestion()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-sm font-semibold">
           ← Previous
         </button>
-        <span id="question-counter" class="text-xs font-semibold text-slate-600">Question 0 of 0</span>
-        <button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
+        <span id="user-question-counter" class="text-xs font-semibold text-slate-600">Question 0 of 0</span>
+        <button onclick="nextUserQuestion()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
           Next →
         </button>
       </div>
     </section>
 
-    <!-- ADMIN / BULK IMPORT VIEW -->
-    <section id="view-admin" class="hidden space-y-6">
+    <!-- ==================== 3. ADMIN CONSOLE ==================== -->
+    <section id="page-admin" class="hidden space-y-6">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Published Live Questions</div>
+          <div id="admin-kpi-live" class="text-2xl font-extrabold text-teal-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Parsed in Staging</div>
+          <div id="admin-kpi-parsed" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Built-in Answer Key Coverage</div>
+          <div class="text-2xl font-extrabold text-indigo-700 mt-1">Q1 – Q250</div>
+        </div>
+      </div>
+
+      <!-- Bulk Importer -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Bulk .TXT / .DOCX MCQ Importer</h2>
-            <p class="text-xs text-slate-500">Supports numbered lists (<code class="allow-copy">1. ... A. ... B. ...</code>) and <code class="allow-copy">Questions 1- ... Option: A.- ... Right answer - ... Clinical rational - ...</code></p>
+            <h2 class="text-lg font-bold text-slate-900">Admin Console — Bulk .TXT / .DOCX Importer</h2>
+            <p class="text-xs text-slate-500">Auto-matches Q1–Q250 right answers & clinical rationales; supports custom <code class="allow-copy">Q1 | Answer: B | Rationale: ...</code> overrides.</p>
           </div>
           <div class="flex items-center gap-2">
             <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
               Upload .TXT / .DOCX
-              <input id="bulk-file-input" type="file" accept=".txt,.docx" onchange="handleBulkFileUpload(event)" class="hidden" />
+              <input id="admin-file-input" type="file" accept=".txt,.docx" onchange="handleAdminFileUpload(event)" class="hidden" />
             </label>
-            <button onclick="loadSample250Hint()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold">
-              Clear / Ready Paste
+            <button onclick="clearAdminStaging()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold">
+              Clear Box
             </button>
           </div>
         </div>
@@ -170,74 +229,73 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Target Question Bank</label>
-            <select id="import-target-bank" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white allow-copy">
+            <select id="admin-target-bank" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white allow-copy">
               <option value="BANK_602">Bank 1 (Core Set)</option>
               <option value="PART_91">Bank 2A (Part I)</option>
               <option value="PART_19">Bank 2B (Part II)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Default Specialty Tag</label>
-            <input id="import-specialty" type="text" value="Medical-Surgical & Maternal/Pediatric" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white allow-copy" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Specialty Tag</label>
+            <input id="admin-specialty" type="text" value="Medical-Surgical & Maternal/Pediatric" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white allow-copy" />
           </div>
           <div class="flex items-end">
             <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 w-full cursor-pointer">
-              <input id="auto-apply-key" type="checkbox" checked class="rounded text-teal-600" />
-              Auto-apply Q1–Q250 Answer Key & Rationales
+              <input id="admin-auto-key" type="checkbox" checked class="rounded text-teal-600" />
+              Auto-apply Q1–Q250 Key & Rationales
             </label>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Raw Questions (.TXT or extracted .DOCX text)</label>
-          <textarea id="bulk-raw-text" rows="8" placeholder="Paste questions here (e.g., 1. Temperature 41 °C is:&#10;A. Hyperthermia&#10;B. Hyperpyrexia&#10;C. Hypothermia&#10;D. Pyrexia)..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 allow-copy"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Raw Questions (.TXT or .DOCX text)</label>
+          <textarea id="admin-raw-text" rows="7" placeholder="Paste questions here..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 allow-copy"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Optional Custom Answer Key / Rationales Override (<code class="allow-copy">Q1 | Answer: B | Rationale: ...</code>)</label>
-          <textarea id="bulk-key-override" rows="3" placeholder="Optional: paste custom Q# | Answer: X | Rationale: ... lines to override built-in key..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 allow-copy"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Custom Answer Key / Rationale Override (<code class="allow-copy">Q1 | Answer: B | Rationale: ...</code>)</label>
+          <textarea id="admin-key-override" rows="3" placeholder="Optional override lines..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 allow-copy"></textarea>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex items-center gap-2">
-            <button onclick="parseRawBulkText()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-              Parse & Preview Questions
+            <button onclick="parseAdminBulkText()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              Parse & Preview
             </button>
-            <button id="btn-commit-bulk" onclick="commitParsedBulk()" disabled class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white text-xs font-bold">
-              Publish All to Live Bank
+            <button id="btn-admin-publish" onclick="publishAdminParsed()" disabled class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white text-xs font-bold">
+              Publish to User Page
             </button>
           </div>
-          <div class="text-xs font-semibold text-slate-600">
-            Parsed Ready: <span id="parsed-count" class="text-teal-700 font-bold">0</span>
-          </div>
+          <span id="admin-parsed-label" class="text-xs font-semibold text-slate-600">0 parsed</span>
         </div>
 
-        <div id="parsed-preview-list" class="max-h-72 overflow-y-auto space-y-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></div>
+        <div id="admin-preview-list" class="max-h-64 overflow-y-auto space-y-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs"></div>
       </div>
 
-      <!-- Live Bank Management -->
+      <!-- Live Question Bank Manager -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-slate-900">Published Live Questions (<span id="live-count-admin">0</span>)</h3>
-          <button onclick="clearAllLiveQuestions()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">
-            Clear Live Bank
+          <h3 class="text-base font-bold text-slate-900">Live Bank Questions (<span id="admin-live-count-text">0</span>)</h3>
+          <button onclick="wipeLiveBank()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">
+            Clear All Live Questions
           </button>
         </div>
-        <div id="live-bank-list" class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
+        <div id="admin-live-list" class="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
       </div>
     </section>
   </main>
 
   <script>
-    // Built-in Answer Key & Clinical Rationales for max.docx (Questions 1 - 250)
     const BUILTIN_KEY_250 = [{"n": 1, "a": "B", "r": "41 °C is hyperpyrexia (extreme fever); hyperthermia reflects impaired heat dissipation without hypothalamic set-point elevation."}, {"n": 2, "a": "B", "r": "Adult rectal thermometer insertion is about 3.5 cm (1.5 in) directed toward the umbilicus to prevent mucosal injury."}, {"n": 3, "a": "A", "r": "Rectal stimulation can trigger a vagal response and bradycardia or dysrhythmias in clients with cardiac disease."}, {"n": 4, "a": "C", "r": "Axillary measurement is safest with vomiting/lethargy when oral or rectal routes are unsafe or inappropriate."}, {"n": 5, "a": "B", "r": "Electronic thermometers give rapid readings and use disposable probe covers to minimize cross-infection."}, {"n": 6, "a": "C", "r": "A point-source epidemic arises when multiple people are exposed to the same source (such as contaminated water) over a limited time."}, {"n": 7, "a": "C", "r": "Airborne precautions apply to TB, measles, and varicella (chickenpox), requiring negative airflow and an N95 respirator."}, {"n": 8, "a": "B", "r": "Droplet precautions apply to infections spread via large respiratory droplets, including influenza, rubella, and meningitis."}, {"n": 9, "a": "C", "r": "Contact precautions apply to MRSA, RSV, and contact/enteric pathogens using gown and gloves."}, {"n": 10, "a": "C", "r": "Chronic productive cough, weight loss, night sweats, and crackles warrant airborne isolation while evaluating active TB."}, {"n": 11, "a": "B", "r": "All individuals entering an airborne isolation room for active TB should wear a fit-tested N95/respirator."}, {"n": 12, "a": "B", "r": "Donning sequence is gown first, then mask/respirator, eye protection, and gloves last."}, {"n": 13, "a": "D", "r": "Doffing sequence removes most contaminated items first: gloves, eyewear, gown, and mask/respirator last."}, {"n": 14, "a": "A", "r": "Respiratory distress accompanied by GI symptoms like diarrhea fits viral respiratory illness such as coronavirus."}, {"n": 15, "a": "A", "r": "Streptococcal/Neisseria meningitis requires droplet precautions until effective antibiotics have been administered for 24 hours."}, {"n": 16, "a": "C", "r": "Active pulmonary TB requires an airborne infection isolation room (negative pressure) with PPE ready at the entrance."}, {"n": 17, "a": "B", "r": "Contact precautions (gown and gloves) help prevent transmission of MRSA from draining wounds."}, {"n": 18, "a": "A", "r": "Mild prodrome followed by fluid-filled vesicles in varying stages is characteristic of chickenpox (varicella)."}, {"n": 19, "a": "B", "r": "A child with chickenpox is no longer contagious once all vesicles have crusted and dried."}, {"n": 20, "a": "C", "r": "Measles (rubeola) is airborne; non-immune persons entering the room should wear an N95 or higher respirator."}, {"n": 21, "a": "D", "r": "Perform hand hygiene first upon entering the home before touching supplies or the patient."}, {"n": 22, "a": "C", "r": "Bacterial meningitis with fever, headache, and photophobia requires droplet precautions."}, {"n": 23, "a": "B", "r": "Peristomal redness with white/satellite lesions beneath a pouching barrier commonly indicates candidiasis."}, {"n": 24, "a": "B", "r": "Yellow-green, frothy, malodorous vaginal discharge is classic for Trichomonas vaginalis."}, {"n": 25, "a": "B", "r": "Varicella isolation continues until lesions crust over—typically around 5–6 days after rash onset."}, {"n": 26, "a": "A", "r": "Measles isolation is maintained for at least 4 days after rash onset (commonly noted as ~4–5 days post-rash)."}, {"n": 27, "a": "D", "r": "Weight loss, night sweats, fatigue, and productive cough in an older adult require immediate airborne precautions for TB."}, {"n": 28, "a": "C", "r": "Sputum culture for Mycobacterium tuberculosis is the definitive diagnostic test for active TB."}, {"n": 29, "a": "B", "r": "Suspected meningitis requires prompt lumbar puncture for CSF analysis (following stabilization/clinical judgment)."}, {"n": 30, "a": "B", "r": "Cleft lip repair is typically performed between 3 and 6 months of age when clinically ready."}, {"n": 31, "a": "C", "r": "Cleft palate repair is generally performed between 12 and 18 months of age to support speech development."}, {"n": 32, "a": "A", "r": "Folic acid (400 mcg/day) and folate-rich foods like green vegetables and citrus help prevent birth defects."}, {"n": 33, "a": "C", "r": "Cleft lip surgical repair is commonly scheduled between 3 and 6 months of age."}, {"n": 34, "a": "A", "r": "Frequent burping and upright feeding reduce swallowed air and nasal regurgitation in cleft lip/palate."}, {"n": 35, "a": "B", "r": "Feeding in an upright position decreases aspiration and nasal reflux in infants with cleft lip/palate."}, {"n": 36, "a": "A", "r": "Leafy greens and citrus fruits provide folate, helping lower risks of neural tube and craniofacial anomalies."}, {"n": 37, "a": "A", "r": "Standard cleft lip repair timing is 3–6 months of age."}, {"n": 38, "a": "B", "r": "Milk returning through nose/mouth with coughing and cyanosis during feeds in a newborn suggests tracheoesophageal fistula."}, {"n": 39, "a": "C", "r": "Folic acid supplementation before pregnancy and in early gestation helps prevent neural tube defects such as spina bifida."}, {"n": 40, "a": "D", "r": "Post-thyroidectomy hypotension (90/60) and tachycardia (108) require immediate neck/dressing check for hemorrhage/hematoma."}, {"n": 41, "a": "B", "r": "Major post-thyroidectomy risks include hemorrhage/airway hematoma and laryngeal/vocal cord nerve injury."}, {"n": 42, "a": "D", "r": "Surgical thyroidectomy is the preferred definitive treatment for a symptomatic goiter compressing the trachea/esophagus."}, {"n": 43, "a": "B", "r": "Post-thyroidectomy tetany signals hypocalcemia due to parathyroid gland injury or devascularization."}, {"n": 44, "a": "A", "r": "A positive Chvostek sign (facial twitch on tapping the facial nerve) indicates hypocalcemia."}, {"n": 45, "a": "B", "r": "Trousseau sign produces carpal spasm when a blood pressure cuff is inflated above systolic pressure for up to 3 minutes."}, {"n": 46, "a": "A", "r": "Chvostek sign is facial muscle spasm elicited by tapping over the facial nerve just anterior to the ear."}, {"n": 47, "a": "C", "r": "Post-thyroidectomy bleeding can collect under the dressing anteriorly or track toward the sides/back of the neck."}, {"n": 48, "a": "B", "r": "Restlessness and airway/breathing concerns post-thyroidectomy require immediate airway, respiratory, and neck evaluation."}, {"n": 49, "a": "C", "r": "Documented recurrent bacterial tonsillitis meeting frequency thresholds is a classic indication for tonsillectomy."}, {"n": 50, "a": "C", "r": "Cool, soft foods soothe the throat and protect healing tonsillar tissue; avoid sharp, hot, spicy, or red items."}, {"n": 51, "a": "B", "r": "Frequent swallowing is an early clue to post-tonsillectomy bleeding; avoid aggressive suctioning or forceful coughing."}, {"n": 52, "a": "B", "r": "Maintain airway-protective positioning and observe closely for subtle bleeding signs after tonsillectomy."}, {"n": 53, "a": "B", "r": "Turn the child to the side immediately to prevent aspiration and protect the airway while assessing bleeding and calling provider."}, {"n": 54, "a": "C", "r": "Frequent swallowing after tonsillectomy may indicate slow bleeding trickling down the throat."}, {"n": 55, "a": "A", "r": "Severe abdominal pain with guarding/rebound tenderness after acute onset suggests appendicitis."}, {"n": 56, "a": "C", "r": "Laxatives stimulate peristalsis and can cause an inflamed appendix to rupture/perforate."}, {"n": 57, "a": "A", "r": "Remaining free of post-surgical complications and reporting warning signs early are key discharge priorities."}, {"n": 58, "a": "B", "r": "Establish IV access for fluid resuscitation/antibiotics and keep NPO while preparing for urgent care."}, {"n": 59, "a": "B", "r": "Flexing the right knee/hip or taking a position of comfort helps relieve abdominal muscle tension in appendicitis."}, {"n": 60, "a": "A", "r": "Corticosteroids are the primary medical therapy used to induce remission in nephrotic syndrome."}, {"n": 61, "a": "A", "r": "Isoniazid (INH) can cause peripheral neuropathy and hepatotoxicity; monitor liver function and provide B6 when indicated."}, {"n": 62, "a": "C", "r": "1 g = 1,000 mg; 1,000 mg ÷ 250 mg per tablet = 4 tablets per dose."}, {"n": 63, "a": "D", "r": "0.45% sodium chloride (half-normal saline) is a hypotonic IV fluid."}, {"n": 64, "a": "C", "r": "Impaired kidney function in chronic renal failure limits fluid excretion, increasing risk for fluid overload."}, {"n": 65, "a": "D", "r": "D5NS is hypertonic in vivo once dextrose is metabolized, though IV tonicity questions should be checked against local key."}, {"n": 66, "a": "B", "r": "Dopamine excess/dysregulation in mesolimbic pathways is classically associated with schizophrenia symptoms."}, {"n": 67, "a": "C", "r": "Naloxone (Narcan) reverses opioid-induced respiratory depression (RR 8, SpO2 86%) rapidly."}, {"n": 68, "a": "D", "r": "Hold digoxin and notify the provider if heart rate is below 60 bpm in an adult (or below age cutoff in children)."}, {"n": 69, "a": "A", "r": "Atropine blocks vagal stimulation and increases heart rate in bradycardia."}, {"n": 70, "a": "D", "r": "Morphine depresses respiration, causing bradypnea and hypoventilation."}, {"n": 71, "a": "B", "r": "Monitor respiratory rate, deep tendon reflexes, and urine output closely during magnesium sulfate infusion."}, {"n": 72, "a": "A", "r": "Atropine (with pralidoxime) treats cholinergic toxicity/muscarinic excess from nerve agent exposure."}, {"n": 73, "a": "B", "r": "Sublingual nitroglycerin provides rapid relief during acute anginal chest pain."}, {"n": 74, "a": "D", "r": "Buccal administration places the tablet between the cheek and gum."}, {"n": 75, "a": "D", "r": "Potassium 6.8 mmol/L is severe hyperkalemia requiring urgent potassium-lowering/cardioprotective therapy per protocol."}, {"n": 76, "a": "D", "r": "Clomiphene citrate stimulates ovulation and increases the risk of multiple gestation."}, {"n": 77, "a": "A", "r": "Clomiphene citrate (Clomid) is prescribed primarily to induce ovulation."}, {"n": 78, "a": "B", "r": "Hold the next dose and assess the patient; GI symptoms with lithium 1.5 mEq/L warrant clinical evaluation."}, {"n": 79, "a": "B", "r": "Withhold lithium and notify the healthcare provider promptly when tremor, vomiting/diarrhea, or polyuria appear."}, {"n": 80, "a": "C", "r": "Nystagmus, hallucinations, and oliguria indicate severe lithium toxicity requiring urgent medical intervention."}, {"n": 81, "a": "B", "r": "Aspirin inhibits platelet aggregation to limit thrombus extension during acute myocardial infarction."}, {"n": 82, "a": "C", "r": "Thrombophlebitis or thromboembolic disease is a contraindication to combined oral contraceptives."}, {"n": 83, "a": "C", "r": "Nystagmus, ataxia, hallucinations, and oliguria reflect severe lithium toxicity."}, {"n": 84, "a": "D", "r": "Do not wake a sleeping patient for a routine hypnotic; hold the dose, document, and assess/report per protocol."}, {"n": 85, "a": "B", "r": "Antipyretics help fever discomfort alongside seizure safety measures; they do not guarantee prevention of febrile seizures."}, {"n": 86, "a": "C", "r": "Otic route means administration into the ear."}, {"n": 87, "a": "D", "r": "Taking oral theophylline/Theo-dur with food/milk reduces GI upset; rinse mouth after inhaled corticosteroids."}, {"n": 88, "a": "B", "r": "Vitamin C is vital for collagen formation and tissue healing in wounds."}, {"n": 89, "a": "C", "r": "Folic acid supplementation helps prevent neural tube defects such as spina bifida and anencephaly."}, {"n": 90, "a": "C", "r": "Methenamine requires acidic urine to convert to formaldehyde and exert its antibacterial action."}, {"n": 91, "a": "A", "r": "Digoxin 2.6 ng/mL exceeds the therapeutic range (0.8–2.0 ng/mL); hold dose and notify the physician immediately."}, {"n": 92, "a": "C", "r": "1,400 mL total restriction − 200 mL IV medications (50 mL × 4) = 1,200 mL allowed for oral intake."}, {"n": 93, "a": "B", "r": "30 mg ÷ (15 mg / 5 mL) = 2 × 5 mL = 10 mL per dose."}, {"n": 94, "a": "C", "r": "100 mg ÷ (200 mg / 5 mL) = 0.5 × 5 mL = 2.5 mL."}, {"n": 95, "a": "C", "r": "(2,000 mL × 15 gtt/mL) ÷ (12 hr × 60 min) = 41.67 ≈ 42 gtt/min."}, {"n": 96, "a": "B", "r": "300 mg ÷ (900 mg / 6 mL) = 2 mL."}, {"n": 97, "a": "B", "r": "1,000 mL ÷ 6 hr = 166.67 ≈ 167 mL/hr."}, {"n": 98, "a": "A", "r": "10,000 units ÷ 40,000 units/mL = 0.25 mL."}, {"n": 99, "a": "A", "r": "300 mg ÷ (900 mg / 6 mL) = 2 mL."}, {"n": 100, "a": "D", "r": "QID means four times a day."}, {"n": 101, "a": "A", "r": "2 g in 4 mL equals 0.5 g per mL."}, {"n": 102, "a": "D", "r": "2 mg/mL × 2 mL = 4 mg morphine total."}, {"n": 103, "a": "A", "r": "Autocratic leadership provides fast, decisive direction during emergencies such as CPR."}, {"n": 104, "a": "B", "r": "Democratic leadership encourages team participation, open listening, and shared problem-solving."}, {"n": 105, "a": "D", "r": "Decentralized structure delegates decision-making authority closer to the unit/frontline level."}, {"n": 106, "a": "B", "r": "Democratic decision-making can be time-consuming when immediate action is needed."}, {"n": 107, "a": "D", "r": "Life safety and patient evacuation/relocation take top priority during fire or disaster emergencies."}, {"n": 108, "a": "C", "r": "Analyze evaluation data and details carefully first to understand drivers before acting."}, {"n": 109, "a": "A", "r": "Delegating assigns tasks based on staff competencies, scope of practice, and patient needs."}, {"n": 110, "a": "A", "r": "Report a narcotic count discrepancy immediately to the nursing supervisor and pharmacy per policy."}, {"n": 111, "a": "C", "r": "Assess airway, breathing, and vital signs immediately in an unresponsive patient, then notify the physician."}, {"n": 112, "a": "D", "r": "Informed consent should be obtained voluntarily before the procedure after provider explanation per policy."}, {"n": 113, "a": "D", "r": "Hospital dashboards commonly display staffing, financial, and performance/quality indicators."}, {"n": 114, "a": "D", "r": "Engage the nurse in discussing stressors and support workload/schedule balance to address burnout."}, {"n": 115, "a": "C", "r": "Orient, listen, and assess current operations and teams before introducing major changes."}, {"n": 116, "a": "B", "r": "Do not sign as witness if the patient does not understand; notify the surgeon and nursing supervisor immediately."}, {"n": 117, "a": "B", "r": "Performing a cultural assessment supports safe, respectful care for a multicultural population."}, {"n": 118, "a": "B", "r": "Evaluating strategy outcomes represents the evaluation phase of conflict/change management."}, {"n": 119, "a": "A", "r": "Check hospital policies and scope of practice first before delegating any task."}, {"n": 120, "a": "C", "r": "Legal delegation requires aligning with institutional job descriptions and legal scope of practice."}, {"n": 121, "a": "D", "r": "Quality of care is evaluated using multiple data sources, including complaints, satisfaction, and documentation."}, {"n": 122, "a": "A", "r": "Investigate complaints objectively and fairly before drawing conclusions."}, {"n": 123, "a": "C", "r": "Assess unit activities, culture, and needs prior to making major changes."}, {"n": 124, "a": "A", "r": "Requesting a return demonstration and assessing technique is part of the evaluation phase."}, {"n": 125, "a": "A", "r": "Successful delegation requires clear expectations, appropriate supervision, and retained accountability."}, {"n": 126, "a": "A", "r": "Verify policy and delegate competency/scope prior to assigning the task."}, {"n": 127, "a": "C", "r": "Ensuring the patient receives the ordered medication safely and promptly is the immediate priority."}, {"n": 128, "a": "D", "r": "Recognize experienced assistive staff and collaborate as a team to deliver safe client care."}, {"n": 129, "a": "B", "r": "Introduce yourself to staff and orient to the unit/organization during your first days."}, {"n": 130, "a": "A", "r": "Document clinical assessment/care in the medical record and file a separate incident report for risk management."}, {"n": 131, "a": "C", "r": "Sharing patient details with unauthorized persons or outside care needs breaches confidentiality."}, {"n": 132, "a": "B", "r": "Drowning-related hypoxia and hypoventilation commonly result in acidosis (metabolic and/or respiratory)."}, {"n": 133, "a": "B", "r": "Follow missed-pill guidelines (typically take the missed active pill promptly and use backup if required)."}, {"n": 134, "a": "C", "r": "Secondary infertility is the inability to conceive after one or more prior pregnancies."}, {"n": 135, "a": "A", "r": "Side-lying (lateral) positioning supports venous return and placental perfusion during pregnancy."}, {"n": 136, "a": "C", "r": "BMI 35 corresponds to imbalanced nutrition: more than body requirements."}, {"n": 137, "a": "A", "r": "Safe, moderate exercise (as approved by the provider) aids glycemic control in gestational diabetes."}, {"n": 138, "a": "C", "r": "Routine gestational diabetes screening is typically performed between 24 and 28 weeks of gestation."}, {"n": 139, "a": "A", "r": "Epidural or spinal anesthesia provides pain relief for cesarean birth while allowing the mother to remain awake."}, {"n": 140, "a": "A", "r": "The latent phase involves early cervical dilation with mild-to-moderate contractions."}, {"n": 141, "a": "C", "r": "Fetal heart rate of 180 bpm (tachycardia) requires prompt evaluation and physician notification."}, {"n": 142, "a": "A", "r": "Amniotic fluid cushions and protects the fetus, allows movement, aids temperature stability, and includes fetal urine."}, {"n": 143, "a": "B", "r": "Sudden fluid gush at 34 weeks requires prompt hospital evaluation to assess for membrane rupture and preterm labor/infection."}, {"n": 144, "a": "A", "r": "Advanced maternal age carries higher risk for hypertensive disorders, labor dystocia, and postpartum bleeding."}, {"n": 145, "a": "C", "r": "Newly elevated blood pressure in later pregnancy indicates gestational/pregnancy-induced hypertension."}, {"n": 146, "a": "D", "r": "+4 represents severe/deep pitting edema with marked swelling."}, {"n": 147, "a": "A", "r": "Craving/eating non-food substances such as ice, clay, or starch is called pica."}, {"n": 148, "a": "B", "r": "G5 (5 total pregnancies including 1 miscarriage), T2 (2 term births), P2 (2 preterm births), A1 (1 abortion/miscarriage), L4 (4 living children)."}, {"n": 149, "a": "D", "r": "Bright red trickle with a firm uterus suggests a lower genital tract laceration rather than uterine atony."}, {"n": 150, "a": "C", "r": "Insulin requirements decrease after delivery as placental hormones drop."}, {"n": 151, "a": "B", "r": "Congenital heart defects are the most common congenital anomaly associated with Down syndrome."}, {"n": 152, "a": "A", "r": "Educational, financial, and communication/stigma factors can create barriers to care and family planning."}, {"n": 153, "a": "B", "r": "Individual counseling offers private, tailored guidance for personal family planning and health needs."}, {"n": 154, "a": "C", "r": "Warming the scale surface with a blanket prevents conductive heat loss from the newborn."}, {"n": 155, "a": "A", "r": "During the taking-in phase, the postpartum mother is dependent, tired, and focused on rest and recovery."}, {"n": 156, "a": "A", "r": "Chronic coughing increases intra-abdominal pressure and stresses pelvic support, worsening stress incontinence."}, {"n": 157, "a": "A", "r": "Recommended total weight gain for underweight (BMI <18.5) in pregnancy is 12.5–18 kg."}, {"n": 158, "a": "C", "r": "Normal baseline fetal heart rate is 110–160 bpm; 140 bpm is normal."}, {"n": 159, "a": "A", "r": "Small simple/functional cysts without red flags are commonly monitored with follow-up ultrasound and symptom checks."}, {"n": 160, "a": "D", "r": "Uterus larger than expected for gestational age with first-trimester bleeding is classic for hydatidiform mole."}, {"n": 161, "a": "D", "r": "Contraction frequency is measured from the start of one contraction to the start of the next."}, {"n": 162, "a": "C", "r": "Repositioning to a left lateral position improves placental blood flow during fetal bradycardia while notifying the provider."}, {"n": 163, "a": "C", "r": "Place in a left lateral position immediately to support uteroplacental perfusion for FHR 70 bpm and alert the provider."}, {"n": 164, "a": "A", "r": "Breech presentation in utero is associated with developmental dysplasia of the hip (DDH)."}, {"n": 165, "a": "A", "r": "Balanced nutrition and safe postpartum hygiene support recovery and milk supply without harmful restrictions."}, {"n": 166, "a": "C", "r": "After firming the fundus, assist the mother to void because a full bladder displaces the uterus and contributes to atony."}, {"n": 167, "a": "A", "r": "Staphylococcus aureus is the most common organism causing lactational mastitis."}, {"n": 168, "a": "D", "r": "Abruptly stopping breastfeeding and failing to empty the breast worsens milk stasis and mastitis."}, {"n": 169, "a": "A", "r": "Continue breastfeeding and emptying the breast frequently; milk is safe for the baby and aids recovery."}, {"n": 170, "a": "D", "r": "Do not stop breastfeeding or avoid emptying the affected breast during mastitis treatment."}, {"n": 171, "a": "B", "r": "Frequent, effective feeding/milk expression and a supportive bra help relieve engorgement."}, {"n": 172, "a": "B", "r": "Proper latch and regular feeding/emptying on both breasts relieve engorgement and early inflammation."}, {"n": 173, "a": "A", "r": "Expressing a little breast milk onto the nipple and air-drying helps soothe soreness alongside good latch."}, {"n": 174, "a": "B", "r": "Harsh soaps or alcohol dry and irritate nipple skin, worsening soreness and cracking."}, {"n": 175, "a": "B", "r": "Braxton Hicks contractions are irregular, often felt abdominally, and do not cause progressive cervical dilation."}, {"n": 176, "a": "A", "r": "Advise completing treatment, partner evaluation/treatment, and safe STI prevention/abstinence until treated."}, {"n": 177, "a": "B", "r": "Non-reassuring/decreasing FHR during oxytocin induction requires immediate nursing action."}, {"n": 178, "a": "C", "r": "Regular fetal movement is reassuring; decreased movement should be reported promptly."}, {"n": 179, "a": "A", "r": "A Pap smear screens for cervical dysplasia/neoplasia."}, {"n": 180, "a": "A", "r": "A firm, midline fundus indicates normal uterine contraction/involution; continue monitoring lochia."}, {"n": 181, "a": "A", "r": "Apply a cloth-wrapped cold/ice pack initially to reduce vulvar/perineal swelling and discomfort."}, {"n": 182, "a": "C", "r": "Pouring warm water over the perineum or running water helps stimulate postpartum voiding."}, {"n": 183, "a": "B", "r": "Occiput posterior position is commonly associated with persistent lower back pain during labor."}, {"n": 184, "a": "B", "r": "Non-reassuring FHR or uterine tachysystole during oxytocin infusion requires immediate alert/action."}, {"n": 185, "a": "A", "r": "Hydatidiform mole involves abnormal trophoblastic proliferation with non-viable/abnormal embryonic development."}, {"n": 186, "a": "A", "r": "Fundal height greater than dates and vaginal bleeding are classic features of a molar pregnancy."}, {"n": 187, "a": "D", "r": "Serial hCG monitoring and reliable contraception for the recommended period (typically 6–12 months) are essential."}, {"n": 188, "a": "C", "r": "Perineal hygiene and recognizing red flags (heavy bleeding, fever, foul lochia, severe pain) are key discharge points."}, {"n": 189, "a": "B", "r": "Assess uterine tone/firmness and notify the provider if clots are large or accompanied by heavy bleeding."}, {"n": 190, "a": "A", "r": "By 2 weeks postpartum, the uterus normally returns into the pelvis and is not palpable abdominally."}, {"n": 191, "a": "A", "r": "Lochia rubra with a fleshy/menstrual odor is expected in the early postpartum days."}, {"n": 192, "a": "C", "r": "Assess airway, breathing, thermoregulation, and Apgar score immediately after birth and cord clamping."}, {"n": 193, "a": "D", "r": "Exclusive breastfeeding is not 100% guaranteed contraception under all circumstances."}, {"n": 194, "a": "B", "r": "Enteral/gavage feeding (or IV support) is used when a preterm infant has marked respiratory distress/tachypnea."}, {"n": 195, "a": "A", "r": "A non-palpable fundus abdominally at 2 weeks postpartum is a normal involution finding."}, {"n": 196, "a": "B", "r": "Assess latch, positioning, and milk transfer and offer lactation support for pain or frequent crying."}, {"n": 197, "a": "A", "r": "Severe postpartum hemorrhage can progress to hypovolemic shock and maternal death if untreated."}, {"n": 198, "a": "A", "r": "Uterotonic therapy or D&C/vacuum aspiration is used for miscarriage management depending on clinical status."}, {"n": 199, "a": "C", "r": "Grand multiparity and uterine overdistension (macrosomia) increase risk for postpartum hemorrhage."}, {"n": 200, "a": "A", "r": "Postpartum fever ≥38.0 °C (100.4 °F) (beyond the first 24 hours per classic definition) is a key criterion for puerperal infection."}, {"n": 201, "a": "C", "r": "Fever, tachycardia, tachypnea, hypotension, elevated WBC, and foul lochia postpartum point to puerperal sepsis."}, {"n": 202, "a": "A", "r": "28 weeks is preterm, <1,000 g is ELBW, and 20th percentile is appropriate for gestational age (AGA)."}, {"n": 203, "a": "B", "r": "Bruises in different healing stages, fractures, and fearfulness require evaluation/reporting for suspected child abuse."}, {"n": 204, "a": "A", "r": "46,XY is a normal male karyotype."}, {"n": 205, "a": "C", "r": "46,XX is a normal female karyotype."}, {"n": 206, "a": "A", "r": "Fetal heart rate checks and daily fetal kick counts/NST monitor fetal well-being."}, {"n": 207, "a": "A", "r": "Grunting and nasal flaring in a preterm infant suggest Respiratory Distress Syndrome (RDS)."}, {"n": 208, "a": "D", "r": "Surfactant is administered via the endotracheal route directly into the airways."}, {"n": 209, "a": "A", "r": "Interpret breath sounds alongside work of breathing, SpO2, and clinical assessment."}, {"n": 210, "a": "A", "r": "Lanugo is fine, downy fetal hair usually shed before term."}, {"n": 211, "a": "A", "r": "Vernix caseosa is the white, cheese-like protective coating on fetal/newborn skin."}, {"n": 212, "a": "A", "r": "Mongolian spots are benign bluish-gray/slate patches commonly seen over the lower back/buttocks."}, {"n": 213, "a": "A", "r": "Milia are tiny white pinpoint papules over the nose from retained sebaceous secretions."}, {"n": 214, "a": "A", "r": "Ecchymosis is bruising from birth trauma/pressure."}, {"n": 215, "a": "B", "r": "Resolving blood in a cephalohematoma increases bilirubin load, raising risk for neonatal hyperbilirubinemia."}, {"n": 216, "a": "B", "r": "Frequent breastfeeding (every 2–3 hours) maintains hydration and promotes bilirubin elimination in stool."}, {"n": 217, "a": "C", "r": "Cover the eyes securely with opaque shields during phototherapy to protect the retina."}, {"n": 218, "a": "A", "r": "Properly fitted eye shields, temperature/hydration monitoring, and safe exposure are priorities during phototherapy."}, {"n": 219, "a": "A", "r": "Vitamin K is required for clotting factor synthesis to prevent hemorrhagic disease/bleeding in newborns."}, {"n": 220, "a": "A", "r": "Newborns have low vitamin K stores and immature gut flora at birth, making supplementation essential."}, {"n": 221, "a": "C", "r": "The vastus lateralis muscle is the preferred IM injection site in newborns and infants."}, {"n": 222, "a": "B", "r": "Flattened nasal bridge, low-set ears, upward-slanting eyes, and single palmar crease are classic for Down syndrome."}, {"n": 223, "a": "C", "r": "Patent airway, breathing, and thermal protection are highest immediate priorities after birth."}, {"n": 224, "a": "C", "r": "Assess respirations first while quiet, then heart rate, and temperature last."}, {"n": 225, "a": "D", "r": "Apply gentle direct pressure with sterile gauze first for post-circumcision bleeding and notify the provider if persistent."}, {"n": 226, "a": "A", "r": "Avoid circumcision in hypospadias so foreskin tissue remains available for surgical repair if needed."}, {"n": 227, "a": "B", "r": "Fetal position/station describes the presenting part's relation to maternal pelvic landmarks."}, {"n": 228, "a": "B", "r": "The gynecoid pelvis is most favorable for vaginal delivery."}, {"n": 229, "a": "D", "r": "Dry, cracked, parchment-like skin without vernix or lanugo is characteristic of a post-term infant."}, {"n": 230, "a": "D", "r": "Caput succedaneum is soft scalp edema that crosses suture lines."}, {"n": 231, "a": "B", "r": "Urate crystals can cause pink/brick-red diaper stains in early days; assess hydration and voiding."}, {"n": 232, "a": "C", "r": "Rapid weight gain at 32 weeks warrants BP check, symptom review, and urine protein testing to screen for preeclampsia."}, {"n": 233, "a": "A", "r": "Monitor and evaluate temperature of 38.0 °C alongside hydration and infection signs per protocol."}, {"n": 234, "a": "B", "r": "Hold upright after feeds, burp frequently, and offer smaller, more frequent feedings for reflux."}, {"n": 235, "a": "B", "r": "Quantitative serum hCG is used to diagnose and monitor gestational trophoblastic disease."}, {"n": 236, "a": "B", "r": "Elevated hCG and estrogen are hormone factors linked with pregnancy nausea/vomiting and hyperemesis gravidarum."}, {"n": 237, "a": "A", "r": "Typical newborn systolic BP is around 40–60 to 60–80 mmHg depending on gestation/reference."}, {"n": 238, "a": "B", "r": "Neonatal mortality rate is expressed per 1,000 live births (deaths in the first 28 days)."}, {"n": 239, "a": "A", "r": "Day 1 newborn stomach capacity is very small—approximately 5–7 mL (e.g., 6 mL)."}, {"n": 240, "a": "A", "r": "Hirschsprung disease results from absent ganglion cells in the distal bowel causing functional obstruction."}, {"n": 241, "a": "A", "r": "Poor weight gain, decreased responsiveness, and comforting difficulty warrant evaluation for failure to thrive."}, {"n": 242, "a": "C", "r": "Failure to pass meconium within 24–48 hours, abdominal distension, and bilious vomiting are classic in neonatal Hirschsprung disease."}, {"n": 243, "a": "A", "r": "Surgery removes the aganglionic bowel segment and restores normal intestinal continuity."}, {"n": 244, "a": "A", "r": "Hirschsprung-associated enterocolitis is a serious inflammatory complication before or after surgery."}, {"n": 245, "a": "D", "r": "Infants with Hirschsprung disease commonly present with constipation, abdominal distension, and poor weight gain."}, {"n": 246, "a": "A", "r": "Avoid abdominal palpation in suspected/confirmed Wilms tumor and post a 'Do Not Palpate Abdomen' warning."}, {"n": 247, "a": "B", "r": "Air or hydrostatic/saline enema under imaging guidance is standard non-surgical reduction when no perforation exists."}, {"n": 248, "a": "A", "r": "Non-surgical image-guided enema reduction is first-line management when stable without perforation."}, {"n": 249, "a": "D", "r": "Colicky pain, currant-jelly stools, and a right upper quadrant sausage-shaped mass are classic for intussusception."}, {"n": 250, "a": "D", "r": "Red currant-jelly stools (blood and mucus) are a classic finding in intussusception."}];
+    const BANK_STORAGE_KEY = "nao_portal_live_mcqs_v2";
+    const SESSION_STORAGE_KEY = "nao_portal_session_v2";
 
-    const STORAGE_KEY = "nao_live_mcq_bank_v1";
+    let currentSession = null; // { email, role }
     let liveQuestions = [];
     let filteredQuestions = [];
-    let parsedBulkCache = [];
-    let currentIndex = 0;
-    let userAnswers = {}; // qId -> selectedOptionIndex
+    let stagedParsed = [];
+    let userIndex = 0;
+    let userAnswers = {};
 
     function escapeHtml(str) {
       return String(str || "")
@@ -260,17 +318,92 @@
       setTimeout(() => el.remove(), 3200);
     }
 
-    function switchTab(tab) {
-      const isPractice = tab === "practice";
-      document.getElementById("view-practice").classList.toggle("hidden", !isPractice);
-      document.getElementById("view-admin").classList.toggle("hidden", isPractice);
-      document.getElementById("tab-btn-practice").className = isPractice
-        ? "px-3 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold"
-        : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
-      document.getElementById("tab-btn-admin").className = !isPractice
-        ? "px-3 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold"
-        : "px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold";
-      if (!isPractice) renderLiveAdminList();
+    function fillDemoRole(role) {
+      if (role === "admin") {
+        document.getElementById("login-email").value = "admin@nursesabroad.org";
+        document.getElementById("login-password").value = "Admin@2026";
+        document.getElementById("login-role").value = "admin";
+      } else {
+        document.getElementById("login-email").value = "student@nursesabroad.org";
+        document.getElementById("login-password").value = "Nurse@2026";
+        document.getElementById("login-role").value = "user";
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value.trim() || "student@nursesabroad.org";
+      const role = document.getElementById("login-role").value;
+      currentSession = { email, role };
+      try {
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
+      } catch (e) {}
+      applySessionUi();
+      showToast(`Signed in as ${role.toUpperCase()} (${email})`, "success");
+    }
+
+    function logoutSession() {
+      currentSession = null;
+      try {
+        sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      } catch (e) {}
+      applySessionUi();
+      showToast("Logged out.", "info");
+    }
+
+    function applySessionUi() {
+      const loginEl = document.getElementById("page-login");
+      const userEl = document.getElementById("page-user");
+      const adminEl = document.getElementById("page-admin");
+      const btnUser = document.getElementById("nav-btn-user");
+      const btnAdmin = document.getElementById("nav-btn-admin");
+      const btnLogout = document.getElementById("nav-btn-logout");
+      const subEl = document.getElementById("session-status-sub");
+
+      if (!currentSession) {
+        loginEl.classList.remove("hidden");
+        userEl.classList.add("hidden");
+        adminEl.classList.add("hidden");
+        btnUser.classList.add("hidden");
+        btnAdmin.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        subEl.textContent = "Login Required • Admin Console & Student Practice Page";
+        document.getElementById("veil-user-label").textContent = "Nurses Abroad Org • Protected Portal";
+        return;
+      }
+
+      loginEl.classList.add("hidden");
+      btnLogout.classList.remove("hidden");
+      subEl.textContent = `${currentSession.role.toUpperCase()} • ${currentSession.email}`;
+      document.getElementById("veil-user-label").textContent = `${currentSession.email} (${currentSession.role.toUpperCase()})`;
+
+      if (currentSession.role === "admin") {
+        btnUser.classList.remove("hidden");
+        btnAdmin.classList.remove("hidden");
+        openPage("admin");
+      } else {
+        btnUser.classList.remove("hidden");
+        btnAdmin.classList.add("hidden");
+        openPage("user");
+      }
+    }
+
+    function openPage(pageName) {
+      if (!currentSession) {
+        showToast("Please sign in first.", "warning");
+        return;
+      }
+      if (pageName === "admin" && currentSession.role !== "admin") {
+        showToast("Admin access required for Admin Console.", "warning");
+        return;
+      }
+      document.getElementById("page-user").classList.toggle("hidden", pageName !== "user");
+      document.getElementById("page-admin").classList.toggle("hidden", pageName !== "admin");
+      if (pageName === "user") {
+        applyUserFilters();
+      } else if (pageName === "admin") {
+        renderAdminLiveList();
+      }
     }
 
     function normalizeLatexText(raw) {
@@ -288,33 +421,28 @@
       );
     }
 
-    function parseOverrideKeyMap(overrideText) {
+    function parseOverrideMap(text) {
       const map = {};
-      if (!overrideText || !overrideText.trim()) return map;
-      const lines = overrideText.split(/
+      if (!text || !text.trim()) return map;
+      text.split(/
 ?
-/);
-      lines.forEach((line) => {
+/).forEach((line) => {
         const m = line.match(/^\s*Q?\s*(\d+)\s*\|\s*Answer\s*[:\-]\s*([A-D1-4])\s*\|\s*Rationale\s*[:\-]\s*(.+)$/i);
         if (m) {
           const qNum = parseInt(m[1], 10);
           const tok = m[2].toUpperCase();
           const idx = /[1-4]/.test(tok) ? parseInt(tok, 10) - 1 : tok.charCodeAt(0) - 65;
-          map[qNum] = {
-            correct: Math.max(0, Math.min(3, idx)),
-            rationale: m[3].trim()
-          };
+          map[qNum] = { correct: Math.max(0, Math.min(3, idx)), rationale: m[3].trim() };
         }
       });
       return map;
     }
 
-    async function handleBulkFileUpload(event) {
+    async function handleAdminFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const lower = file.name.toLowerCase();
       let text = "";
-
       if (lower.endsWith(".txt")) {
         text = await file.text();
       } else if (lower.endsWith(".docx") && window.mammoth) {
@@ -322,31 +450,29 @@
         const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
         text = res.value || "";
       } else {
-        showToast("Please choose a valid .txt or .docx file.", "warning");
+        showToast("Please upload a .txt or .docx file.", "warning");
         return;
       }
-
-      document.getElementById("bulk-raw-text").value = normalizeLatexText(text);
-      showToast(`Loaded ${file.name}. Click "Parse & Preview Questions".`, "success");
-      parseRawBulkText();
+      document.getElementById("admin-raw-text").value = normalizeLatexText(text);
+      showToast(`Loaded ${file.name}`, "success");
+      parseAdminBulkText();
     }
 
-    function loadSample250Hint() {
-      document.getElementById("bulk-raw-text").value = "";
-      document.getElementById("bulk-key-override").value = "";
-      document.getElementById("parsed-preview-list").innerHTML = "";
-      document.getElementById("parsed-count").textContent = "0";
-      document.getElementById("btn-commit-bulk").disabled = true;
-      parsedBulkCache = [];
-      showToast("Cleared input boxes. Ready to paste or upload .txt / .docx.", "info");
+    function clearAdminStaging() {
+      document.getElementById("admin-raw-text").value = "";
+      document.getElementById("admin-key-override").value = "";
+      document.getElementById("admin-preview-list").innerHTML = "";
+      stagedParsed = [];
+      updateAdminCounters();
+      document.getElementById("btn-admin-publish").disabled = true;
     }
 
-    function parseRawBulkText() {
-      const raw = normalizeLatexText(document.getElementById("bulk-raw-text").value.trim());
-      const targetBank = document.getElementById("import-target-bank").value;
-      const specialty = document.getElementById("import-specialty").value.trim() || "Medical-Surgical";
-      const autoKey = document.getElementById("auto-apply-key").checked;
-      const overrideMap = parseOverrideKeyMap(document.getElementById("bulk-key-override").value);
+    function parseAdminBulkText() {
+      const raw = normalizeLatexText(document.getElementById("admin-raw-text").value.trim());
+      const bank = document.getElementById("admin-target-bank").value;
+      const specialty = document.getElementById("admin-specialty").value.trim() || "Medical-Surgical";
+      const autoKey = document.getElementById("admin-auto-key").checked;
+      const overrideMap = parseOverrideMap(document.getElementById("admin-key-override").value);
 
       const bankLabels = {
         BANK_602: "Bank 1 (Core Set)",
@@ -356,7 +482,7 @@
       const prefixMap = { BANK_602: "B602", PART_91: "P91", PART_19: "P19" };
 
       if (!raw) {
-        showToast("Paste or upload .txt / .docx question text first.", "warning");
+        showToast("Paste or upload questions first.", "warning");
         return;
       }
 
@@ -372,10 +498,10 @@
         .replace(/\s+(?=(?:Right\s+answer|Correct\s+answer|Answer|Ans|Clinical\s+rationale?|Rationale|Explanation|Reason)\s*[\:\-\–—])/gi, "
 ");
 
-      const qMarkerRegex = /(?:^|
+      const markerRegex = /(?:^|
 )\s*(?:Questions?\s*(\d+)\s*[\:\-\.\)]+|Q\s*(\d+)\s*[\:\-\.\)]+|(\d+)\s*[\.\)\-]+)/i;
-      const firstMatch = normalized.match(qMarkerRegex);
-      const body = firstMatch ? normalized.slice(firstMatch.index) : normalized;
+      const first = normalized.match(markerRegex);
+      const body = first ? normalized.slice(first.index) : normalized;
 
       let blocks = body
         .split(/(?:^|
@@ -386,10 +512,10 @@
       if (blocks.length <= 1 && /
 \s*
 /.test(body)) {
-        const paraBlocks = body.split(/
+        const pBlocks = body.split(/
 \s*
 +/).map(b => b.trim()).filter(Boolean);
-        if (paraBlocks.length > 1) blocks = paraBlocks;
+        if (pBlocks.length > 1) blocks = pBlocks;
       }
 
       const parsed = [];
@@ -400,249 +526,198 @@
 /).map(l => l.trim()).filter(Boolean);
         if (lines.length < 2) return;
 
-        // Detect original question number if present
-        const headerNumMatch = lines[0].match(/^(?:Questions?\s*(\d+)|Q\s*(\d+)|(\d+))\s*[\:\-\.\)]/i);
-        const detectedNum = headerNumMatch
-          ? parseInt(headerNumMatch[1] || headerNumMatch[2] || headerNumMatch[3], 10)
-          : parsed.length + 1;
+        const numMatch = lines[0].match(/^(?:Questions?\s*(\d+)|Q\s*(\d+)|(\d+))\s*[\:\-\.\)]/i);
+        const qNum = numMatch ? parseInt(numMatch[1] || numMatch[2] || numMatch[3], 10) : parsed.length + 1;
 
         const stemLines = [];
         let cursor = 0;
         while (cursor < lines.length) {
           const l = lines[cursor];
-          if (/^options?\s*[\:\-]?\s*$/i.test(l)) {
-            cursor++;
-            break;
-          }
-          if (/^(?:options?\s*[\:\-]\s*)?\(?[A-D]\)?[\.\-\)\:]+\s+/i.test(l)) {
-            break;
-          }
+          if (/^options?\s*[\:\-]?\s*$/i.test(l)) { cursor++; break; }
+          if (/^(?:options?\s*[\:\-]\s*)?\(?[A-D]\)?[\.\-\)\:]+\s+/i.test(l)) { break; }
           stemLines.push(l);
           cursor++;
         }
 
-        const rawStem = stemLines
+        const stem = stemLines
           .join(" ")
           .replace(/^(?:Questions?\s*\d+\s*[\:\-\.\)]+|Q\s*\d+\s*[\:\-\.\)]+|\d+\s*[\.\)\-]+)\s*/i, "")
           .trim();
 
         const options = [];
         let explicitCorrect = null;
-        const rationaleParts = [];
-        let inRationale = false;
+        const ratParts = [];
+        let inRat = false;
 
         lines.slice(cursor).forEach((line) => {
-          const ratMatch = line.match(/^(?:Clinical\s+rationale?|Rationale|Explanation|Reason)\s*[\:\-\–—]+\s*(.*)$/i);
-          if (ratMatch) {
-            inRationale = true;
-            if (ratMatch[1].trim()) rationaleParts.push(ratMatch[1].trim());
+          const rm = line.match(/^(?:Clinical\s+rationale?|Rationale|Explanation|Reason)\s*[\:\-\–—]+\s*(.*)$/i);
+          if (rm) { inRat = true; if (rm[1].trim()) ratParts.push(rm[1].trim()); return; }
+
+          const am = line.match(/^(?:Right\s+answer|Correct\s+answer|Answer|Ans)\s*[\:\-\–—]+\s*\(?([A-D1-4])\)?[\.\-\)\:\s]*(.*)$/i);
+          if (am) {
+            inRat = false;
+            const tok = am[1].toUpperCase();
+            explicitCorrect = /[1-4]/.test(tok) ? (parseInt(tok, 10) - 1) : (tok.charCodeAt(0) - 65);
             return;
           }
 
-          const ansMatch = line.match(/^(?:Right\s+answer|Correct\s+answer|Answer|Ans)\s*[\:\-\–—]+\s*\(?([A-D1-4])\)?[\.\-\)\:\s]*(.*)$/i);
-          if (ansMatch) {
-            inRationale = false;
-            const token = ansMatch[1].toUpperCase();
-            explicitCorrect = /[1-4]/.test(token) ? (parseInt(token, 10) - 1) : (token.charCodeAt(0) - 65);
-            return;
-          }
+          const om = line.match(/^(?:Options?\s*[\:\-]\s*)?\(?([A-D])\)?[\.\-\)\:]+\s*(.+)$/i);
+          if (om && options.length < 4) { inRat = false; options.push(om[2].trim()); return; }
 
-          const optMatch = line.match(/^(?:Options?\s*[\:\-]\s*)?\(?([A-D])\)?[\.\-\)\:]+\s*(.+)$/i);
-          if (optMatch && options.length < 4) {
-            inRationale = false;
-            options.push(optMatch[2].trim());
-            return;
-          }
-
-          if (inRationale) {
-            rationaleParts.push(line);
-          }
+          if (inRat) ratParts.push(line);
         });
 
-        if (rawStem && options.length >= 2) {
+        if (stem && options.length >= 2) {
           while (options.length < 4) options.push("None of the above");
+          const bEntry = autoKey ? BUILTIN_KEY_250.find(k => k.n === qNum) : null;
+          const oEntry = overrideMap[qNum] || null;
 
-          const builtinEntry = autoKey ? BUILTIN_KEY_250.find(k => k.n === detectedNum) : null;
-          const overrideEntry = overrideMap[detectedNum] || null;
+          let correct = 0;
+          if (explicitCorrect !== null && !Number.isNaN(explicitCorrect)) correct = explicitCorrect;
+          else if (oEntry) correct = oEntry.correct;
+          else if (bEntry) correct = bEntry.a.charCodeAt(0) - 65;
+          correct = Math.max(0, Math.min(3, correct));
 
-          let finalCorrect = 0;
-          if (explicitCorrect !== null && !Number.isNaN(explicitCorrect)) {
-            finalCorrect = explicitCorrect;
-          } else if (overrideEntry) {
-            finalCorrect = overrideEntry.correct;
-          } else if (builtinEntry) {
-            finalCorrect = builtinEntry.a.charCodeAt(0) - 65;
-          }
-          finalCorrect = Math.max(0, Math.min(3, finalCorrect));
-
-          const inlineRat = rationaleParts.join(" ").trim();
-          const finalRationale =
-            inlineRat ||
-            (overrideEntry && overrideEntry.rationale) ||
-            (builtinEntry && builtinEntry.r) ||
+          const rationale =
+            ratParts.join(" ").trim() ||
+            (oEntry && oEntry.rationale) ||
+            (bEntry && bEntry.r) ||
             "Verified clinical nursing rationale.";
 
-          const seqNum = parsed.length + 1;
           parsed.push({
-            id: `${prefixMap[targetBank]}-${stamp}-${String(seqNum).padStart(3, "0")}`,
-            number: detectedNum,
-            bank: targetBank,
-            bankLabel: bankLabels[targetBank],
+            id: `${prefixMap[bank]}-${stamp}-${String(parsed.length + 1).padStart(3, "0")}`,
+            number: qNum,
+            bank,
+            bankLabel: bankLabels[bank],
             specialty,
-            stem: rawStem,
+            stem,
             options: options.slice(0, 4),
-            correct: finalCorrect,
-            rationale: finalRationale
+            correct,
+            rationale
           });
         }
       });
 
-      parsedBulkCache = parsed;
-      document.getElementById("parsed-count").textContent = parsed.length;
-      document.getElementById("btn-commit-bulk").disabled = parsed.length === 0;
-
-      const preview = document.getElementById("parsed-preview-list");
-      preview.innerHTML = parsed.slice(0, 60).map(q => `
+      stagedParsed = parsed;
+      updateAdminCounters();
+      document.getElementById("btn-admin-publish").disabled = parsed.length === 0;
+      document.getElementById("admin-preview-list").innerHTML = parsed.slice(0, 50).map(q => `
         <div class="p-2.5 bg-white rounded-lg border border-slate-200">
-          <div class="font-bold text-slate-800">Q${q.number} (${q.id}): ${escapeHtml(q.stem)}</div>
-          <div class="text-[11px] text-emerald-700 font-semibold mt-1">
-            Answer: ${String.fromCharCode(65 + q.correct)}. ${escapeHtml(q.options[q.correct])}
-          </div>
-          <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(q.rationale)}</div>
+          <div class="font-bold text-slate-800">Q${q.number}: ${escapeHtml(q.stem)}</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">Answer: ${String.fromCharCode(65 + q.correct)}. ${escapeHtml(q.options[q.correct])}</div>
+          <div class="text-[11px] text-slate-500">${escapeHtml(q.rationale)}</div>
         </div>
-      `).join("") + (parsed.length > 60
-        ? `<div class="text-center text-slate-500 py-2 font-semibold">...and ${parsed.length - 60} more parsed questions ready to publish</div>`
-        : "");
-
-      showToast(`Parsed ${parsed.length} questions with answers & rationales.`, "success");
+      `).join("") + (parsed.length > 50 ? `<div class="text-center text-slate-500 py-1 font-semibold">+${parsed.length - 50} more ready</div>` : "");
+      showToast(`Parsed ${parsed.length} questions.`, "success");
     }
 
-    function commitParsedBulk() {
-      if (!parsedBulkCache.length) return;
-      liveQuestions = [...liveQuestions, ...parsedBulkCache];
+    function publishAdminParsed() {
+      if (!stagedParsed.length) return;
+      liveQuestions = [...liveQuestions, ...stagedParsed];
       saveLiveBank();
-      parsedBulkCache = [];
-      document.getElementById("parsed-count").textContent = "0";
-      document.getElementById("btn-commit-bulk").disabled = true;
-      document.getElementById("parsed-preview-list").innerHTML = "";
-      applyFilters();
-      renderLiveAdminList();
-      showToast("Published all questions to Live Bank!", "success");
-      switchTab("practice");
+      clearAdminStaging();
+      renderAdminLiveList();
+      applyUserFilters();
+      showToast("Published questions to User Page!", "success");
     }
 
     function saveLiveBank() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(liveQuestions));
-      } catch (e) {
-        showToast("Storage quota reached; keeping in current session.", "warning");
-      }
-      updateBadges();
+      try { localStorage.setItem(BANK_STORAGE_KEY, JSON.stringify(liveQuestions)); } catch (e) {}
+      updateAdminCounters();
     }
 
     function loadLiveBank() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(BANK_STORAGE_KEY);
         if (raw) liveQuestions = JSON.parse(raw) || [];
-      } catch (e) {
-        liveQuestions = [];
-      }
-      updateBadges();
-      applyFilters();
+      } catch (e) { liveQuestions = []; }
+      updateAdminCounters();
+      applyUserFilters();
     }
 
-    function clearAllLiveQuestions() {
+    function wipeLiveBank() {
       liveQuestions = [];
       userAnswers = {};
-      currentIndex = 0;
+      userIndex = 0;
       saveLiveBank();
-      applyFilters();
-      renderLiveAdminList();
-      showToast("Cleared live question bank.", "info");
+      renderAdminLiveList();
+      applyUserFilters();
+      showToast("Cleared live bank.", "info");
     }
 
-    function updateBadges() {
+    function updateAdminCounters() {
       document.getElementById("live-bank-badge").textContent = `${liveQuestions.length} Live MCQs`;
-      document.getElementById("live-count-admin").textContent = liveQuestions.length;
+      document.getElementById("admin-kpi-live").textContent = liveQuestions.length;
+      document.getElementById("admin-kpi-parsed").textContent = stagedParsed.length;
+      document.getElementById("admin-parsed-label").textContent = `${stagedParsed.length} parsed`;
+      document.getElementById("admin-live-count-text").textContent = liveQuestions.length;
     }
 
-    function renderLiveAdminList() {
-      const list = document.getElementById("live-bank-list");
+    function renderAdminLiveList() {
+      const el = document.getElementById("admin-live-list");
       if (!liveQuestions.length) {
-        list.innerHTML = `<div class="py-6 text-center text-slate-400">No questions in live bank yet.</div>`;
+        el.innerHTML = `<div class="py-6 text-center text-slate-400">No questions published yet.</div>`;
         return;
       }
-      list.innerHTML = liveQuestions.slice(0, 100).map((q, idx) => `
-        <div class="py-2.5 flex items-start justify-between gap-3">
+      el.innerHTML = liveQuestions.slice(0, 100).map((q, i) => `
+        <div class="py-2 flex items-center justify-between gap-2">
           <div>
-            <span class="font-bold text-slate-800">#${idx + 1} (Q${q.number}):</span>
+            <span class="font-bold text-slate-800">#${i + 1} (Q${q.number}):</span>
             <span class="text-slate-700">${escapeHtml(q.stem)}</span>
-            <div class="text-[11px] text-teal-700 mt-0.5">Ans: ${String.fromCharCode(65 + q.correct)} • ${escapeHtml(q.bankLabel)}</div>
           </div>
+          <span class="text-[11px] font-bold text-teal-700 shrink-0">Ans ${String.fromCharCode(65 + q.correct)}</span>
         </div>
-      `).join("") + (liveQuestions.length > 100
-        ? `<div class="py-2 text-center text-slate-400">Showing first 100 of ${liveQuestions.length} live questions</div>`
-        : "");
+      `).join("");
     }
 
-    function applyFilters() {
-      const bank = document.getElementById("filter-bank").value;
-      const term = document.getElementById("filter-search").value.trim().toLowerCase();
-
+    function applyUserFilters() {
+      const bank = document.getElementById("user-filter-bank").value;
+      const term = document.getElementById("user-filter-search").value.trim().toLowerCase();
       filteredQuestions = liveQuestions.filter((q) => {
-        const matchBank = bank === "ALL" || q.bank === bank;
-        const matchSearch = !term || q.stem.toLowerCase().includes(term) || q.options.some(o => o.toLowerCase().includes(term));
-        return matchBank && matchSearch;
+        const bOk = bank === "ALL" || q.bank === bank;
+        const sOk = !term || q.stem.toLowerCase().includes(term) || q.options.some(o => o.toLowerCase().includes(term));
+        return bOk && sOk;
       });
-
-      currentIndex = 0;
-      renderCurrentQuestion();
-      updateScoreDisplay();
+      userIndex = 0;
+      renderUserQuestion();
+      updateUserScore();
     }
 
-    function renderCurrentQuestion() {
-      const stage = document.getElementById("question-stage");
-      const counter = document.getElementById("question-counter");
+    function renderUserQuestion() {
+      const stage = document.getElementById("user-question-stage");
+      const counter = document.getElementById("user-question-counter");
 
       if (!filteredQuestions.length) {
         counter.textContent = "Question 0 of 0";
         stage.innerHTML = `
           <div class="text-center py-12 text-slate-500">
-            <p class="font-semibold text-slate-700 mb-2">${liveQuestions.length ? "No matching questions for this filter" : "No Live Questions Published Yet"}</p>
-            <p class="text-sm mb-4">${liveQuestions.length ? "Try clearing your search or selecting All Banks." : "Open Bulk Import & Manage to upload/paste .txt or .docx questions."}</p>
-            <button onclick="switchTab('admin')" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">
-              Bulk Import & Manage
-            </button>
+            <p class="font-semibold text-slate-700 mb-2">${liveQuestions.length ? "No questions match your filter" : "No Questions Published Yet"}</p>
+            <p class="text-sm">${liveQuestions.length ? "Change bank or clear search." : "Sign in as Admin to import and publish MCQs."}</p>
           </div>`;
         return;
       }
 
-      const q = filteredQuestions[currentIndex];
+      const q = filteredQuestions[userIndex];
       const chosen = userAnswers[q.id];
       const answered = typeof chosen === "number";
+      counter.textContent = `Question ${userIndex + 1} of ${filteredQuestions.length}`;
 
-      counter.textContent = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
-
-      const optionsHtml = q.options.map((opt, idx) => {
+      const optsHtml = q.options.map((opt, idx) => {
         const letter = String.fromCharCode(65 + idx);
-        let btnClass = "border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 text-slate-800";
+        let cls = "border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 text-slate-800";
         if (answered) {
-          if (idx === q.correct) {
-            btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
-          } else if (idx === chosen && idx !== q.correct) {
-            btnClass = "border-rose-500 bg-rose-50 text-rose-950";
-          } else {
-            btnClass = "border-slate-200 opacity-70 text-slate-600";
-          }
+          if (idx === q.correct) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+          else if (idx === chosen) cls = "border-rose-500 bg-rose-50 text-rose-950";
+          else cls = "border-slate-200 opacity-70 text-slate-600";
         }
         return `
-          <button onclick="selectOption('${q.id}', ${idx})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${btnClass}">
+          <button onclick="pickUserOption('${q.id}', ${idx})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
             <span class="w-6 h-6 rounded-full bg-slate-100 border border-slate-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
             <span class="text-sm leading-snug">${escapeHtml(opt)}</span>
           </button>`;
       }).join("");
 
-      const rationaleHtml = answered ? `
+      const ratHtml = answered ? `
         <div class="mt-5 p-4 rounded-xl bg-teal-50 border border-teal-200">
           <div class="text-xs font-bold uppercase tracking-wide text-teal-900 mb-1">
             Correct Answer: ${String.fromCharCode(65 + q.correct)} • Clinical Rationale
@@ -656,94 +731,85 @@
           <span class="text-xs font-semibold text-teal-700">${escapeHtml(q.specialty)}</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5">${escapeHtml(q.stem)}</h2>
-        <div class="space-y-2.5">${optionsHtml}</div>
-        ${rationaleHtml}
+        <div class="space-y-2.5">${optsHtml}</div>
+        ${ratHtml}
       `;
     }
 
-    function selectOption(qId, optIdx) {
+    function pickUserOption(qId, idx) {
       if (typeof userAnswers[qId] === "number") return;
-      userAnswers[qId] = optIdx;
-      renderCurrentQuestion();
-      updateScoreDisplay();
+      userAnswers[qId] = idx;
+      renderUserQuestion();
+      updateUserScore();
     }
 
-    function updateScoreDisplay() {
-      let correctCount = 0;
-      let attempted = 0;
+    function updateUserScore() {
+      let right = 0, done = 0;
       filteredQuestions.forEach((q) => {
         if (typeof userAnswers[q.id] === "number") {
-          attempted++;
-          if (userAnswers[q.id] === q.correct) correctCount++;
+          done++;
+          if (userAnswers[q.id] === q.correct) right++;
         }
       });
-      document.getElementById("score-display").textContent = `${correctCount} / ${attempted}`;
+      document.getElementById("user-score-display").textContent = `${right} / ${done}`;
     }
 
-    function resetPracticeSession() {
+    function resetUserSession() {
       userAnswers = {};
-      currentIndex = 0;
-      renderCurrentQuestion();
-      updateScoreDisplay();
-      showToast("Practice score reset.", "info");
+      userIndex = 0;
+      renderUserQuestion();
+      updateUserScore();
+      showToast("Score reset.", "info");
     }
 
-    function prevQuestion() {
+    function prevUserQuestion() {
       if (!filteredQuestions.length) return;
-      currentIndex = (currentIndex - 1 + filteredQuestions.length) % filteredQuestions.length;
-      renderCurrentQuestion();
+      userIndex = (userIndex - 1 + filteredQuestions.length) % filteredQuestions.length;
+      renderUserQuestion();
     }
 
-    function nextQuestion() {
+    function nextUserQuestion() {
       if (!filteredQuestions.length) return;
-      currentIndex = (currentIndex + 1) % filteredQuestions.length;
-      renderCurrentQuestion();
+      userIndex = (userIndex + 1) % filteredQuestions.length;
+      renderUserQuestion();
     }
 
-    // Copy + Screenshot Protection Engine
-    function initContentProtection(label = "Nurses Abroad Org • Protected Content") {
-      document.getElementById("veil-user-label").textContent = label;
+    // Copy + Screenshot Shield
+    function initProtection() {
       const veil = document.getElementById("anti-capture-veil");
-
-      const triggerVeil = (ms = 1400) => {
+      const flashVeil = (ms = 1400) => {
         veil.classList.add("active");
         clearTimeout(window.__veilTimer);
         window.__veilTimer = setTimeout(() => {
-          if (!document.hidden && document.hasFocus()) {
-            veil.classList.remove("active");
-          }
+          if (!document.hidden && document.hasFocus()) veil.classList.remove("active");
         }, ms);
       };
 
       document.addEventListener("contextmenu", (e) => {
-        if (e.target.closest("textarea, input, .allow-copy")) return;
+        if (e.target.closest("textarea, input, select, .allow-copy")) return;
         e.preventDefault();
-        showToast("Right-click is disabled on protected questions.", "warning");
+        showToast("Right-click disabled on protected content.", "warning");
       });
 
       ["copy", "cut", "dragstart"].forEach((evt) => {
         document.addEventListener(evt, (e) => {
-          if (e.target.closest("textarea, input, .allow-copy")) return;
+          if (e.target.closest("textarea, input, select, .allow-copy")) return;
           e.preventDefault();
-          if (evt === "copy") {
-            showToast("Copying question text is disabled.", "warning");
-          }
+          if (evt === "copy") showToast("Copying is disabled.", "warning");
         });
       });
 
       document.addEventListener("keydown", (e) => {
         const key = (e.key || "").toLowerCase();
-        const isAllowedInput = Boolean(e.target.closest("textarea, input, .allow-copy"));
-
-        if ((e.ctrlKey || e.metaKey) && ["c", "x", "s", "p", "u"].includes(key) && !isAllowedInput) {
+        const allowed = Boolean(e.target.closest("textarea, input, select, .allow-copy"));
+        if ((e.ctrlKey || e.metaKey) && ["c", "x", "s", "p", "u"].includes(key) && !allowed) {
           e.preventDefault();
-          triggerVeil(1200);
-          showToast("Keyboard shortcut blocked by content shield.", "warning");
+          flashVeil(1200);
+          showToast("Shortcut blocked.", "warning");
         }
-
         if (key === "printscreen" || e.keyCode === 44) {
           e.preventDefault();
-          triggerVeil(1800);
+          flashVeil(1800);
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText("").catch(() => {});
           }
@@ -752,24 +818,21 @@
       });
 
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          veil.classList.add("active");
-        } else {
-          setTimeout(() => veil.classList.remove("active"), 250);
-        }
+        if (document.hidden) veil.classList.add("active");
+        else setTimeout(() => veil.classList.remove("active"), 250);
       });
-
-      window.addEventListener("blur", () => {
-        veil.classList.add("active");
-      });
-
-      window.addEventListener("focus", () => {
-        setTimeout(() => veil.classList.remove("active"), 200);
-      });
+      window.addEventListener("blur", () => veil.classList.add("active"));
+      window.addEventListener("focus", () => setTimeout(() => veil.classList.remove("active"), 200));
     }
 
-    initContentProtection("Nurses Abroad Org • Protected MCQ Session");
+    try {
+      const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (saved) currentSession = JSON.parse(saved);
+    } catch (e) {}
+
+    initProtection();
     loadLiveBank();
+    applySessionUi();
   </script>
 </body>
 </html>
