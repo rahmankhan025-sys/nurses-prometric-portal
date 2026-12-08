@@ -2227,27 +2227,104 @@
       }
     }
 
+        const LOCAL_CUSTOM_Q_STORAGE_KEY = "nurses_abroad_custom_questions_v1";
+
+    function getLocalCustomQuestions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CUSTOM_Q_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalCustomQuestions(questionsList) {
+      try {
+        const existing = getLocalCustomQuestions();
+        const map = new Map(existing.map(q => [q.id, q]));
+        questionsList.forEach(q => {
+          if (q && q.id) map.set(q.id, q);
+        });
+        localStorage.setItem(LOCAL_CUSTOM_Q_STORAGE_KEY, JSON.stringify(Array.from(map.values())));
+      } catch (e) {
+        console.warn("Local question cache full or unavailable:", e.message);
+      }
+    }
+
+    function sanitizeQuestionPayload(q, fallbackBank = "ALPHA_1T4") {
+      const bankCode = String(q.bank || fallbackBank || "ALPHA_1T4").trim();
+      const dirLabel = String(
+        q.directory ||
+        q.bankLabel ||
+        (bankCode === "ALPHA_1T4" ? "Alpha1t4 Core Bank" :
+         bankCode === "ROOT_BANK" ? "Root Bank" :
+         bankCode === "PART_91" ? "Bank 2A: Clinical Part I" :
+         bankCode === "PART_19" ? "Bank 2B: Clinical Part II" : "Core Prometric Bank")
+      ).trim();
+
+      const cleanOptions = Array.isArray(q.options)
+        ? q.options.slice(0, 4).map(opt => String(opt ?? "").trim())
+        : ["Option A", "Option B", "Option C", "Option D"];
+      while (cleanOptions.length < 4) cleanOptions.push("None of the above");
+
+      const correctIdx = Number.isInteger(Number(q.correct)) && Number(q.correct) >= 0 && Number(q.correct) <= 3
+        ? Number(q.correct)
+        : 0;
+
+      return {
+        id: String(q.id || `Q-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`).replace(/[\/#?[\]]/g, "_"),
+        number: Number(q.number) || 1,
+        bank: bankCode,
+        directory: dirLabel,
+        bankLabel: dirLabel,
+        specialty: String(q.specialty || "Medical-Surgical").trim(),
+        stem: String(q.stem || "").trim(),
+        options: cleanOptions,
+        correct: correctIdx,
+        rationale: String(q.rationale || `Correct Answer: ${cleanOptions[correctIdx]}`).trim(),
+        imageUrl: String(q.imageUrl || "").trim()
+      };
+    }
+
     async function initializeQuestionBanks() {
       const baseBank = buildDefaultQuestionBank();
       const bankMap = new Map(baseBank.map(q => [q.id, q]));
 
+      getLocalCustomQuestions().forEach(q => {
+        const clean = sanitizeQuestionPayload(q);
+        if (clean.stem) bankMap.set(clean.id, clean);
+      });
+
       try {
-        const snapshot = await db.collection("questions").get();
-        snapshot.forEach(doc => {
-          const data = doc.data();
-          bankMap.set(doc.id, { id: doc.id, ...data });
-        });
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("Firestore load timeout — using automatic local question bank fallback.")), 6000)
+        );
+        const snapshot = await Promise.race([
+          db.collection("questions").get(),
+          timeoutPromise
+        ]);
+        if (snapshot && !snapshot.empty) {
+          snapshot.forEach(doc => {
+            const clean = sanitizeQuestionPayload({ id: doc.id, ...doc.data() });
+            if (clean.stem) bankMap.set(clean.id, clean);
+          });
+        }
       } catch (err) {
-        console.warn("Using local bank cache:", err.message);
+        console.warn("Automatic Question Bank Fallback active:", err.message);
       }
 
       allQuestions = Array.from(bankMap.values());
-      syncBankSelectorsWithDirectories();
-      renderAdminDirectoryManager();
+      if (allQuestions.length === 0) {
+        allQuestions = buildDefaultQuestionBank();
+      }
+
+      if (typeof syncBankSelectorsWithDirectories === "function") syncBankSelectorsWithDirectories();
+      if (typeof renderAdminDirectoryManager === "function") renderAdminDirectoryManager();
       updateStatsUI();
-      loadCandidateNotifications();
+      if (typeof loadCandidateNotifications === "function") loadCandidateNotifications();
       applyFilters();
-      renderAdminQuestionManager();
+      if (typeof renderAdminQuestionManager === "function") renderAdminQuestionManager();
     }
 
     function handleBankChange() {
@@ -3233,26 +3310,40 @@
       const btn = document.getElementById("btn-commit-bulk");
       btn.disabled = true;
       const totalToPublish = parsedBulkCache.length;
-      const targetBank = document.getElementById("import-target-bank").value;
+      const targetBank = document.getElementById("import-target-bank").value || "ALPHA_1T4";
       btn.textContent = `Publishing (0/${totalToPublish})...`;
 
+      const sanitizedBatch = parsedBulkCache
+        .map((item, idx) => sanitizeQuestionPayload({
+          ...item,
+          id: item.id || `${targetBank}-${Date.now()}-${String(idx + 1).padStart(4, "0")}`,
+          number: allQuestions.length + idx + 1,
+          bank: targetBank
+        }, targetBank))
+        .filter(q => q.stem.length > 0);
+
       const liveMap = new Map(allQuestions.map(q => [q.id, q]));
-      parsedBulkCache.forEach(q => liveMap.set(q.id, { ...q }));
+      sanitizedBatch.forEach(q => liveMap.set(q.id, { ...q }));
       allQuestions = Array.from(liveMap.values());
+      saveLocalCustomQuestions(sanitizedBatch);
 
       const bankSel = document.getElementById("bank-selector");
       if (bankSel) bankSel.value = targetBank;
       updateStatsUI();
       applyFilters();
-      renderAdminQuestionManager();
+      if (typeof renderAdminQuestionManager === "function") renderAdminQuestionManager();
 
       let publishedCount = 0;
+      let firestoreErr = null;
       try {
-        for (let i = 0; i < parsedBulkCache.length; i += 350) {
-          const chunk = parsedBulkCache.slice(i, i + 350);
+        for (let i = 0; i < sanitizedBatch.length; i += 350) {
+          const chunk = sanitizedBatch.slice(i, i + 350);
           const batch = db.batch();
           chunk.forEach(q => {
-            batch.set(db.collection("questions").doc(q.id), q, { merge: true });
+            batch.set(db.collection("questions").doc(q.id), {
+              ...q,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
           });
           await batch.commit();
           publishedCount += chunk.length;
@@ -3261,14 +3352,17 @@
         addAdminAlert("Bulk Bank Published", `Published all ${publishedCount} MCQs to ${targetBank} (Cloud & Live).`);
         showToast(`Published all ${publishedCount} questions to live bank!`, "success");
       } catch (err) {
-        addAdminAlert("Bulk Bank Published (Live)", `Published ${totalToPublish} MCQs to live session (${err.message}).`);
-        showToast(`All ${totalToPublish} questions published to live session!`, "warning");
+        firestoreErr = err;
+        addAdminAlert("Bulk Bank Published (Live)", `Published ${sanitizedBatch.length} MCQs to live & local bank (${err.code || err.message}).`);
+        showToast(`Published ${sanitizedBatch.length} questions to live bank (Firestore notice: ${err.code || err.message}).`, "warning");
       } finally {
         btn.disabled = false;
         btn.textContent = "Publish All to Live Bank";
       }
+      if (!firestoreErr) {
+        parsedBulkCache = [];
+      }
     }
-
     function previewSingleImage(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -3283,13 +3377,18 @@
 
     async function handleSingleQuestionSave(e) {
       e.preventDefault();
-      const bank = document.getElementById("sq-bank").value;
-      const bankLabels = { BANK_602: "Bank 1 (Core Set)", PART_91: "Bank 2A (Part I)", PART_19: "Bank 2B (Part II)" };
+      const bank = document.getElementById("sq-bank").value || "ALPHA_1T4";
+      const bankLabels = { BANK_602: "Bank 1 (Core Set)", PART_91: "Bank 2A (Part I)", PART_19: "Bank 2B (Part II)", ALPHA_1T4: "Alpha1t4 Core Bank" };
+      if (singleImageBase64 && singleImageBase64.length > 750000) {
+        showToast("Image size is too large for Firestore document storage (>750 KB).", "error");
+        return;
+      }
       const id = `CUSTOM-${Date.now()}`;
-      const newQ = {
+      const newQ = sanitizeQuestionPayload({
         id,
+        number: allQuestions.length + 1,
         bank,
-        bankLabel: bankLabels[bank],
+        bankLabel: bankLabels[bank] || "Core Prometric Bank",
         specialty: document.getElementById("sq-specialty").value,
         stem: document.getElementById("sq-stem").value.trim(),
         options: [
@@ -3301,21 +3400,26 @@
         correct: parseInt(document.getElementById("sq-correct").value, 10),
         rationale: document.getElementById("sq-rationale").value.trim(),
         imageUrl: singleImageBase64 || ""
-      };
+      }, bank);
+
+      allQuestions.unshift(newQ);
+      saveLocalCustomQuestions([newQ]);
+      updateStatsUI();
+      applyFilters();
+      if (typeof renderAdminQuestionManager === "function") renderAdminQuestionManager();
 
       try {
-        allQuestions.unshift(newQ);
-        updateStatsUI();
-        applyFilters();
-        renderAdminQuestionManager();
-        await db.collection("questions").doc(id).set(newQ);
+        await db.collection("questions").doc(id).set({
+          ...newQ,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
         showToast("Question added to live bank!", "success");
         e.target.reset();
         document.getElementById("sq-dup-alert")?.classList.add("hidden");
         singleImageBase64 = "";
         document.getElementById("sq-image-preview-box").classList.add("hidden");
       } catch (err) {
-        showToast("Saved locally; Firestore notice: " + err.message, "warning");
+        showToast("Saved locally & to live bank; Firestore notice: " + err.message, "warning");
       }
     }
 
@@ -4007,6 +4111,20 @@
     initContentProtection();
     updateProtectionLabel();
     lucide.createIcons();
+  </script>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!Array.isArray(allQuestions) || allQuestions.length === 0) {
+        allQuestions = buildDefaultQuestionBank();
+      }
+      if (typeof initializeQuestionBanks === "function") {
+        initializeQuestionBanks();
+      }
+      if (window.lucide && typeof lucide.createIcons === "function") {
+        lucide.createIcons();
+      }
+    });
   </script>
 </body>
 </html>
