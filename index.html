@@ -3,819 +3,1028 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nurses Abroad Portal — Admin & Candidate Live Engine</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d9488'%3E%3Crect width='24' height='24' rx='6'/%3E%3Cpath fill='%23ffffff' d='M11 5h2v5h5v2h-5v5h-2v-5H6v-2h5z'/%3E%3C/svg%3E" />
+  <title>Nurses Abroad Portal | Gulf Licensing &amp; Prometric Prep</title>
+  <script>
+    (function () {
+      const origWarn = console.warn;
+      console.warn = function (...args) {
+        if (typeof args[0] === "string" && args[0].includes("cdn.tailwindcss.com should not be used in production")) {
+          return;
+        }
+        origWarn.apply(console, args);
+      };
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Firebase Compat SDKs (v10) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.22s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .nav-active { background-color: #0d9488 !important; color: #ffffff !important; border-color: #0d9488 !important; }
+    body.mcq-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body.mcq-protected input,
+    body.mcq-protected textarea,
+    body.mcq-protected select,
+    body.mcq-protected .allow-copy {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    .mcq-watermark-layer {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        -28deg,
+        transparent,
+        transparent 165px,
+        rgba(15, 23, 42, 0.9) 165px,
+        rgba(15, 23, 42, 0.9) 166px
+      );
+    }
+    @media print {
+      body.mcq-protected { display: none !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col mcq-protected">
+  <div class="mcq-watermark-layer" aria-hidden="true"></div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 flex-wrap">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-lg shadow-xs">+</div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-bold text-slate-900 text-base">Nurses Abroad Portal</span>
-            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">FULL STUDY ACTIVE</span>
-            <span id="activeTrackBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-100 text-sky-800">UAE - DHA</span>
+  <!-- 1. AUTHENTICATION & FAST ACTIVATION VIEW -->
+  <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-950 via-slate-900 to-cyan-950">
+    <div class="max-w-5xl w-full grid md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Left Branding Panel -->
+      <div class="md:col-span-2 bg-gradient-to-b from-teal-800 via-teal-900 to-slate-950 text-white p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-3">
+            <img
+              src="logo.jpg"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22%230f766e%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M68%2042h24v26h26v24H92v26H68V92H42V68h26z%22/%3E%3C/svg%3E';"
+              alt="Nurses Abroad Logo"
+              class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0"
+            />
+            <div>
+              <span class="font-extrabold text-lg tracking-tight block leading-tight">Nurses Abroad</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">100% Success Guarantee</span>
+            </div>
           </div>
-          <div class="text-xs text-slate-500">RN / AN / PN Gulf Prometric Engine • 1,497-MCQ Bank</div>
+
+          <div class="mb-4 rounded-xl overflow-hidden border border-teal-400/30 shadow-md bg-teal-950">
+            <img src="login.jpg" onerror="this.parentElement.style.display='none';" alt="International Nurses Licensing Portal" class="w-full h-32 object-cover" />
+          </div>
+
+          <div class="mb-4 p-3 rounded-xl bg-white/10 border border-teal-400/25">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200">Since 2001 &bull; 25+ Years of Excellence</div>
+            <p class="text-xs text-teal-50 mt-1 leading-relaxed">
+              Full Gulf Prometric &amp; NCLEX-RN preparation bank with clinical rationales, dosage calculators, lab values, study notes, and timed exams.
+            </p>
+          </div>
+
+          <h1 class="text-xl font-extrabold leading-snug mb-2">Gulf Healthcare Licensing Exam Portal</h1>
+          <p class="text-teal-100/90 text-xs leading-relaxed mb-3">
+            Prometric preparation for Registered Nurses (RN), Assistant Nurses (AN), and Practical Nurses (PN).
+          </p>
+          <div class="space-y-1.5 text-xs text-teal-100">
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> UAE (DHA, HAAD/DOH, MOHAP)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> KSA (SCFHS &amp; MOH)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> Oman (OMSB) &amp; Bahrain (NHRA)</div>
+            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300 shrink-0"></i> Qatar (DHP) &amp; Kuwait (MOH)</div>
+          </div>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-teal-700/60 space-y-2 relative z-10">
+          <button type="button" onclick="openGuestDemoPortal('study')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>Try Free 30-Q Demo (Study &amp; Exam)</span>
+          </button>
+          <button type="button" onclick="openHelpCenterModal()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-teal-400/30 transition">
+            <i data-lucide="help-circle" class="w-4 h-4 text-teal-200"></i>
+            <span>Help Center &amp; Fast Activation</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <!-- Header Notification Bell Button & Dropdown -->
-        <div class="relative inline-block" id="portalNotifWrapper">
-          <button
-            type="button"
-            id="notifBellBtn"
-            onclick="toggleNotifDrawer()"
-            class="relative px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium flex items-center gap-2 transition"
-          >
-            <span>🔔 Alerts</span>
-            <span
-              id="notificationsBadge"
-              class="hidden px-1.5 py-0.5 text-xs font-bold rounded-full bg-rose-600 text-white"
-            >0</span>
+      <!-- Right Sign In / Registration Panel -->
+      <div class="md:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 mb-5">
+          <div class="flex">
+            <button id="tab-signin" onclick="switchAuthTab('signin')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 transition">Sign In</button>
+            <button id="tab-signup" onclick="switchAuthTab('signup')" class="pb-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">Create Account</button>
+          </div>
+          <button type="button" onclick="openGuestDemoPortal('exam')" class="text-xs font-extrabold text-indigo-700 hover:underline pb-2">30-Q Demo Exam</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+            <input type="email" id="signin-email" required placeholder="nurse@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Password</label>
+              <button type="button" onclick="handlePasswordReset()" class="text-xs text-teal-600 hover:underline font-medium">Forgot password?</button>
+            </div>
+            <input type="password" id="signin-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
+          </div>
+          <button type="submit" id="btn-signin" class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shadow-sm transition flex items-center justify-center gap-2">
+            <span>Sign In to Portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
 
-          <div
-            id="notifDrawer"
-            class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-xl z-50 overflow-hidden"
-          >
-            <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
-              <span class="text-sm font-semibold">Portal Notifications</span>
-              <button type="button" onclick="toggleNotifDrawer(false)" class="text-xs text-slate-300 hover:text-white">Close</button>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 mt-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span>Need Fast Account Activation or Support?</span>
             </div>
-            <div id="notificationsList" class="max-h-80 overflow-y-auto p-3 space-y-2 bg-slate-50">
-              <div class="text-xs text-slate-500 text-center py-4">Loading notifications...</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+              <a href="https://wa.me/971505064645?text=Hello%20Nurses%20Abroad%20Admin%2C%20please%20activate%20my%20portal%20account." target="_blank" rel="noopener" class="py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp: +971505064645</span>
+              </a>
+              <a href="mailto:nursesabroad05@gmail.com?subject=Fast%20Account%20Activation%20Request" class="py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <span>nursesabroad05@gmail.com</span>
+              </a>
             </div>
           </div>
-        </div>
+        </form>
 
-        <button
-          type="button"
-          onclick="switchView('study')"
-          class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium"
-        >
-          📖 Study &amp; Exam
-        </button>
+        <!-- Candidate Registration Form -->
+        <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+              <input type="text" id="signup-name" required placeholder="Full Name" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Nursing Category</label>
+              <select id="signup-category" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none text-sm bg-white">
+                <option value="RN">Registered Nurse (RN)</option>
+                <option value="AN">Assistant Nurse (AN)</option>
+                <option value="PN">Practical Nurse (PN)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Target Regulatory Authority</label>
+              <select id="signup-authority" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none text-sm bg-white">
+                <option value="UAE - DHA">UAE - DHA (Dubai)</option>
+                <option value="UAE - HAAD/DOH">UAE - HAAD / DOH (Abu Dhabi)</option>
+                <option value="UAE - MOHAP">UAE - MOHAP</option>
+                <option value="KSA - SCFHS">KSA - SCFHS / MOH</option>
+                <option value="Oman - OMSB">Oman - OMSB</option>
+                <option value="Bahrain - NHRA">Bahrain - NHRA</option>
+                <option value="Qatar - DHP">Qatar - DHP</option>
+                <option value="Kuwait - MOH">Kuwait - MOH</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Phone / WhatsApp</label>
+              <input type="tel" id="signup-phone" placeholder="+971 50 000 0000" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+              <input type="email" id="signup-email" required placeholder="nurse@example.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Password (min 6 chars)</label>
+              <input type="password" id="signup-password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none text-sm" />
+            </div>
+          </div>
+          <button type="submit" id="btn-signup" class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shadow-sm transition">
+            Sign Up &amp; Request Admin Approval
+          </button>
 
-        <button
-          type="button"
-          onclick="switchView('progress')"
-          class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium"
-        >
-          📈 Progress &amp; Review
-        </button>
-
-        <button
-          type="button"
-          onclick="switchView('admin')"
-          class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs"
-        >
-          🛡️ Admin
-        </button>
-
-        <div class="text-right hidden md:block pl-1">
-          <div id="authUserLabel" class="text-xs font-bold text-slate-800">admin</div>
-          <div class="text-[11px] text-slate-500">RN • UAE • DHA</div>
-        </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+            <button type="button" onclick="requestFastApprovalFromSignUp()" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Send Instant Fast Approval Request via WhatsApp</span>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+              <a href="https://wa.me/971505064645?text=Hello%20Nurses%20Abroad%20Admin%2C%20please%20approve%20my%20new%20account." target="_blank" rel="noopener" class="py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5">
+                <span>WhatsApp: +971505064645</span>
+              </a>
+              <a href="mailto:nursesabroad05@gmail.com?subject=Fast%20Approval%20Request" class="py-1.5 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center gap-1.5">
+                <span>nursesabroad05@gmail.com</span>
+              </a>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <!-- 2. PENDING APPROVAL GATE VIEW -->
+  <section id="pending-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100">
+    <div class="max-w-lg w-full bg-white rounded-2xl shadow-lg p-7 sm:p-8 text-center border border-slate-200 space-y-5">
+      <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto">
+        <i data-lucide="clock" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 uppercase tracking-wider">Approval Required</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-2 mb-1.5">Account Pending Admin Approval</h2>
+        <p class="text-sm text-slate-600">
+          Your registration (<span id="pending-email" class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded font-semibold"></span>) is awaiting administrator approval for full access to all study materials and MCQs.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+        <a href="https://wa.me/971505064645?text=Hello%20Admin%2C%20please%20approve%20my%20registered%20Nurses%20Abroad%20account." target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Fast WhatsApp Approval</span>
+        </a>
+        <a href="mailto:nursesabroad05@gmail.com?subject=Approve%20My%20Nurses%20Abroad%20Account" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center justify-center gap-1.5">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Email Admin</span>
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2.5 justify-center pt-2 border-t border-slate-100">
+        <button onclick="openGuestDemoPortal('study')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Try 30-Q Demo</button>
+        <button onclick="checkApprovalStatus()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-lg">Refresh Status</button>
+        <button onclick="handleSignOut()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg">Sign Out</button>
+      </div>
+    </div>
+  </section>
 
-    <!-- Administrator Control Center Banner -->
-    <section id="adminBanner" class="bg-slate-950 text-white rounded-2xl p-6 shadow-md">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Administrator Control Center</span>
-            <span id="firebaseStatusPill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700/60">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="firebaseStatusText">Firebase Live • Connecting...</span>
-            </span>
+  <!-- 3. MAIN PORTAL SHELL -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="logo.jpg"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22%230f766e%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M68%2042h24v26h26v24H92v26H68V92H42V68h26z%22/%3E%3C/svg%3E';"
+            alt="Nurses Abroad Logo"
+            class="w-10 h-10 rounded-xl object-cover border border-teal-200 shrink-0"
+          />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900 text-base tracking-tight">Nurses Abroad Portal</span>
+              <span id="guest-mode-pill" class="hidden text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full">FREE 30-Q DEMO MODE</span>
+              <span id="user-badge-authority" class="hidden sm:inline-block text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full">UAE - DHA</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">RN / AN / PN Gulf Prometric &amp; Study Engine</p>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">Nurses Abroad Portal Management</h1>
         </div>
 
-        <div class="flex items-center gap-2">
-          <label for="trackFilterSelect" class="text-xs text-slate-300">Candidate Track:</label>
-          <select
-            id="trackFilterSelect"
-            onchange="onTrackChange(this.value)"
-            class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            <option value="UAE - DHA">UAE - DHA</option>
-            <option value="UAE - DOH">UAE - DOH</option>
-            <option value="UAE - MOH">UAE - MOH</option>
-            <option value="NCLEX-RN">NCLEX-RN</option>
-            <option value="KSA - SCFHS">KSA - SCFHS</option>
-          </select>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Real-Time Notifications Bell -->
+          <div class="relative" id="portal-notif-wrapper">
+            <button type="button" id="header-notif-btn" onclick="toggleHeaderNotifDrawer()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center gap-1.5 relative">
+              <i data-lucide="bell" class="w-3.5 h-3.5 text-teal-700"></i>
+              <span class="hidden sm:inline">Alerts</span>
+              <span id="header-notif-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
+            </button>
+            <div id="header-notif-drawer" class="hidden absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl z-50 overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-slate-900 text-white text-xs font-bold flex items-center justify-between">
+                <span>Live Portal Notifications</span>
+                <button type="button" onclick="toggleHeaderNotifDrawer(false)" class="text-slate-300 hover:text-white">✕</button>
+              </div>
+              <div id="header-notif-list" class="max-h-72 overflow-y-auto p-2.5 space-y-2 text-xs">
+                <div class="text-slate-400 text-center py-4">No announcements yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openHelpCenterModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center gap-1">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5 text-teal-700"></i>
+            <span class="hidden sm:inline">Help</span>
+          </button>
+
+          <button type="button" id="nav-study-btn" onclick="switchMainView('study')" class="nav-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Study &amp; Exam</span>
+          </button>
+
+          <button type="button" id="nav-progress-btn" onclick="switchMainView('progress')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-1.5">
+            <i data-lucide="trending-up" class="w-4 h-4 text-teal-700"></i>
+            <span>Progress &amp; Review</span>
+          </button>
+
+          <button type="button" id="nav-admin-btn" onclick="switchMainView('admin')" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
+            <span>Admin</span>
+          </button>
+
+          <div id="header-auth-controls" class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right hidden md:block">
+              <div id="header-user-name" class="text-xs font-bold text-slate-800">Candidate</div>
+              <div id="header-user-role" class="text-[10px] font-medium text-slate-500 uppercase">RN Candidate</div>
+            </div>
+            <button type="button" id="btn-header-signout" onclick="handleSignOut()" title="Sign Out" class="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="btn-header-guest-login" onclick="exitGuestDemoToAuth('signin')" class="hidden px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STUDENT DASHBOARD, STUDY MATERIAL & EXAM INTERFACE -->
+    <main id="user-interface" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative rounded-2xl overflow-hidden shadow-md border border-teal-200 bg-gradient-to-r from-teal-950 via-teal-900 to-slate-900 text-white">
+        <img src="heroic.jpg" onerror="this.style.display='none';" alt="Nurses Abroad Global Prometric Prep" class="w-full h-40 sm:h-48 object-cover opacity-30" />
+        <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 relative z-10">
+          <div class="space-y-1 max-w-2xl">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gulf Healthcare Licensing &amp; Study Material</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">Nurses Abroad Study Notes, Clinical Guides &amp; Exam Simulator</h2>
+            <p class="text-xs sm:text-sm text-teal-100">High-yield specialty notes, priority frameworks, lab references, dosage calculators, and Prometric MCQs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setStudyMode('study')" class="px-4 py-2 rounded-xl bg-white text-teal-950 text-xs font-extrabold shadow">Study Mode</button>
+            <button type="button" onclick="startMockTest()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shadow">Launch Exam</button>
+          </div>
         </div>
       </div>
 
-      <!-- Admin Sub-Navigation Tabs -->
-      <div class="mt-6 flex flex-wrap gap-2">
-        <button
-          type="button"
-          id="subtab-approvals"
-          onclick="switchAdminSubtab('approvals')"
-          class="admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 hover:bg-slate-800 transition"
-        >
-          Candidate Approvals
-        </button>
-        <button
-          type="button"
-          id="subtab-inspector"
-          onclick="switchAdminSubtab('inspector')"
-          class="admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition"
-        >
-          Candidate View Inspector
-        </button>
-        <button
-          type="button"
-          id="subtab-notifications"
-          onclick="switchAdminSubtab('notifications')"
-          class="admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 hover:bg-slate-800 transition"
-        >
-          Notifications &amp; Live Chat
-        </button>
-        <button
-          type="button"
-          id="subtab-import"
-          onclick="switchAdminSubtab('import')"
-          class="admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 hover:bg-slate-800 transition"
-        >
-          Bulk Import (.TXT / .DOCX)
-        </button>
-        <button
-          type="button"
-          id="subtab-manage"
-          onclick="switchAdminSubtab('manage')"
-          class="admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 hover:bg-slate-800 transition"
-        >
-          Add, Duplicates &amp; Delete
-        </button>
-      </div>
-    </section>
-
-    <!-- SUBTAB 1: CANDIDATE VIEW INSPECTOR (Default Active) -->
-    <section id="panel-inspector" class="admin-panel bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Live Candidate Inspector</div>
-          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Candidate View Inspector</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Select any registered candidate to inspect their live study progress, specialty mastery, and attempted questions.
-          </p>
+      <!-- Guest Demo Banner -->
+      <div id="guest-demo-banner" class="hidden bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-emerald-500/30 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold uppercase">Free 30-Question Demo</span>
+          <h2 class="text-base sm:text-lg font-extrabold">30-Question Study Material &amp; 30-Question Exam</h2>
+          <p class="text-xs text-teal-100">Explore study material guides, practice MCQs with rationales, or launch a timed 30-Q exam.</p>
         </div>
-
         <div class="flex flex-wrap items-center gap-2">
-          <select
-            id="inspectorCandidateSelect"
-            class="min-w-[250px] px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-600"
-          >
-            <option value="">Loading candidates...</option>
-          </select>
+          <button type="button" onclick="setStudyMode('study')" class="px-3.5 py-2 rounded-xl bg-white text-teal-950 text-xs font-extrabold">30-Q Study</button>
+          <button type="button" onclick="startMockTest()" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold">Start 30-Q Exam</button>
+          <button type="button" onclick="exitGuestDemoToAuth('signup')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Sign Up for Full Access</button>
+        </div>
+      </div>
 
-          <button
-            type="button"
-            id="inspectLiveBtn"
-            onclick="inspectCandidateLive()"
-            class="px-4 py-2 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
-          >
-            Inspect Live
+      <!-- Live KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Total Active Bank</div>
+          <div id="stat-total-q" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="stat-bank-label" class="text-[11px] text-teal-600 font-medium mt-0.5">All Question Banks</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Attempted</div>
+          <div id="stat-attempted" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+          <div id="stat-completion" class="text-[11px] text-slate-500 mt-0.5">0% Completed</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Accuracy Score</div>
+          <div id="stat-accuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div>
+          <div id="stat-correct-count" class="text-[11px] text-slate-500 mt-0.5">0 Correct Answers</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Wrong Answers</div>
+          <div id="stat-wrong" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          <button type="button" onclick="startCustomMode('wrong')" class="text-[11px] text-rose-600 hover:underline font-semibold mt-0.5">Practice Mistakes &rarr;</button>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Bookmarked</div>
+          <div id="stat-bookmarked" class="text-2xl font-extrabold text-amber-500 mt-1">0</div>
+          <button type="button" onclick="startCustomMode('bookmarked')" class="text-[11px] text-amber-600 hover:underline font-semibold mt-0.5">Review Saved &rarr;</button>
+        </div>
+      </div>
+
+      <!-- FULL STUDY MATERIAL MODULE (High-Yield Notes, Clinical Frameworks & Study Checklists) -->
+      <section class="bg-white rounded-2xl border border-teal-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="p-2.5 rounded-xl bg-teal-100 text-teal-800"><i data-lucide="book-marked" class="w-5 h-5"></i></span>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Comprehensive Study Material</span>
+              <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Gulf Prometric &amp; NCLEX Clinical Study Notes</h3>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="study-material-tabs">
+            <button type="button" onclick="switchStudyTopic('medsurg')" id="sm-tab-medsurg" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white">Med-Surg &amp; Priority</button>
+            <button type="button" onclick="switchStudyTopic('pharma')" id="sm-tab-pharma" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pharmacology &amp; Antidotes</button>
+            <button type="button" onclick="switchStudyTopic('maternal')" id="sm-tab-maternal" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Maternal &amp; Peds</button>
+            <button type="button" onclick="switchStudyTopic('critical')" id="sm-tab-critical" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Critical Care, ECG &amp; Infection</button>
+          </div>
+        </div>
+
+        <div id="study-material-content" class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm"></div>
+      </section>
+
+      <!-- Nursing Dosage & IV Calculator -->
+      <section class="bg-white rounded-2xl border border-teal-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="p-2 rounded-xl bg-teal-100 text-teal-800"><i data-lucide="calculator" class="w-4 h-4"></i></span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Nursing Dosage &amp; IV Calculator</h3>
+              <p class="text-[11px] text-slate-500">Desired/Have, IV Flow Rate (mL/hr &amp; gtt/min), and Weight-Based Dosing</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200">Clinical Tool</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-extrabold text-slate-800">1. Desired / Have Dosage</div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="calc-desired" type="number" step="any" placeholder="Desired (mg)" oninput="calcNursingDosage()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <input id="calc-have" type="number" step="any" placeholder="Have (mg)" oninput="calcNursingDosage()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <input id="calc-veh" type="number" step="any" value="1" placeholder="Vol (mL)" oninput="calcNursingDosage()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+            </div>
+            <div id="res-dosage" class="p-2 rounded-lg bg-teal-900 text-teal-100 font-bold text-center">Dose to Administer: --</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-extrabold text-slate-800">2. IV Infusion Rate</div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="calc-iv-vol" type="number" step="any" placeholder="Volume (mL)" oninput="calcIvRate()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <input id="calc-iv-min" type="number" step="any" placeholder="Time (mins)" oninput="calcIvRate()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <select id="calc-iv-df" onchange="calcIvRate()" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+                <option value="60">60 gtt/mL (Micro)</option>
+                <option value="20" selected>20 gtt/mL (Macro)</option>
+                <option value="15">15 gtt/mL (Macro)</option>
+                <option value="10">10 gtt/mL (Blood)</option>
+              </select>
+            </div>
+            <div id="res-iv" class="p-2 rounded-lg bg-indigo-900 text-indigo-100 font-bold text-center">Pump: -- mL/hr | Drip: -- gtt/min</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-extrabold text-slate-800">3. Weight-Based Dosing (mg/kg)</div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="calc-wt" type="number" step="any" placeholder="Weight (kg)" oninput="calcWeightDose()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <input id="calc-mgkg" type="number" step="any" placeholder="Order (mg/kg)" oninput="calcWeightDose()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+              <input id="calc-div" type="number" step="any" value="1" placeholder="Doses/day" oninput="calcWeightDose()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
+            </div>
+            <div id="res-wt" class="p-2 rounded-lg bg-emerald-900 text-emerald-100 font-bold text-center">Total: -- mg/day | Per Dose: -- mg</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Normal & Critical Lab Values Sheet -->
+      <section class="bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Clinical Reference Sheet</span>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Prometric Normal &amp; Critical Lab Values</h3>
+          </div>
+          <button type="button" onclick="document.getElementById('ngn-lab-table-wrap').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+            Toggle Lab Sheet
           </button>
         </div>
+        <div id="ngn-lab-table-wrap" class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px] uppercase">
+                <th class="py-2.5 px-3">Parameter</th>
+                <th class="py-2.5 px-3">Normal Range</th>
+                <th class="py-2.5 px-3 text-rose-300">Critical Alert</th>
+                <th class="py-2.5 px-3">Priority Nursing Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2 px-3 font-bold">Sodium (Na+)</td><td class="py-2 px-3">135 – 145 mEq/L</td><td class="py-2 px-3 font-bold text-rose-600">&lt; 120 or &gt; 160 mEq/L</td><td class="py-2 px-3">Seizure precautions; neuro checks</td></tr>
+              <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Potassium (K+)</td><td class="py-2 px-3">3.5 – 5.0 mEq/L</td><td class="py-2 px-3 font-bold text-rose-600">&lt; 2.5 or &gt; 6.5 mEq/L</td><td class="py-2 px-3">Continuous ECG (peaked T / U waves)</td></tr>
+              <tr><td class="py-2 px-3 font-bold">Calcium (Ca2+)</td><td class="py-2 px-3">8.5 – 10.5 mg/dL</td><td class="py-2 px-3 font-bold text-rose-600">&lt; 6.5 or &gt; 13.0 mg/dL</td><td class="py-2 px-3">Chvostek/Trousseau signs; airway</td></tr>
+              <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Magnesium (Mg2+)</td><td class="py-2 px-3">1.3 – 2.1 mEq/L</td><td class="py-2 px-3 font-bold text-rose-600">&lt; 1.0 or &gt; 4.0 mEq/L</td><td class="py-2 px-3">Check DTRs &amp; RR (Ca gluconate antidote)</td></tr>
+              <tr><td class="py-2 px-3 font-bold">ABG (pH / PaCO2 / HCO3)</td><td class="py-2 px-3">pH 7.35–7.45 | CO2 35–45 | HCO3 22–26</td><td class="py-2 px-3 font-bold text-rose-600">pH &lt; 7.20 or &gt; 7.60</td><td class="py-2 px-3">Assess ventilation &amp; oxygenation (ABCs)</td></tr>
+              <tr class="bg-slate-50"><td class="py-2 px-3 font-bold">Creatinine / BUN / Glucose</td><td class="py-2 px-3">Cr 0.6–1.2 | BUN 10–20 | Glu 70–100 mg/dL</td><td class="py-2 px-3 font-bold text-rose-600">Glu &lt; 50 or &gt; 500 mg/dL</td><td class="py-2 px-3">15g fast carbs (conscious) or D50W IV</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Question Bank Controls Toolbar -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Bank:</span>
+            <select id="bank-selector" onchange="handleBankChange()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 outline-none">
+              <option value="ALL">All Question Banks</option>
+              <option value="ROOT_BANK">Root Bank</option>
+              <option value="ALPHA_1T4">Alpha1t4 Core Bank</option>
+              <option value="DEMO_30">Free Demo Bank (30 Core MCQs)</option>
+              <option value="CUSTOM">Admin Added / Imported Bank</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="mode-study-btn" onclick="setStudyMode('study')" class="px-3 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-sm">Study Material MCQs</button>
+            <div class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-lg p-1">
+              <select id="exam-length-select" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-indigo-900 border border-indigo-200 outline-none">
+                <option value="30">30-Q Practice Exam</option>
+                <option value="150">150-Q Full Prometric Exam</option>
+              </select>
+              <button type="button" id="mode-mock-btn" onclick="startMockTest()" class="px-3 py-1.5 rounded-md text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white">Start Exam</button>
+            </div>
+            <button type="button" onclick="startCustomMode('wrong')" class="px-3 py-2 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">Wrong Drill</button>
+            <button type="button" onclick="startCustomMode('bookmarked')" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">Bookmarked</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search clinical topic, keyword, or Q#..." class="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <select id="specialty-filter" onchange="applyFilters()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-sm bg-white text-slate-700 outline-none">
+              <option value="ALL">All Specialties</option>
+              <option value="Medical-Surgical">Medical-Surgical</option>
+              <option value="Maternal & Newborn">Maternal &amp; Newborn</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Pharmacology">Pharmacology</option>
+              <option value="Fundamentals & Ethics">Fundamentals &amp; Ethics</option>
+              <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
+            </select>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+            <input type="checkbox" id="shuffle-options-toggle" checked onchange="renderQuestions()" class="rounded text-teal-600" />
+            <span>Shuffle Options</span>
+          </label>
+        </div>
       </div>
 
-      <!-- Permission / Error Alert Box -->
-      <div id="inspectorError" class="hidden mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium"></div>
-
-      <!-- Live Inspection Output -->
-      <div id="inspectorResult" class="mt-5">
-        <div class="text-xs text-slate-500">Select a candidate and click <strong>Inspect Live</strong> to view live progress.</div>
+      <!-- Timed Exam Banner & Result Card -->
+      <div id="mock-banner" class="hidden bg-indigo-950 text-white px-5 py-4 rounded-2xl shadow-md space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div id="mock-exam-title" class="font-bold text-sm">Prometric Licensing Exam (1 Question Per Screen)</div>
+            <div id="mock-exam-subtitle" class="text-xs text-indigo-200">Passing Benchmark: 70%</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="mock-timer" class="font-mono text-lg sm:text-xl font-extrabold bg-indigo-900 px-3 py-1 rounded-lg border border-indigo-700">03:00:00</div>
+            <button type="button" onclick="submitMockExam()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-lg">Submit Exam</button>
+            <button type="button" onclick="setStudyMode('study')" class="px-3 py-2 bg-indigo-800 hover:bg-indigo-700 text-xs font-semibold rounded-lg">Exit</button>
+          </div>
+        </div>
+        <div id="exam-progress-summary" class="text-xs text-indigo-200 font-semibold"></div>
+        <div id="exam-palette-grid" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pt-1"></div>
       </div>
-    </section>
 
-    <!-- SUBTAB 2: NOTIFICATIONS & LIVE CHAT -->
-    <section id="panel-notifications" class="admin-panel hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+      <div id="mock-result-card" class="hidden bg-white border-2 border-indigo-500 rounded-2xl p-6 shadow-lg space-y-4"></div>
+
+      <!-- Top Pagination -->
+      <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200">
+        <div id="page-info-text" class="text-xs sm:text-sm font-semibold text-slate-600">Showing 0 questions</div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="changePage(-1)" id="btn-prev-top" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50 disabled:opacity-40">Previous</button>
+          <select id="page-jump-select" onchange="jumpToPage(this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold bg-white"></select>
+          <button type="button" onclick="changePage(1)" id="btn-next-top" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50 disabled:opacity-40">Next 25</button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questions-container" class="space-y-4"></div>
+
+      <!-- Bottom Pagination -->
+      <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200">
+        <div id="page-info-text-bottom" class="text-xs sm:text-sm font-semibold text-slate-600">Page 1</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changePage(-1)" id="btn-prev-bottom" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50 disabled:opacity-40">&larr; Previous Page</button>
+          <button type="button" onclick="changePage(1)" id="btn-next-bottom" class="px-3.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 disabled:opacity-40">Next 25 Questions &rarr;</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- PROGRESS & RATIONALE REVIEW VIEW -->
+    <section id="progress-review-panel" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 fade-in">
+      <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Real-Time Notification Center</div>
-          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Notifications &amp; Live Announcements</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Send live alerts and exam reminders directly to candidates in real time via Firestore.
-          </p>
+          <h2 id="pr-welcome-title" class="text-xl sm:text-2xl font-extrabold">My Study Progress &amp; Question Review</h2>
+          <p id="pr-target-summary" class="text-xs sm:text-sm text-teal-100">Registered Nurse (RN) • Passing Target: 70%</p>
         </div>
-        <button
-          type="button"
-          onclick="toggleNotifDrawer(true)"
-          class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold self-start sm:self-auto"
-        >
-          Open Bell Feed
-        </button>
+        <button type="button" onclick="switchMainView('study'); setStudyMode('study');" class="px-4 py-2.5 rounded-xl bg-white text-teal-950 text-xs font-extrabold">Continue Study</button>
       </div>
-
-      <form id="adminNotifForm" onsubmit="handleAdminSendNotification(event)" class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
-        <input
-          type="text"
-          id="notifTitleInput"
-          required
-          placeholder="Title (e.g., DHA Mock Exam #4 Released)"
-          class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
-        />
-
-        <select
-          id="notifTargetExamInput"
-          class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
-        >
-          <option value="ALL">All Candidates (All Tracks)</option>
-          <option value="UAE - DHA">UAE - DHA</option>
-          <option value="UAE - DOH">UAE - DOH</option>
-          <option value="UAE - MOH">UAE - MOH</option>
-          <option value="NCLEX-RN">NCLEX-RN</option>
-          <option value="KSA - SCFHS">KSA - SCFHS</option>
-        </select>
-
-        <button
-          type="submit"
-          id="sendNotifBtn"
-          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer"
-        >
-          Publish Notification
-        </button>
-
-        <textarea
-          id="notifMessageInput"
-          rows="2"
-          required
-          placeholder="Write announcement or exam instructions for candidates..."
-          class="md:col-span-3 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"
-        ></textarea>
-      </form>
-
-      <div id="adminNotifStatus" class="mt-3 text-xs sm:text-sm font-medium text-emerald-700"></div>
-
-      <div class="mt-6">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Recent Sent Notifications</h3>
-        <div id="adminSentNotificationsList" class="space-y-2">
-          <div class="text-xs text-slate-400">Syncing live notifications...</div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Overall Readiness</div>
+          <div id="pr-readiness-score" class="text-3xl font-extrabold text-teal-700">0%</div>
+          <p id="pr-readiness-note" class="text-xs text-slate-600"></p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Mistake &amp; Bookmark Review</div>
+          <div id="pr-drill-counts" class="text-lg font-extrabold text-slate-900">0 Wrong • 0 Bookmarked</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
+          <div class="text-xs font-bold uppercase text-slate-400">Specialty Progress</div>
+          <div id="pr-specialty-list" class="space-y-1.5 text-xs text-slate-700 max-h-28 overflow-y-auto"></div>
         </div>
       </div>
-    </section>
-
-    <!-- SUBTAB 3: CANDIDATE APPROVALS (Placeholder Ready) -->
-    <section id="panel-approvals" class="admin-panel hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-slate-900">Candidate Approvals</h2>
-      <p class="text-xs text-slate-500 mt-1">Pending candidate registrations and track verifications.</p>
-      <div id="approvalsList" class="mt-4 text-xs text-slate-600">No pending approval requests at the moment.</div>
-    </section>
-
-    <!-- SUBTAB 4 & 5: BULK IMPORT / MANAGE (Placeholder Ready) -->
-    <section id="panel-import" class="admin-panel hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-slate-900">Bulk Import (.TXT / .DOCX)</h2>
-      <p class="text-xs text-slate-500 mt-1">Import question bank sets into your portal question engine.</p>
-    </section>
-
-    <section id="panel-manage" class="admin-panel hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-slate-900">Add, Duplicates &amp; Delete</h2>
-      <p class="text-xs text-slate-500 mt-1">Manage questions, remove duplicates, and audit bank entries.</p>
-    </section>
-
-  </main>
-
-  <!-- Live Toast Banner (Appears when a new real-time notification arrives) -->
-  <div
-    id="liveNotifToast"
-    class="hidden fixed bottom-5 right-5 max-w-sm bg-slate-950 text-white border border-emerald-500/50 rounded-2xl shadow-2xl p-4 z-50"
-  >
-    <div class="flex items-start justify-between gap-3">
-      <div>
-        <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">🔔 New Portal Notification</div>
-        <div id="toastNotifTitle" class="text-sm font-bold mt-0.5"></div>
-        <div id="toastNotifBody" class="text-xs text-slate-300 mt-1 leading-relaxed"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="font-bold text-slate-900 text-base">Attempted Questions &amp; Rationales Review</h3>
+          <span id="pr-review-count" class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">0 Reviewed</span>
+        </div>
+        <div id="pr-attempted-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1 text-xs"></div>
       </div>
-      <button type="button" onclick="hideNotifToast()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
+    </section>
+
+    <!-- 4. ADMINISTRATOR CONSOLE -->
+    <main id="admin-interface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-teal-400">Administrator Control Center</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Nurses Abroad Portal Management</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchAdminTab('users')" id="admin-tab-users" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white">Candidate Approvals</button>
+          <button type="button" onclick="switchAdminTab('candidate_view')" id="admin-tab-candidate_view" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Candidate View Inspector</button>
+          <button type="button" onclick="switchAdminTab('notifications')" id="admin-tab-notifications" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Admin Notifications</button>
+          <button type="button" onclick="switchAdminTab('import')" id="admin-tab-import" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Bulk Import (.TXT / .DOCX)</button>
+          <button type="button" onclick="switchAdminTab('editor')" id="admin-tab-editor" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Editor, Directories &amp; Delete</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Candidate Approvals -->
+      <section id="admin-panel-users" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 text-base">Registered Nursing Candidates</h3>
+          <button type="button" onclick="loadAdminUsers()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg">Sync Users</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                <th class="py-3 px-4">Candidate</th>
+                <th class="py-3 px-4">Category / Authority</th>
+                <th class="py-3 px-4">Phone / WhatsApp</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Candidate View Inspector -->
+      <section id="admin-panel-candidate_view" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Candidate View Inspector</h3>
+            <p class="text-xs text-slate-500">Inspect individual candidate progress, attempted count, and accuracy.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="admin-inspect-user-select" onchange="inspectSelectedCandidate()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white min-w-[240px]">
+              <option value="">Select a registered candidate...</option>
+            </select>
+            <button type="button" onclick="inspectSelectedCandidate()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Inspect Live</button>
+          </div>
+        </div>
+        <div id="admin-candidate-view-content" class="text-xs text-slate-600">Select a candidate above to inspect their study statistics.</div>
+      </section>
+
+      <!-- Tab 3: Admin Notifications Feed -->
+      <section id="admin-panel-notifications" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Admin Notifications &amp; Announcements Feed</h3>
+            <p class="text-xs text-slate-500">Broadcast updates live to candidates across the portal.</p>
+          </div>
+          <button type="button" onclick="postAdminAnnouncement()" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Broadcast Notice</button>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-2">
+          <input type="text" id="admin-notice-title" placeholder="Notice Title (e.g., DHA Mock Update)" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs" />
+          <select id="admin-notice-track" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+            <option value="ALL">All Candidates</option>
+            <option value="UAE - DHA">UAE - DHA</option>
+            <option value="UAE - HAAD/DOH">UAE - HAAD/DOH</option>
+            <option value="KSA - SCFHS">KSA - SCFHS</option>
+          </select>
+          <input type="text" id="admin-notice-input" placeholder="Write an announcement for nursing candidates..." class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs" />
+        </div>
+        <div id="admin-notifications-feed" class="space-y-2 text-xs text-slate-700"></div>
+      </section>
+
+      <!-- Tab 4: Bulk .TXT/.DOCX Importer -->
+      <section id="admin-panel-import" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-slate-900 text-base">Bulk MCQ Importer (.TXT / .DOCX)</h3>
+          <input type="text" id="bulk-directory-name" placeholder="Target Directory (e.g., DHA 2026 Pack)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs w-64" />
+        </div>
+        <input type="file" id="bulk-file-input" accept=".txt,.docx" onchange="handleBulkFileUpload(event)" class="text-xs" />
+        <textarea id="bulk-raw-text" rows="7" placeholder="1. Clinical question stem?&#10;A) Option A&#10;B) Option B&#10;C) Option C&#10;D) Option D&#10;Answer: A&#10;Rationale: Explanation here." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="parseRawBulkText()" class="px-4 py-2 bg-slate-800 text-white text-xs font-bold rounded-lg">Parse &amp; Check Duplicates</button>
+          <button type="button" onclick="saveParsedToFirestore()" id="btn-commit-bulk" disabled class="px-4 py-2 bg-teal-600 disabled:opacity-40 text-white text-xs font-bold rounded-lg">Publish Unique (<span id="parsed-count">0</span>)</button>
+          <span id="bulk-dup-summary" class="text-xs font-semibold text-amber-700"></span>
+        </div>
+        <div id="parsed-preview-list" class="space-y-2 max-h-64 overflow-y-auto text-xs"></div>
+      </section>
+
+      <!-- Tab 5: Single-Question Editor, Directory Manager & Custom Question Deletion -->
+      <section id="admin-panel-editor" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <form onsubmit="handleSingleQuestionSave(event)" class="space-y-3 border-b border-slate-100 pb-6">
+          <h3 class="font-bold text-slate-900 text-base">Single-Question Editor</h3>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <select id="sq-specialty" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+              <option value="Medical-Surgical">Medical-Surgical</option>
+              <option value="Maternal & Newborn">Maternal &amp; Newborn</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Pharmacology">Pharmacology</option>
+              <option value="Fundamentals & Ethics">Fundamentals &amp; Ethics</option>
+              <option value="Critical Care & Emergency">Critical Care &amp; Emergency</option>
+            </select>
+            <input type="text" id="sq-directory" value="Custom Bank" placeholder="Directory Name" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <select id="sq-correct" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-bold">
+              <option value="0">Correct: Option A</option>
+              <option value="1">Correct: Option B</option>
+              <option value="2">Correct: Option C</option>
+              <option value="3">Correct: Option D</option>
+            </select>
+          </div>
+          <textarea id="sq-stem" required rows="2" placeholder="Clinical question stem..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" id="sq-opt-a" required placeholder="Option A" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input type="text" id="sq-opt-b" required placeholder="Option B" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input type="text" id="sq-opt-c" required placeholder="Option C" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+            <input type="text" id="sq-opt-d" required placeholder="Option D" class="px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <textarea id="sq-rationale" rows="2" placeholder="Clinical rationale..." class="w-full p-2.5 rounded-lg border border-slate-300 text-xs"></textarea>
+          <button type="submit" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg">Save Question</button>
+        </form>
+
+        <div class="space-y-3 border-b border-slate-100 pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">Directory Management</h3>
+            <div class="flex gap-2">
+              <input type="text" id="new-directory-input" placeholder="New directory name..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <button type="button" onclick="createQuestionDirectory()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Add Directory</button>
+            </div>
+          </div>
+          <div id="admin-directory-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">Manage &amp; Delete Questions</h3>
+            <input type="text" id="admin-q-search" oninput="renderAdminQuestionManager()" placeholder="Search question text or ID..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs w-64" />
+          </div>
+          <div id="admin-question-manage-list" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- HELP & FAST ACTIVATION MODAL -->
+  <div id="help-center-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-slate-900 text-base">Help Center &amp; Fast Activation</h3>
+        <button type="button" onclick="closeHelpCenterModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Try the <strong>30-Q Demo</strong> anytime without signing in. Registered candidates receive full access to study notes and Prometric MCQs once approved by the administrator.
+      </p>
+      <div class="text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+        <div><strong>WhatsApp Fast Activation:</strong> <a href="https://wa.me/971505064645" target="_blank" rel="noopener" class="text-emerald-700 font-bold underline">+971505064645</a></div>
+        <div><strong>Email Support:</strong> <a href="mailto:nursesabroad05@gmail.com" class="text-indigo-700 font-bold underline">nursesabroad05@gmail.com</a></div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeHelpCenterModal()" class="px-4 py-2 bg-slate-800 text-white text-xs font-bold rounded-lg">Close</button>
+      </div>
     </div>
   </div>
 
+  <!-- Optional external bank script if present -->
+  <script src="alpha1t4_bank.js" onerror="void 0"></script>
+
   <script>
-    // =========================================================================
-    // REPLACE WITH YOUR ACTUAL FIREBASE PROJECT CONFIG FROM FIREBASE CONSOLE
-    // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+    // Valid Firebase configuration (no placeholder API key)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEAEEfO_FXRxKq3AYwXMYnwZBdyrccRHI",
+      authDomain: "nurses-prometric-live.firebaseapp.com",
+      databaseURL: "https://nurses-prometric-live-default-rtdb.firebaseio.com",
+      projectId: "nurses-prometric-live",
+      storageBucket: "nurses-prometric-live.firebasestorage.app",
+      messagingSenderId: "943876461972",
+      appId: "1:943876461972:web:b173769e33867253866b81",
+      measurementId: "G-TJYHRGBVDM"
     };
 
     if (!firebase.apps.length) {
-      firebase.initializeApp(FIREBASE_CONFIG);
+      firebase.initializeApp(firebaseConfig);
     }
-
-    const db = firebase.firestore();
     const auth = firebase.auth();
+    const db = firebase.firestore();
+    try {
+      if (firebase.analytics) firebase.analytics();
+    } catch (_) {}
 
-    let currentTrack = "UAE - DHA";
-    let unsubscribeNotifications = null;
-    let isInitialNotifLoad = true;
+    const ADMIN_EMAILS = ["admin@nursesabroad.org", "admin@nursesabroad.com", "rahmankhan@nursesabroad.com"];
+    const SUPPORT_WHATSAPP = "971505064645";
+    const SUPPORT_EMAIL = "nursesabroad05@gmail.com";
 
-    // Fallback demo candidates if Firestore 'users' collection is empty during initial setup
-    const FALLBACK_CANDIDATES = [
-      {
-        id: "sameer-khan-dha",
-        fullName: "Sameer Khan",
-        category: "RN",
-        examTrack: "UAE - DHA",
-        attemptedCount: 142,
-        correctCount: 111,
-        specialtyMastery: {
-          "Medical-Surgical Nursing": { attempted: 54, correct: 43 },
-          "Pharmacology & Medication Safety": { attempted: 38, correct: 29 },
-          "Maternal & Child Health": { attempted: 28, correct: 22 },
-          "Emergency & Critical Care": { attempted: 22, correct: 17 }
+    let currentUser = null;
+    let currentUserProfile = null;
+    let isGuestDemoMode = false;
+    let allQuestions = [];
+    let filteredQuestions = [];
+    let userProgress = { attempted: {}, bookmarked: {} };
+    let customDirectories = ["Root Bank", "Alpha1t4 Core Bank", "Custom Bank"];
+    let cachedUsers = [];
+    let currentMode = "study";
+    let currentPage = 1;
+    const PAGE_SIZE = 25;
+
+    let mockQuestions = [];
+    let mockCurrentIndex = 0;
+    let mockBookmarks = {};
+    let mockTimerInterval = null;
+    let mockSecondsRemaining = 45 * 60;
+    let parsedBulkCache = [];
+    let activeStudyTopic = "medsurg";
+    let unsubscribeNotices = null;
+
+    const STUDY_MATERIAL_NOTES = {
+      medsurg: [
+        {
+          title: "Clinical Priority & Delegation Rules",
+          points: [
+            "ABCs first (Airway, Breathing, Circulation) and acute/unstable over chronic/stable clients.",
+            "UAPs (Assistive Personnel) handle routine ADL care, vitals on stable clients, and intake/output—never assessment, teaching, or unstable medication shifts.",
+            "RNs handle initial assessments, clinical judgment, blood transfusions, and unstable titrations."
+          ]
+        },
+        {
+          title: "Electrolyte & Acid-Base High-Yield Alerts",
+          points: [
+            "Hypokalemia (<3.5 mEq/L): flattened T waves, U waves, muscle weakness, digoxin sensitivity.",
+            "Hyperkalemia (>5.0 mEq/L): tall peaked T waves, widened QRS; stabilize membrane with IV calcium gluconate.",
+            "ABG ROME: Respiratory Opposite (pH vs PaCO2), Metabolic Equal (pH vs HCO3)."
+          ]
         }
-      }
+      ],
+      pharma: [
+        {
+          title: "Critical Antidotes & Therapeutic Windows",
+          points: [
+            "Heparin -> Protamine sulfate | Warfarin -> Vitamin K | Opioid -> Naloxone.",
+            "Magnesium sulfate toxicity -> Calcium gluconate (check deep tendon reflexes & RR >= 12/min).",
+            "Digoxin toxicity -> Digoxin immune Fab; Lithium therapeutic range 0.6–1.2 mEq/L (avoid dehydration & NSAIDs)."
+          ]
+        },
+        {
+          title: "High-Alert Infusion & Safety Checks",
+          points: [
+            "Independent double-check for insulin infusions, heparin, chemotherapy, and pediatric weight doses.",
+            "Never bolus a continuous IV infusion line; administer IV push medications into port closest to patient after flushing.",
+            "Monitor INR for warfarin and aPTT/anti-Xa for unfractionated heparin."
+          ]
+        }
+      ],
+      maternal: [
+        {
+          title: "Obstetric Emergencies & Fetal Heart Patterns",
+          points: [
+            "VEAL CHOP: Variable = Cord compression (reposition); Early = Head compression (normal); Late = Placental insufficiency (stop oxytocin, L lateral, O2).",
+            "Magnesium sulfate is for seizure prophylaxis in severe preeclampsia, not acute BP lowering alone.",
+            "Postpartum boggy uterus: massage fundus first, then check bladder fullness."
+          ]
+        },
+        {
+          title: "Pediatric Airway & Developmental Essentials",
+          points: [
+            "Suspected epiglottitis: keep child calm, avoid throat inspection/tongue blade, prepare airway management.",
+            "Posterior fontanelle closes by 2–3 months; anterior fontanelle closes between 12–18 months.",
+            "Live vaccines (MMR, varicella, rotavirus) follow specific timing and immunosuppression precautions."
+          ]
+        }
+      ],
+      critical: [
+        {
+          title: "Shock Recognition & Sepsis Bundle",
+          points: [
+            "Early septic shock: warm flushed skin, tachycardia, tachypnea, rising lactate before severe hypotension.",
+            "Obtain blood cultures before antibiotics; start broad-spectrum IV antibiotics and crystalloid resuscitation promptly.",
+            "Chest tube drainage: continuous bubbling in water-seal chamber indicates an air leak; tidaling with respirations is normal."
+          ]
+        },
+        {
+          title: "Isolation Precautions & Gulf Licensing Tips",
+          points: [
+            "Airborne (TB, measles, varicella): negative-pressure room + N95/respirator.",
+            "Droplet (influenza, meningococcal): surgical mask within 1 meter.",
+            "Contact (MRSA, VRE, C. diff—soap & water for C. diff spores): gown + gloves."
+          ]
+        }
+      ]
+    };
+
+    const DEMO_30_SEEDS = [
+      { sp: "Medical-Surgical", q: "A nurse assesses a client 4 hours post-thyroidectomy with tingling around the mouth and fingertips. Which action should the nurse take first?", a: ["Assess Chvostek's & Trousseau's signs and prepare IV calcium gluconate", "Reassure client that tingling is expected after anesthesia", "Administer oral levothyroxine immediately", "Place in high-Fowler's with warm blankets"], c: 0, r: "Circumoral and digital paresthesia indicate hypocalcemia from possible parathyroid trauma." },
+      { sp: "Critical Care & Emergency", q: "A client presents with substernal chest pain and ST elevation in leads V1–V4. Which medication should be given first after verifying no contraindications?", a: ["Chewable aspirin 325 mg", "IV furosemide 40 mg", "Oral metoprolol 50 mg", "Sublingual nitroglycerin only"], c: 0, r: "Immediate chewable aspirin reduces platelet aggregation in acute anterior STEMI." },
+      { sp: "Pharmacology", q: "A client taking digoxin and furosemide reports nausea and yellow-tinged vision. Which lab value predisposes to digoxin toxicity?", a: ["Serum potassium 2.9 mEq/L", "Serum sodium 138 mEq/L", "Serum calcium 9.4 mg/dL", "Serum magnesium 2.1 mg/dL"], c: 0, r: "Hypokalemia (<3.5 mEq/L) increases myocardial digoxin binding." },
+      { sp: "Maternal & Newborn", q: "A laboring client on oxytocin has contractions every 90 seconds lasting 95 seconds with late decelerations. Priority nursing action?", a: ["Stop oxytocin and reposition to left lateral", "Increase oxytocin rate", "Perform vaginal exam immediately", "Wait 15 minutes and recheck"], c: 0, r: "Tachysystole with late decelerations signals uteroplacental insufficiency; stop oxytocin first." },
+      { sp: "Pediatrics", q: "A 4-year-old with high fever, drooling, and tripod posture has suspected epiglottitis. Which action is contraindicated?", a: ["Examining the posterior pharynx with a tongue depressor", "Keeping intubation equipment ready", "Providing calm caregiver comfort", "Monitoring oxygen saturation"], c: 0, r: "A tongue depressor can trigger sudden laryngospasm and airway obstruction in epiglottitis." }
     ];
 
-    // =========================================================================
-    // 1. AUTH & PERMISSION GUARD
-    // =========================================================================
-    async function ensureAuthReady() {
-      if (auth.currentUser) return auth.currentUser;
-
-      return new Promise((resolve, reject) => {
-        const unsub = auth.onAuthStateChanged(async (user) => {
-          unsub();
-          if (user) {
-            updateFirebaseBadge(true, `Authenticated (${user.isAnonymous ? "Guest/Admin Session" : user.email || user.uid.slice(0, 6)})`);
-            resolve(user);
-            return;
-          }
-          try {
-            const cred = await auth.signInAnonymously();
-            updateFirebaseBadge(true, "Firebase Live • Connected");
-            resolve(cred.user);
-          } catch (err) {
-            console.error("Anonymous Auth Failed:", err);
-            updateFirebaseBadge(false, `Auth Error: ${err.code || err.message}`);
-            reject(err);
-          }
-        });
-      });
+    function normalizeForDupCheck(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     }
 
-    function updateFirebaseBadge(ok, label) {
-      const pill = document.getElementById("firebaseStatusPill");
-      const text = document.getElementById("firebaseStatusText");
-      if (text) text.textContent = label;
-      if (pill) {
-        pill.className = ok
-          ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700/60"
-          : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-950 text-rose-300 border border-rose-700/60";
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // =========================================================================
-    // 2. TAB & VIEW NAVIGATION
-    // =========================================================================
-    function switchAdminSubtab(tabKey) {
-      const tabs = ["approvals", "inspector", "notifications", "import", "manage"];
-      tabs.forEach((key) => {
-        const btn = document.getElementById(`subtab-${key}`);
-        const panel = document.getElementById(`panel-${key}`);
-        if (btn) {
-          btn.className =
-            key === tabKey
-              ? "admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition"
-              : "admin-subtab px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 text-slate-200 hover:bg-slate-800 transition";
-        }
-        if (panel) {
-          panel.classList.toggle("hidden", key !== tabKey);
-        }
-      });
-    }
-
-    function switchView(viewName) {
-      if (viewName === "admin") {
-        switchAdminSubtab("inspector");
-      } else if (viewName === "progress") {
-        switchAdminSubtab("inspector");
-        inspectCandidateLive();
-      } else if (viewName === "study") {
-        switchAdminSubtab("notifications");
-      }
-    }
-
-    function onTrackChange(newTrack) {
-      currentTrack = newTrack;
-      const badge = document.getElementById("activeTrackBadge");
-      if (badge) badge.textContent = newTrack;
-      initRealtimeNotifications(currentTrack);
-    }
-
-    // =========================================================================
-    // 3. CANDIDATE VIEW INSPECTOR (PERMISSION FIX + LIVE DATA)
-    // =========================================================================
-    async function loadInspectorCandidates() {
-      const selectEl = document.getElementById("inspectorCandidateSelect");
-      const errEl = document.getElementById("inspectorError");
-      if (!selectEl) return;
-
-      try {
-        await ensureAuthReady();
-        const snap = await db.collection("users").get();
-
-        const candidates = [];
-        snap.forEach((doc) => {
-          candidates.push({ id: doc.id, ...doc.data() });
-        });
-
-        const listToUse = candidates.length > 0 ? candidates : FALLBACK_CANDIDATES;
-        window.__inspectorCache = Object.fromEntries(listToUse.map((c) => [c.id, c]));
-
-        selectEl.innerHTML = listToUse
-          .map((c) => {
-            const name = c.fullName || c.name || c.email || c.id;
-            const cat = c.category || c.role || "RN";
-            const track = c.examTrack || c.authority || "UAE - DHA";
-            return `<option value="${escapeHtml(c.id)}">${escapeHtml(name)} (${escapeHtml(cat)} - ${escapeHtml(track)})</option>`;
-          })
-          .join("");
-      } catch (err) {
-        console.error("Load Candidates Error:", err);
-        selectEl.innerHTML = FALLBACK_CANDIDATES.map(
-          (c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.fullName)} (${escapeHtml(c.category)} - ${escapeHtml(c.examTrack)})</option>`
-        ).join("");
-        window.__inspectorCache = Object.fromEntries(FALLBACK_CANDIDATES.map((c) => [c.id, c]));
-
-        if (errEl) {
-          errEl.classList.remove("hidden");
-          errEl.textContent =
-            err.code === "permission-denied"
-              ? "Missing or insufficient permissions while reading 'users'. Enable Anonymous Auth in Firebase and publish Firestore rules allowing authenticated read."
-              : `Warning (${err.code || "error"}): ${err.message}`;
-        }
-      }
-    }
-
-    async function inspectCandidateLive() {
-      const selectEl = document.getElementById("inspectorCandidateSelect");
-      const errEl = document.getElementById("inspectorError");
-      const resultEl = document.getElementById("inspectorResult");
-      const btn = document.getElementById("inspectLiveBtn");
-
-      const candidateId = selectEl ? selectEl.value : "";
-      if (!candidateId) return;
-
-      if (errEl) {
-        errEl.classList.add("hidden");
-        errEl.textContent = "";
-      }
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Inspecting...";
-      }
-
-      try {
-        await ensureAuthReady();
-
-        let userData = window.__inspectorCache?.[candidateId] || { id: candidateId, fullName: candidateId };
-        let progressData = null;
-        let attempts = [];
-
-        // 1. Read user document safely
-        try {
-          const userSnap = await db.collection("users").doc(candidateId).get();
-          if (userSnap.exists) {
-            userData = { id: userSnap.id, ...userSnap.data() };
-          }
-        } catch (uErr) {
-          if (uErr.code === "permission-denied") throw uErr;
-        }
-
-        // 2. Read candidateProgress/{candidateId} if present
-        try {
-          const progSnap = await db.collection("candidateProgress").doc(candidateId).get();
-          if (progSnap.exists) {
-            progressData = progSnap.data();
-            if (Array.isArray(progressData.attempts)) attempts = progressData.attempts;
-          }
-        } catch (pErr) {
-          if (pErr.code === "permission-denied") throw pErr;
-        }
-
-        // 3. Fallback: Read attempts collection filtered by userId or candidateId
-        if (attempts.length === 0) {
-          try {
-            const attSnap = await db
-              .collection("attempts")
-              .where("userId", "==", candidateId)
-              .limit(100)
-              .get();
-            attSnap.forEach((d) => attempts.push({ id: d.id, ...d.data() }));
-          } catch (aErr) {
-            if (aErr.code === "permission-denied") throw aErr;
-          }
-        }
-
-        // If using fallback demo candidate and Firestore had no records yet, show demo stats clearly
-        if (!progressData && attempts.length === 0 && userData.specialtyMastery) {
-          progressData = userData;
-        }
-
-        renderCandidateInspection(userData, progressData, attempts);
-      } catch (err) {
-        console.error("Inspect Live Failed:", err);
-        if (errEl) {
-          errEl.classList.remove("hidden");
-          errEl.textContent =
-            err.code === "permission-denied"
-              ? "Missing or insufficient permissions. Please ensure Firebase Anonymous/User Auth is signed in and Firestore Security Rules allow read/write for authenticated users."
-              : `Error (${err.code || "unknown"}): ${err.message}`;
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Inspect Live";
-        }
-      }
-    }
-
-    function renderCandidateInspection(user, progress, attempts) {
-      const resultEl = document.getElementById("inspectorResult");
-      if (!resultEl) return;
-
-      const totalAttempted =
-        progress?.totalAttempted ?? user?.attemptedCount ?? attempts.length ?? 0;
-      const correctCount =
-        progress?.correctCount ??
-        user?.correctCount ??
-        attempts.filter((a) => a.isCorrect === true).length ??
-        0;
-      const accuracy =
-        totalAttempted > 0 ? Math.round((correctCount / totalAttempted) * 100) : 0;
-
-      const masteryObj = { ...(progress?.specialtyMastery || {}) };
-      if (Object.keys(masteryObj).length === 0 && attempts.length > 0) {
-        attempts.forEach((a) => {
-          const spec = a.specialty || a.category || "General Nursing";
-          if (!masteryObj[spec]) masteryObj[spec] = { attempted: 0, correct: 0 };
-          masteryObj[spec].attempted += 1;
-          if (a.isCorrect) masteryObj[spec].correct += 1;
+    function buildDemo30Bank() {
+      const list = [];
+      for (let i = 0; i < 30; i++) {
+        const s = DEMO_30_SEEDS[i % DEMO_30_SEEDS.length];
+        list.push({
+          id: `DEMO30-${String(i + 1).padStart(2, "0")}`,
+          number: i + 1,
+          bank: "DEMO_30",
+          directory: "Free 30-Q Demo",
+          bankLabel: "Free 30-Q Demo",
+          specialty: s.sp,
+          stem: i < 5 ? s.q : `[Study Q${i + 1}] ${s.q}`,
+          options: [...s.a],
+          correct: s.c,
+          rationale: s.r
         });
       }
-
-      const masteryRows = Object.entries(masteryObj);
-
-      resultEl.innerHTML = `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-          <div>
-            Inspecting: <strong class="text-slate-900">${escapeHtml(user.fullName || user.name || user.id)}</strong>
-            • Track: <span class="font-semibold text-indigo-700">${escapeHtml(user.examTrack || user.authority || currentTrack)}</span>
-          </div>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
-            Live Firestore Sync
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-medium text-slate-500">Attempted Questions</div>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1">${totalAttempted}</div>
-          </div>
-          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-            <div class="text-xs font-medium text-emerald-700">Correct Answers</div>
-            <div class="text-2xl font-extrabold text-emerald-800 mt-1">${correctCount}</div>
-          </div>
-          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
-            <div class="text-xs font-medium text-indigo-700">Overall Accuracy</div>
-            <div class="text-2xl font-extrabold text-indigo-800 mt-1">${accuracy}%</div>
-          </div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Specialty Mastery</div>
-          ${
-            masteryRows.length
-              ? masteryRows
-                  .map(([spec, stats]) => {
-                    const att = stats.attempted || 0;
-                    const cor = stats.correct || 0;
-                    const pct = att > 0 ? Math.round((cor / att) * 100) : 0;
-                    return `
-                      <div class="mb-3.5 last:mb-0">
-                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                          <span>${escapeHtml(spec)}</span>
-                          <span>${cor}/${att} (${pct}%)</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                          <div class="h-full bg-indigo-600 rounded-full transition-all" style="width: ${pct}%"></div>
-                        </div>
-                      </div>
-                    `;
-                  })
-                  .join("")
-              : `<div class="text-xs text-slate-500">No specialty mastery attempts recorded yet for this candidate.</div>`
-          }
-        </div>
-      `;
+      return list;
     }
 
-    // =========================================================================
-    // 4. REAL-TIME NOTIFICATIONS (ADMIN SEND + LIVE LISTENER + TOAST + BELL)
-    // =========================================================================
-    async function handleAdminSendNotification(event) {
-      event.preventDefault();
-      const titleEl = document.getElementById("notifTitleInput");
-      const targetEl = document.getElementById("notifTargetExamInput");
-      const msgEl = document.getElementById("notifMessageInput");
-      const statusEl = document.getElementById("adminNotifStatus");
-      const btn = document.getElementById("sendNotifBtn");
+    const ROOT_BANK_SEEDS = [
+      {"id":"ROOT-001","number":1,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Pediatrics","stem":"A mother of nine children—three of them with congenital anomalies and one with Down syndrome—is a primary school graduate with low financial status. She is not using any method of family planning, so the primary health care nurse has referred her for counseling. Which of the following is a barrier facing the team responsible for providing health services to handicapped individuals?","options":["Sensory limitations","Rigid rules","Developmental disabilities","Deafness and hearing limitations"],"correct":1,"rationale":"Rigid rules can create barriers to timely, accessible care coordination."},
+      {"id":"ROOT-002","number":2,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Maternal & Newborn","stem":"A 65-year-old woman visited the gynecological outpatient clinic. Her history reveals that she had 3 pregnancies, one abortion at an early gestational age, and 2 normal deliveries. She smokes 20 cigarettes daily. Her complaint is that she wets herself when she coughs, which is embarrassing for her. Which of the following can be considered a risk factor for weakening pelvic floor muscles?","options":["Chronic coughing","Diabetes mellitus","Excessive sports","Sedentary lifestyle"],"correct":0,"rationale":"Chronic coughing increases intra-abdominal pressure and stresses pelvic floor support."},
+      {"id":"ROOT-003","number":3,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Maternal & Newborn","stem":"A 28-year-old pregnant woman at 9 weeks gestation presents to the clinic with vaginal bleeding. During assessment, the nurse finds the fundal height is 12 cm. Which of the following is the most likely diagnosis?","options":["Placenta previa","Abruptio placentae","Ectopic pregnancy","Hydatidiform mole"],"correct":3,"rationale":"Uterine size larger than expected for gestational age with early bleeding suggests hydatidiform mole."},
+      {"id":"ROOT-004","number":4,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Maternal & Newborn","stem":"When the nurse assesses the fundus of a multiparous mother who delivered 2 hours ago, she finds the following: Level: 2 cm above the umbilicus; Position: deviated to the right; Consistency: not well contracted. What is the next nursing action after massaging the fundus until it becomes firm?","options":["Assess vital signs","Increase IV fluids","Evacuate the bladder","Ask the mother to rest"],"correct":2,"rationale":"A full bladder displaces the uterus upward and to the right and impairs involution."},
+      {"id":"ROOT-005","number":5,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Medical-Surgical","stem":"A 75-year-old bedridden patient is hospitalized in the medical ward for treatment of a pressure ulcer in the sacral area. Her wound is infected with multiple organisms and is taking longer than normal to heal. She has crying spells and is talking about death. Which of the following nursing domains/diagnoses must be addressed?","options":["Health and wellness","Coping mechanism","Self-perception","Belief system"],"correct":1,"rationale":"Crying spells and expressions of hopelessness reflect impaired coping requiring supportive assessment."},
+      {"id":"ROOT-006","number":6,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Medical-Surgical","stem":"In a post-operative patient in the Surgical Unit, which finding is most indicative of a developing complication?","options":["Increasing alertness","Weak and rapid pulse","Negative Homans' sign","Minimal bowel sounds in four quadrants"],"correct":1,"rationale":"Tachycardia with a weak pulse can be an early sign of hypovolemia or hemorrhage."},
+      {"id":"ROOT-007","number":7,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Medical-Surgical","stem":"A 60-year-old male client has had a permanent pacemaker inserted and now complains of chest pain and dyspnea with rapid respirations. Vital signs: BP 100/70 mmHg, HR 96/min, RR 32/min. What is the immediate nursing intervention?","options":["Monitor and report findings of chest pain","Obtain a chest X-ray","Manage pain with medication","Administer oxygen as ordered"],"correct":3,"rationale":"Tachypnea and dyspnea require immediate oxygenation and respiratory evaluation."},
+      {"id":"ROOT-008","number":8,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Pharmacology","stem":"The physician prescribes 250 mg of a drug. The drug vial reads 500 mg/mL. How much of the drug should the nurse give?","options":["2 mL","1 mL","0.5 mL","0.25 mL"],"correct":2,"rationale":"(250 mg / 500 mg) × 1 mL = 0.5 mL."},
+      {"id":"ROOT-009","number":9,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Pharmacology","stem":"The doctor orders dextrose 5% in water, 1,000 mL over 8 hours using IV tubing delivering 15 drops/mL. What is the drip rate?","options":["15 gtt/min","21 gtt/min","32 gtt/min (approx. 31.25)","125 gtt/min"],"correct":2,"rationale":"(1,000 mL × 15 gtt/mL) / (8 hr × 60 min) = 15,000 / 480 = 31.25 gtt/min."},
+      {"id":"ROOT-010","number":10,"bank":"ROOT_BANK","directory":"Root Bank","bankLabel":"Root Bank","specialty":"Fundamentals & Ethics","stem":"A competent adult client refuses a vitamin B injection, but the nurse gives it because family insists. Legally, this represents:","options":["Proper care","Written request needed","Assault","Battery"],"correct":3,"rationale":"Non-consensual physical contact or injection against a competent client's refusal constitutes battery."}
+    ];
 
-      const title = titleEl.value.trim();
-      const message = msgEl.value.trim();
-      const targetExam = targetEl.value || "ALL";
-      if (!title || !message) return;
-
-      btn.disabled = true;
-      btn.textContent = "Publishing...";
-      if (statusEl) statusEl.textContent = "";
-
-      try {
-        const user = await ensureAuthReady();
-        await db.collection("notifications").add({
-          title,
-          message,
-          targetExam,
-          createdBy: user.uid,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        titleEl.value = "";
-        msgEl.value = "";
-        if (statusEl) {
-          statusEl.className = "mt-3 text-xs sm:text-sm font-medium text-emerald-700";
-          statusEl.textContent = `✓ Notification sent live to ${targetExam === "ALL" ? "all candidates" : targetExam}!`;
-        }
-      } catch (err) {
-        console.error("Send Notification Error:", err);
-        if (statusEl) {
-          statusEl.className = "mt-3 text-xs sm:text-sm font-medium text-rose-600";
-          statusEl.textContent =
-            err.code === "permission-denied"
-              ? "Missing or insufficient permissions to write to 'notifications'. Check Firestore Security Rules."
-              : `Error (${err.code || "error"}): ${err.message}`;
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Notification";
-      }
-    }
-
-    async function initRealtimeNotifications(activeTrack = "UAE - DHA") {
-      try {
-        await ensureAuthReady();
-        if (unsubscribeNotifications) unsubscribeNotifications();
-        isInitialNotifLoad = true;
-
-        unsubscribeNotifications = db
-          .collection("notifications")
-          .orderBy("createdAt", "desc")
-          .limit(25)
-          .onSnapshot(
-            (snapshot) => {
-              const allItems = [];
-              const filteredItems = [];
-
-              snapshot.forEach((doc) => {
-                const item = { id: doc.id, ...doc.data() };
-                allItems.push(item);
-                const matchesTrack =
-                  !item.targetExam || item.targetExam === "ALL" || item.targetExam === activeTrack;
-                if (matchesTrack) filteredItems.push(item);
-              });
-
-              renderBellNotifications(filteredItems);
-              renderAdminSentList(allItems);
-
-              if (!isInitialNotifLoad) {
-                snapshot.docChanges().forEach((change) => {
-                  if (change.type === "added") {
-                    const added = change.doc.data();
-                    const matchesTrack =
-                      !added.targetExam || added.targetExam === "ALL" || added.targetExam === activeTrack;
-                    if (matchesTrack) {
-                      showNotifToast(added.title, added.message);
-                    }
-                  }
-                });
-              }
-              isInitialNotifLoad = false;
-            },
-            (err) => {
-              console.error("Notifications Listener Error:", err);
-              const listEl = document.getElementById("notificationsList");
-              if (listEl) {
-                listEl.innerHTML = `<div class="text-xs text-rose-600 p-2">Permission / Listener error: ${escapeHtml(err.message)}</div>`;
-              }
-            }
-          );
-      } catch (err) {
-        console.error("Init Notifications Error:", err);
-      }
-    }
-
-    function formatNotifTime(ts) {
-      if (ts && typeof ts.toDate === "function") {
-        return ts.toDate().toLocaleString([], {
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-      }
-      return "Just now";
-    }
-
-    function renderBellNotifications(items) {
-      const badgeEl = document.getElementById("notificationsBadge");
-      const listEl = document.getElementById("notificationsList");
-
-      if (badgeEl) {
-        badgeEl.textContent = String(items.length);
-        badgeEl.classList.toggle("hidden", items.length === 0);
-      }
-
-      if (!listEl) return;
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">No notifications for ${escapeHtml(currentTrack)}.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items
-        .map(
-          (n) => `
-          <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-900">${escapeHtml(n.title || "Announcement")}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">${escapeHtml(n.targetExam || "ALL")}</span>
-            </div>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(n.message || "")}</p>
-            <div class="text-[10px] text-slate-400 mt-1.5">${escapeHtml(formatNotifTime(n.createdAt))}</div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function renderAdminSentList(items) {
-      const container = document.getElementById("adminSentNotificationsList");
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
       if (!container) return;
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="text-xs text-slate-400">No notifications sent yet.</div>`;
-        return;
-      }
-
-      container.innerHTML = items
-        .slice(0, 8)
-        .map(
-          (n) => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <div class="text-xs font-bold text-slate-900">${escapeHtml(n.title)} <span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(n.targetExam || "ALL")}</span></div>
-              <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(n.message)}</div>
-            </div>
-            <div class="text-[11px] text-slate-400 shrink-0">${escapeHtml(formatNotifTime(n.createdAt))}</div>
-          </div>
-        `
-        )
-        .join("");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-700 text-white border-emerald-500",
+        warn: "bg-amber-600 text-slate-950 border-amber-400",
+        error: "bg-rose-700 text-white border-rose-500"
+      };
+      const el = document.createElement("div");
+      el.className = `px-4 py-2.5 rounded-xl border text-xs font-bold shadow-lg fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
     }
 
-    function toggleNotifDrawer(forceOpen) {
-      const drawer = document.getElementById("notifDrawer");
+    function switchStudyTopic(topicKey) {
+      activeStudyTopic = topicKey;
+      ["medsurg", "pharma", "maternal", "critical"].forEach(k => {
+        const btn = document.getElementById(`sm-tab-${k}`);
+        if (btn) {
+          btn.className = k === topicKey
+            ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white"
+            : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderStudyMaterial();
+    }
+
+    function renderStudyMaterial() {
+      const box = document.getElementById("study-material-content");
+      if (!box) return;
+      const cards = STUDY_MATERIAL_NOTES[activeStudyTopic] || STUDY_MATERIAL_NOTES.medsurg;
+      box.innerHTML = cards.map(c => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-extrabold text-teal-900 text-sm">${c.title}</div>
+          <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+            ${c.points.map(pt => `<li>${pt}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function toggleHeaderNotifDrawer(forceOpen) {
+      const drawer = document.getElementById("header-notif-drawer");
       if (!drawer) return;
       if (typeof forceOpen === "boolean") {
         drawer.classList.toggle("hidden", !forceOpen);
@@ -824,37 +1033,1120 @@
       }
     }
 
-    function showNotifToast(title, body) {
-      const toast = document.getElementById("liveNotifToast");
-      if (!toast) return;
-      document.getElementById("toastNotifTitle").textContent = title || "Portal Notification";
-      document.getElementById("toastNotifBody").textContent = body || "";
-      toast.classList.remove("hidden");
-      setTimeout(hideNotifToast, 7000);
+    function startLiveNoticesListener() {
+      if (unsubscribeNotices) unsubscribeNotices();
+      try {
+        unsubscribeNotices = db.collection("admin_notifications")
+          .orderBy("createdAt", "desc")
+          .limit(15)
+          .onSnapshot((snap) => {
+            const listEl = document.getElementById("header-notif-list");
+            const badgeEl = document.getElementById("header-notif-badge");
+            const items = [];
+            snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+
+            if (badgeEl) {
+              badgeEl.textContent = String(items.length);
+              badgeEl.classList.toggle("hidden", items.length === 0);
+            }
+            if (listEl) {
+              listEl.innerHTML = items.length
+                ? items.map(n => `
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      ${n.title ? `<div class="font-bold text-slate-900">${n.title}</div>` : ""}
+                      <div class="text-slate-700 mt-0.5">${n.message || ""}</div>
+                    </div>
+                  `).join("")
+                : `<div class="text-slate-400 text-center py-4">No announcements yet.</div>`;
+            }
+          }, (err) => {
+            console.warn("Notice listener info:", err.message);
+          });
+      } catch (e) {
+        console.warn("Notice listener setup:", e.message);
+      }
     }
 
-    function hideNotifToast() {
-      const toast = document.getElementById("liveNotifToast");
-      if (toast) toast.classList.add("hidden");
+    function switchAuthTab(tab) {
+      const isSignIn = tab === "signin";
+      document.getElementById("form-signin").classList.toggle("hidden", !isSignIn);
+      document.getElementById("form-signup").classList.toggle("hidden", isSignIn);
+      document.getElementById("tab-signin").className = `pb-3 px-4 text-sm font-semibold border-b-2 transition ${isSignIn ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500"}`;
+      document.getElementById("tab-signup").className = `pb-3 px-4 text-sm font-semibold border-b-2 transition ${!isSignIn ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500"}`;
     }
 
-    // Close notification dropdown when clicking outside
+    function openHelpCenterModal() { document.getElementById("help-center-modal").classList.remove("hidden"); }
+    function closeHelpCenterModal() { document.getElementById("help-center-modal").classList.add("hidden"); }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const pass = document.getElementById("signin-password").value;
+      try {
+        await auth.signInWithEmailAndPassword(email, pass);
+        showToast("Signed in successfully", "success");
+      } catch (err) {
+        showToast(err.message || "Sign in failed", "error");
+      }
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value.trim();
+      const category = document.getElementById("signup-category").value;
+      const authority = document.getElementById("signup-authority").value;
+      const phone = document.getElementById("signup-phone").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const pass = document.getElementById("signup-password").value;
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        const isAdmin = ADMIN_EMAILS.includes(email.toLowerCase());
+        await db.collection("users").doc(cred.user.uid).set({
+          name,
+          email: email.toLowerCase(),
+          category,
+          authority,
+          phone,
+          role: isAdmin ? "admin" : "candidate",
+          approved: isAdmin ? true : false,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast("Account created. Awaiting admin approval.", "success");
+      } catch (err) {
+        showToast(err.message || "Registration failed", "error");
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = document.getElementById("signin-email").value.trim();
+      if (!email) {
+        showToast("Enter your email address first.", "warn");
+        return;
+      }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        showToast("Password reset email sent.", "success");
+      } catch (err) {
+        showToast(err.message || "Could not send reset email", "error");
+      }
+    }
+
+    function requestFastApprovalFromSignUp() {
+      const name = document.getElementById("signup-name").value.trim() || "Candidate";
+      const email = document.getElementById("signup-email").value.trim() || "N/A";
+      const authSel = document.getElementById("signup-authority").value || "UAE - DHA";
+      const url = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(`Hello Admin, please approve my Nurses Abroad account: ${name} (${email}) - ${authSel}`)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    async function handleSignOut() {
+      clearInterval(mockTimerInterval);
+      isGuestDemoMode = false;
+      await auth.signOut();
+      showAuthView();
+    }
+
+    function showAuthView() {
+      document.getElementById("auth-view").classList.remove("hidden");
+      document.getElementById("pending-view").classList.add("hidden");
+      document.getElementById("app-shell").classList.add("hidden");
+    }
+
+    function showPendingView(email) {
+      document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("pending-view").classList.remove("hidden");
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("pending-email").textContent = email || "";
+    }
+
+    async function checkApprovalStatus() {
+      if (!currentUser) return;
+      await evaluateUserAccess(currentUser);
+    }
+
+    function openGuestDemoPortal(startIn = "study") {
+      isGuestDemoMode = true;
+      currentUserProfile = { name: "Demo Candidate", category: "RN", authority: "UAE - DHA", role: "guest" };
+      document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("pending-view").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("guest-mode-pill").classList.remove("hidden");
+      document.getElementById("guest-demo-banner").classList.remove("hidden");
+      document.getElementById("btn-header-signout").classList.add("hidden");
+      document.getElementById("btn-header-guest-login").classList.remove("hidden");
+      document.getElementById("header-user-name").textContent = "Demo Candidate";
+      document.getElementById("header-user-role").textContent = "30-Q Demo";
+      document.getElementById("nav-admin-btn").classList.add("hidden");
+
+      renderStudyMaterial();
+      allQuestions = buildDemo30Bank();
+      syncBankSelectorOptions();
+      document.getElementById("bank-selector").value = "DEMO_30";
+      switchMainView("study");
+      if (startIn === "exam") {
+        startMockTest();
+      } else {
+        setStudyMode("study");
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function exitGuestDemoToAuth(tab = "signin") {
+      isGuestDemoMode = false;
+      clearInterval(mockTimerInterval);
+      switchAuthTab(tab);
+      showAuthView();
+    }
+
+    async function evaluateUserAccess(user) {
+      const emailLower = (user.email || "").toLowerCase();
+      const docRef = db.collection("users").doc(user.uid);
+      const snap = await docRef.get();
+      let profile = snap.exists ? snap.data() : null;
+
+      if (!profile) {
+        const isAdmin = ADMIN_EMAILS.includes(emailLower);
+        profile = {
+          name: user.displayName || emailLower.split("@")[0],
+          email: emailLower,
+          category: "RN",
+          authority: "UAE - DHA",
+          role: isAdmin ? "admin" : "candidate",
+          approved: isAdmin ? true : false
+        };
+        await docRef.set(profile);
+      }
+
+      if (ADMIN_EMAILS.includes(emailLower) && profile.role !== "admin") {
+        profile.role = "admin";
+        profile.approved = true;
+        await docRef.set({ role: "admin", approved: true }, { merge: true });
+      }
+
+      if (!profile.approved && profile.role !== "admin") {
+        showPendingView(user.email);
+        return;
+      }
+
+      isGuestDemoMode = false;
+      currentUserProfile = profile;
+      document.getElementById("auth-view").classList.add("hidden");
+      document.getElementById("pending-view").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("guest-mode-pill").classList.add("hidden");
+      document.getElementById("guest-demo-banner").classList.add("hidden");
+      document.getElementById("btn-header-signout").classList.remove("hidden");
+      document.getElementById("btn-header-guest-login").classList.add("hidden");
+      document.getElementById("header-user-name").textContent = profile.name || "Candidate";
+      document.getElementById("header-user-role").textContent = `${profile.category || "RN"} • ${profile.authority || "UAE - DHA"}`;
+      document.getElementById("user-badge-authority").textContent = profile.authority || "UAE - DHA";
+      document.getElementById("user-badge-authority").classList.remove("hidden");
+
+      const isAdmin = profile.role === "admin";
+      document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
+
+      renderStudyMaterial();
+      startLiveNoticesListener();
+      await loadUserProgress(user.uid);
+      await loadAllQuestions();
+      setStudyMode("study");
+      if (isAdmin) {
+        loadAdminUsers();
+        loadAdminNotifications();
+        renderAdminDirectoryManager();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function loadUserProgress(uid) {
+      try {
+        const snap = await db.collection("user_progress").doc(uid).get();
+        if (snap.exists) {
+          const data = snap.data();
+          userProgress = {
+            attempted: data.attempted || {},
+            bookmarked: data.bookmarked || {}
+          };
+        } else {
+          userProgress = { attempted: {}, bookmarked: {} };
+        }
+      } catch (e) {
+        userProgress = { attempted: {}, bookmarked: {} };
+      }
+    }
+
+    async function persistUserProgress() {
+      if (!currentUser || isGuestDemoMode) return;
+      try {
+        await db.collection("user_progress").doc(currentUser.uid).set(userProgress, { merge: true });
+      } catch (e) {
+        console.warn("Progress save skipped:", e.message);
+      }
+    }
+
+    async function loadAllQuestions() {
+      const seen = new Set();
+      const combined = [];
+
+      const pushUnique = (item) => {
+        const key = normalizeForDupCheck(item.stem);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        combined.push(item);
+      };
+
+      ROOT_BANK_SEEDS.forEach(pushUnique);
+
+      if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS)) {
+        window.ALPHA1T4_BANK_QUESTIONS.forEach((item, idx) => {
+          pushUnique({
+            ...item,
+            id: item.id || `A1T4-${String(idx + 1).padStart(4, "0")}`,
+            bank: "ALPHA_1T4",
+            directory: "Alpha1t4 Core Bank",
+            bankLabel: "Alpha1t4 Core Bank"
+          });
+        });
+      }
+
+      buildDemo30Bank().forEach(pushUnique);
+
+      try {
+        const snap = await db.collection("questions").get();
+        snap.forEach(doc => {
+          const d = doc.data();
+          pushUnique({
+            id: doc.id,
+            bank: d.bank || "CUSTOM",
+            directory: d.directory || "Custom Bank",
+            bankLabel: d.bankLabel || "Custom Bank",
+            ...d
+          });
+        });
+      } catch (e) {
+        console.warn("Firestore questions fallback:", e.message);
+      }
+
+      allQuestions = combined;
+      syncBankSelectorOptions();
+      applyFilters();
+    }
+
+    function syncBankSelectorOptions() {
+      const sel = document.getElementById("bank-selector");
+      if (!sel) return;
+      const totalAll = allQuestions.length;
+      const rootCount = allQuestions.filter(q => q.bank === "ROOT_BANK").length;
+      const alphaCount = allQuestions.filter(q => q.bank === "ALPHA_1T4").length;
+      const demoCount = allQuestions.filter(q => q.bank === "DEMO_30").length;
+      const customCount = allQuestions.filter(q => q.bank === "CUSTOM").length;
+
+      sel.innerHTML = `
+        <option value="ALL">All Question Banks (${totalAll.toLocaleString()} MCQs)</option>
+        <option value="ROOT_BANK">Root Bank (${rootCount})</option>
+        <option value="ALPHA_1T4">Alpha1t4 Core Bank (${alphaCount})</option>
+        <option value="DEMO_30">Free Demo Bank (${demoCount} Core MCQs)</option>
+        <option value="CUSTOM">Admin Added / Imported Bank (${customCount})</option>
+      `;
+    }
+
+    function handleBankChange() {
+      const bankVal = document.getElementById("bank-selector").value;
+      if (bankVal === "DEMO_30" && isGuestDemoMode) {
+        allQuestions = buildDemo30Bank();
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const bankVal = document.getElementById("bank-selector").value;
+      const specVal = document.getElementById("specialty-filter").value;
+      const searchVal = (document.getElementById("search-input").value || "").trim().toLowerCase();
+
+      filteredQuestions = allQuestions.filter(q => {
+        if (bankVal !== "ALL" && q.bank !== bankVal) return false;
+        if (specVal !== "ALL" && q.specialty !== specVal) return false;
+        if (searchVal) {
+          const hay = `${q.id || ""} ${q.stem || ""} ${(q.options || []).join(" ")} ${q.specialty || ""}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      if (currentMode === "wrong") {
+        filteredQuestions = filteredQuestions.filter(q => userProgress.attempted[q.id] && !userProgress.attempted[q.id].isCorrect);
+      } else if (currentMode === "bookmarked") {
+        filteredQuestions = filteredQuestions.filter(q => !!userProgress.bookmarked[q.id]);
+      }
+
+      currentPage = 1;
+      updateStats();
+      renderQuestions();
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length;
+      const attemptedIds = Object.keys(userProgress.attempted || {});
+      const attemptedInBank = filteredQuestions.filter(q => !!userProgress.attempted[q.id]);
+      const correctInBank = attemptedInBank.filter(q => !!userProgress.attempted[q.id].isCorrect).length;
+      const wrongCount = attemptedIds.filter(id => userProgress.attempted[id] && !userProgress.attempted[id].isCorrect).length;
+      const bookmarkedCount = Object.values(userProgress.bookmarked || {}).filter(Boolean).length;
+
+      const completion = total > 0 ? Math.round((attemptedInBank.length / total) * 100) : 0;
+      const accuracy = attemptedInBank.length > 0 ? Math.round((correctInBank / attemptedInBank.length) * 100) : 0;
+
+      document.getElementById("stat-total-q").textContent = total.toLocaleString();
+      document.getElementById("stat-attempted").textContent = attemptedInBank.length.toLocaleString();
+      document.getElementById("stat-completion").textContent = `${completion}% Completed`;
+      document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("stat-correct-count").textContent = `${correctInBank} Correct Answers`;
+      document.getElementById("stat-wrong").textContent = wrongCount;
+      document.getElementById("stat-bookmarked").textContent = bookmarkedCount;
+    }
+
+    function setStudyMode(mode) {
+      clearInterval(mockTimerInterval);
+      currentMode = mode;
+      document.getElementById("mock-banner").classList.add("hidden");
+      document.getElementById("mock-result-card").classList.add("hidden");
+      document.getElementById("pagination-top").classList.remove("hidden");
+      document.getElementById("pagination-bottom").classList.remove("hidden");
+      applyFilters();
+    }
+
+    function startCustomMode(mode) {
+      currentMode = mode;
+      document.getElementById("mock-banner").classList.add("hidden");
+      document.getElementById("mock-result-card").classList.add("hidden");
+      document.getElementById("pagination-top").classList.remove("hidden");
+      document.getElementById("pagination-bottom").classList.remove("hidden");
+      applyFilters();
+      showToast(mode === "wrong" ? "Showing wrong answers to practice" : "Showing bookmarked questions", "info");
+    }
+
+    function startMockTest() {
+      const pool = filteredQuestions.length ? filteredQuestions : allQuestions;
+      if (!pool.length) {
+        showToast("No questions available for exam.", "warn");
+        return;
+      }
+      const requestedLen = isGuestDemoMode ? 30 : parseInt(document.getElementById("exam-length-select").value || "30", 10);
+      const count = Math.min(requestedLen, pool.length);
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      mockQuestions = shuffled.slice(0, count).map(q => ({
+        ...q,
+        examSelectedOption: null
+      }));
+      mockCurrentIndex = 0;
+      mockBookmarks = {};
+      mockSecondsRemaining = count === 150 ? 180 * 60 : 45 * 60;
+      currentMode = "mock";
+
+      document.getElementById("mock-result-card").classList.add("hidden");
+      document.getElementById("mock-banner").classList.remove("hidden");
+      document.getElementById("pagination-top").classList.add("hidden");
+      document.getElementById("pagination-bottom").classList.add("hidden");
+      document.getElementById("mock-exam-title").textContent = `Prometric Licensing Exam (${count} Questions • 1 Per Screen)`;
+
+      clearInterval(mockTimerInterval);
+      updateMockTimerDisplay();
+      mockTimerInterval = setInterval(() => {
+        mockSecondsRemaining--;
+        updateMockTimerDisplay();
+        if (mockSecondsRemaining <= 0) {
+          clearInterval(mockTimerInterval);
+          submitMockExam();
+        }
+      }, 1000);
+
+      renderMockQuestion();
+    }
+
+    function updateMockTimerDisplay() {
+      const hrs = Math.floor(mockSecondsRemaining / 3600);
+      const mins = Math.floor((mockSecondsRemaining % 3600) / 60);
+      const secs = mockSecondsRemaining % 60;
+      document.getElementById("mock-timer").textContent =
+        `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function renderMockQuestion() {
+      const q = mockQuestions[mockCurrentIndex];
+      if (!q) return;
+      const answeredCount = mockQuestions.filter(x => x.examSelectedOption !== null).length;
+      const bmCount = Object.values(mockBookmarks).filter(Boolean).length;
+      document.getElementById("exam-progress-summary").textContent =
+        `Question ${mockCurrentIndex + 1} of ${mockQuestions.length} • Answered: ${answeredCount} • Bookmarked: ${bmCount}`;
+
+      const palette = document.getElementById("exam-palette-grid");
+      palette.innerHTML = mockQuestions.map((item, idx) => {
+        const isCurrent = idx === mockCurrentIndex;
+        const isAns = item.examSelectedOption !== null;
+        const isBm = !!mockBookmarks[item.id];
+        let cls = "bg-indigo-800 text-indigo-200 border-indigo-700";
+        if (isBm) cls = "bg-amber-400 text-slate-950 border-amber-300";
+        else if (isAns) cls = "bg-emerald-400 text-slate-950 border-emerald-300";
+        if (isCurrent) cls += " ring-2 ring-white";
+        return `<button type="button" onclick="jumpMockQuestion(${idx})" class="w-7 h-7 rounded text-[11px] font-extrabold border ${cls}">${idx + 1}</button>`;
+      }).join("");
+
+      const letters = ["A", "B", "C", "D"];
+      const isMarked = !!mockBookmarks[q.id];
+      const container = document.getElementById("questions-container");
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-900 text-white text-xs font-extrabold">Q${mockCurrentIndex + 1} / ${mockQuestions.length}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">${q.specialty || "Clinical"}</span>
+            </div>
+            <button type="button" onclick="toggleMockBookmark('${q.id}')" class="px-3 py-1.5 rounded-lg border text-xs font-bold ${isMarked ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-slate-50 border-slate-200 text-slate-600"}">
+              ${isMarked ? "★ Bookmarked" : "☆ Bookmark"}
+            </button>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed allow-copy">${q.stem}</p>
+          <div class="space-y-2.5">
+            ${(q.options || []).map((opt, idx) => {
+              const selected = q.examSelectedOption === idx;
+              return `
+                <button type="button" onclick="selectMockAnswer(${idx})" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${selected ? "bg-indigo-50 border-indigo-600 ring-1 ring-indigo-600" : "bg-white border-slate-200 hover:border-indigo-300"}">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700"}">${letters[idx] || idx + 1}</span>
+                  <span class="text-xs sm:text-sm text-slate-800">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button type="button" onclick="jumpMockQuestion(${Math.max(0, mockCurrentIndex - 1)})" ${mockCurrentIndex === 0 ? "disabled" : ""} class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-bold disabled:opacity-40">&larr; Previous</button>
+            ${mockCurrentIndex < mockQuestions.length - 1
+              ? `<button type="button" onclick="jumpMockQuestion(${mockCurrentIndex + 1})" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Next Question &rarr;</button>`
+              : `<button type="button" onclick="submitMockExam()" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Finish &amp; Submit Exam</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpMockQuestion(idx) {
+      mockCurrentIndex = idx;
+      renderMockQuestion();
+    }
+
+    function selectMockAnswer(optIdx) {
+      mockQuestions[mockCurrentIndex].examSelectedOption = optIdx;
+      renderMockQuestion();
+    }
+
+    function toggleMockBookmark(qid) {
+      mockBookmarks[qid] = !mockBookmarks[qid];
+      renderMockQuestion();
+    }
+
+    function submitMockExam() {
+      clearInterval(mockTimerInterval);
+      let correct = 0;
+      const reviewItems = [];
+
+      mockQuestions.forEach((q, i) => {
+        const isCorrect = q.examSelectedOption === q.correct;
+        if (isCorrect) correct++;
+        if (q.examSelectedOption !== null) {
+          userProgress.attempted[q.id] = {
+            selectedOption: q.examSelectedOption,
+            isCorrect,
+            timestamp: Date.now()
+          };
+        }
+        reviewItems.push({ index: i + 1, q, isCorrect });
+      });
+
+      persistUserProgress();
+      updateStats();
+
+      const total = mockQuestions.length || 1;
+      const pct = Math.round((correct / total) * 100);
+      const passed = pct >= 70;
+
+      document.getElementById("mock-banner").classList.add("hidden");
+      document.getElementById("questions-container").innerHTML = "";
+      const card = document.getElementById("mock-result-card");
+      card.classList.remove("hidden");
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${passed ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${passed ? "PASSED (≥70%)" : "NEEDS MORE PRACTICE (<70%)"}</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-1">Exam Score: ${pct}% (${correct} / ${total} Correct)</h3>
+          </div>
+          <button type="button" onclick="setStudyMode('study')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Return to Study Material</button>
+        </div>
+        <div class="space-y-3 max-h-96 overflow-y-auto text-xs">
+          ${reviewItems.map(item => `
+            <div class="p-3 rounded-xl border ${item.isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-rose-50/50 border-rose-200"}">
+              <div class="font-bold text-slate-900">Q${item.index}: ${item.q.stem}</div>
+              <div class="mt-1 text-slate-700"><strong>Correct Answer:</strong> ${(item.q.options || [])[item.q.correct] || ""}</div>
+              <div class="mt-1 text-slate-600"><strong>Rationale:</strong> ${item.q.rationale || ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderQuestions() {
+      if (currentMode === "mock") {
+        renderMockQuestion();
+        return;
+      }
+
+      const container = document.getElementById("questions-container");
+      const total = filteredQuestions.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, total);
+      const pageItems = filteredQuestions.slice(startIdx, endIdx);
+
+      document.getElementById("page-info-text").textContent =
+        total === 0 ? "Showing 0 questions" : `Showing ${startIdx + 1}–${endIdx} of ${total.toLocaleString()} questions`;
+      document.getElementById("page-info-text-bottom").textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById("btn-prev-top").disabled = currentPage <= 1;
+      document.getElementById("btn-prev-bottom").disabled = currentPage <= 1;
+      document.getElementById("btn-next-top").disabled = currentPage >= totalPages;
+      document.getElementById("btn-next-bottom").disabled = currentPage >= totalPages;
+
+      const jumpSel = document.getElementById("page-jump-select");
+      jumpSel.innerHTML = Array.from({ length: totalPages }, (_, i) =>
+        `<option value="${i + 1}" ${i + 1 === currentPage ? "selected" : ""}>Page ${i + 1}</option>`
+      ).join("");
+
+      if (!pageItems.length) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No questions match the selected filters.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const shuffleOpts = document.getElementById("shuffle-options-toggle").checked;
+
+      container.innerHTML = pageItems.map((q, idx) => {
+        const prevAttempt = userProgress.attempted[q.id];
+        const isBookmarked = !!userProgress.bookmarked[q.id];
+        const indexedOpts = (q.options || []).map((text, origIdx) => ({ text, origIdx }));
+        const displayOpts = shuffleOpts ? [...indexedOpts].sort((a, b) => {
+          const hA = ((q.id || "").charCodeAt(0) + a.origIdx * 7) % 11;
+          const hB = ((q.id || "").charCodeAt(0) + b.origIdx * 7) % 11;
+          return hA - hB;
+        }) : indexedOpts;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-extrabold">#${startIdx + idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">${q.specialty || "Clinical"}</span>
+                <span class="text-[11px] text-slate-400 font-mono">${q.id}</span>
+              </div>
+              <button type="button" onclick="toggleBookmark('${q.id}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${isBookmarked ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-slate-50 border-slate-200 text-slate-600"}">
+                ${isBookmarked ? "★ Saved" : "☆ Bookmark"}
+              </button>
+            </div>
+
+            <p class="text-sm font-semibold text-slate-900 leading-relaxed allow-copy">${q.stem}</p>
+
+            <div class="space-y-2">
+              ${displayOpts.map((optObj, dIdx) => {
+                let btnCls = "bg-white border-slate-200 hover:border-teal-400 text-slate-800";
+                let badgeCls = "bg-slate-100 text-slate-700";
+                if (prevAttempt) {
+                  if (optObj.origIdx === q.correct) {
+                    btnCls = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+                    badgeCls = "bg-emerald-600 text-white";
+                  } else if (optObj.origIdx === prevAttempt.selectedOption && !prevAttempt.isCorrect) {
+                    btnCls = "bg-rose-50 border-rose-400 text-rose-950";
+                    badgeCls = "bg-rose-600 text-white";
+                  }
+                }
+                return `
+                  <button type="button" onclick="handleStudyAnswer('${q.id}', ${optObj.origIdx})" class="w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${btnCls}">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${letters[dIdx] || dIdx + 1}</span>
+                    <span class="text-xs sm:text-sm">${optObj.text}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${prevAttempt ? `
+              <div class="p-3.5 rounded-xl bg-teal-50/80 border border-teal-200 text-xs text-slate-800 space-y-1">
+                <div class="font-extrabold text-teal-900">${prevAttempt.isCorrect ? "✓ Correct Answer" : "✗ Incorrect — Review Rationale"}</div>
+                <p class="leading-relaxed">${q.rationale || "Clinical rationale not provided."}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleStudyAnswer(qid, chosenOrigIdx) {
+      const q = allQuestions.find(item => item.id === qid);
+      if (!q) return;
+      const isCorrect = chosenOrigIdx === q.correct;
+      userProgress.attempted[qid] = {
+        selectedOption: chosenOrigIdx,
+        isCorrect,
+        timestamp: Date.now()
+      };
+      persistUserProgress();
+      updateStats();
+      renderQuestions();
+    }
+
+    function toggleBookmark(qid) {
+      userProgress.bookmarked[qid] = !userProgress.bookmarked[qid];
+      persistUserProgress();
+      updateStats();
+      renderQuestions();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToPage(pageNum) {
+      currentPage = parseInt(pageNum, 10) || 1;
+      renderQuestions();
+    }
+
+    function switchMainView(view) {
+      const isStudy = view === "study";
+      const isProgress = view === "progress";
+      const isAdmin = view === "admin";
+
+      document.getElementById("user-interface").classList.toggle("hidden", !isStudy);
+      document.getElementById("progress-review-panel").classList.toggle("hidden", !isProgress);
+      document.getElementById("admin-interface").classList.toggle("hidden", !isAdmin);
+
+      document.getElementById("nav-study-btn").classList.toggle("nav-active", isStudy);
+      document.getElementById("nav-progress-btn").classList.toggle("nav-active", isProgress);
+      document.getElementById("nav-admin-btn").classList.toggle("nav-active", isAdmin);
+
+      if (isProgress) renderProgressReview();
+      if (isAdmin) {
+        renderAdminDirectoryManager();
+        renderAdminQuestionManager();
+      }
+    }
+
+    function renderProgressReview() {
+      const attemptedEntries = Object.entries(userProgress.attempted || {});
+      const totalAttempted = attemptedEntries.length;
+      const totalCorrect = attemptedEntries.filter(([, v]) => v && v.isCorrect).length;
+      const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+      const wrongCount = totalAttempted - totalCorrect;
+      const bmCount = Object.values(userProgress.bookmarked || {}).filter(Boolean).length;
+
+      document.getElementById("pr-readiness-score").textContent = `${accuracy}%`;
+      document.getElementById("pr-readiness-note").textContent = `${totalCorrect} correct out of ${totalAttempted} attempted questions.`;
+      document.getElementById("pr-drill-counts").textContent = `${wrongCount} Wrong • ${bmCount} Bookmarked`;
+
+      const specs = ["Medical-Surgical", "Maternal & Newborn", "Pediatrics", "Pharmacology", "Fundamentals & Ethics", "Critical Care & Emergency"];
+      document.getElementById("pr-specialty-list").innerHTML = specs.map(sp => {
+        const spQs = allQuestions.filter(q => q.specialty === sp);
+        const done = spQs.filter(q => !!userProgress.attempted[q.id]).length;
+        return `<div class="flex justify-between"><span>${sp}</span><span class="font-bold text-teal-700">${done}/${spQs.length}</span></div>`;
+      }).join("");
+
+      const listEl = document.getElementById("pr-attempted-list");
+      document.getElementById("pr-review-count").textContent = `${totalAttempted} Reviewed`;
+      if (!totalAttempted) {
+        listEl.innerHTML = `<p class="text-slate-400 italic py-4 text-center">No attempted questions yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = attemptedEntries.slice(-30).reverse().map(([qid, rec]) => {
+        const q = allQuestions.find(item => item.id === qid);
+        if (!q) return "";
+        return `
+          <div class="p-3 rounded-xl border ${rec.isCorrect ? "bg-emerald-50/40 border-emerald-200" : "bg-rose-50/40 border-rose-200"}">
+            <div class="font-bold text-slate-900">${q.stem}</div>
+            <div class="text-slate-700 mt-1"><strong>Correct:</strong> ${(q.options || [])[q.correct] || ""}</div>
+            <div class="text-slate-600 mt-0.5">${q.rationale || ""}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function calcNursingDosage() {
+      const d = parseFloat(document.getElementById("calc-desired").value);
+      const h = parseFloat(document.getElementById("calc-have").value);
+      const v = parseFloat(document.getElementById("calc-veh").value) || 1;
+      const out = document.getElementById("res-dosage");
+      if (!d || !h || h <= 0) {
+        out.textContent = "Dose to Administer: --";
+        return;
+      }
+      const res = (d / h) * v;
+      out.textContent = `Dose to Administer: ${Number(res.toFixed(2))} mL/units`;
+    }
+
+    function calcIvRate() {
+      const vol = parseFloat(document.getElementById("calc-iv-vol").value);
+      const mins = parseFloat(document.getElementById("calc-iv-min").value);
+      const df = parseFloat(document.getElementById("calc-iv-df").value) || 20;
+      const out = document.getElementById("res-iv");
+      if (!vol || !mins || mins <= 0) {
+        out.textContent = "Pump: -- mL/hr | Drip: -- gtt/min";
+        return;
+      }
+      const mlHr = (vol / mins) * 60;
+      const gttMin = (vol * df) / mins;
+      out.textContent = `Pump: ${Math.round(mlHr)} mL/hr | Drip: ${Math.round(gttMin)} gtt/min`;
+    }
+
+    function calcWeightDose() {
+      const wt = parseFloat(document.getElementById("calc-wt").value);
+      const mgkg = parseFloat(document.getElementById("calc-mgkg").value);
+      const div = parseFloat(document.getElementById("calc-div").value) || 1;
+      const out = document.getElementById("res-wt");
+      if (!wt || !mgkg) {
+        out.textContent = "Total: -- mg/day | Per Dose: -- mg";
+        return;
+      }
+      const totalMg = wt * mgkg;
+      const perDose = totalMg / div;
+      out.textContent = `Total: ${Number(totalMg.toFixed(2))} mg | Per Dose: ${Number(perDose.toFixed(2))} mg`;
+    }
+
+    function switchAdminTab(tab) {
+      ["users", "candidate_view", "notifications", "import", "editor"].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`admin-tab-${t}`).className = t === tab
+          ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white"
+          : "px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      if (tab === "editor") {
+        renderAdminDirectoryManager();
+        renderAdminQuestionManager();
+      }
+      if (tab === "users" || tab === "candidate_view") loadAdminUsers();
+      if (tab === "notifications") loadAdminNotifications();
+    }
+
+    async function loadAdminUsers() {
+      const tbody = document.getElementById("admin-users-tbody");
+      const inspectSel = document.getElementById("admin-inspect-user-select");
+      try {
+        const snap = await db.collection("users").get();
+        cachedUsers = [];
+        const rows = [];
+        snap.forEach(doc => {
+          const u = { uid: doc.id, ...doc.data() };
+          cachedUsers.push(u);
+          rows.push(`
+            <tr>
+              <td class="py-3 px-4">
+                <div class="font-bold text-slate-900">${u.name || "Candidate"}</div>
+                <div class="text-xs text-slate-500">${u.email || ""}</div>
+              </td>
+              <td class="py-3 px-4 text-xs">${u.category || "RN"} • ${u.authority || "UAE - DHA"}</td>
+              <td class="py-3 px-4 text-xs">${u.phone || "—"}</td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.approved ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                  ${u.approved ? "Approved" : "Pending"}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right space-x-1">
+                ${!u.approved
+                  ? `<button type="button" onclick="setUserApproval('${doc.id}', true)" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Approve</button>`
+                  : `<button type="button" onclick="setUserApproval('${doc.id}', false)" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg">Revoke</button>`}
+              </td>
+            </tr>
+          `);
+        });
+        tbody.innerHTML = rows.length ? rows.join("") : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No users found.</td></tr>`;
+        if (inspectSel) {
+          inspectSel.innerHTML = `<option value="">Select a registered candidate...</option>` +
+            cachedUsers.map(u => `<option value="${u.uid}">${u.name || u.email} (${u.category || "RN"} - ${u.authority || "DHA"})</option>`).join("");
+        }
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-600 text-xs">${e.message}</td></tr>`;
+      }
+    }
+
+    async function inspectSelectedCandidate() {
+      const uid = document.getElementById("admin-inspect-user-select").value;
+      const box = document.getElementById("admin-candidate-view-content");
+      if (!uid) {
+        box.innerHTML = "Select a candidate above to inspect their study statistics.";
+        return;
+      }
+      const userObj = cachedUsers.find(u => u.uid === uid) || {};
+      try {
+        const progSnap = await db.collection("user_progress").doc(uid).get();
+        const prog = progSnap.exists ? progSnap.data() : { attempted: {}, bookmarked: {} };
+        const att = Object.values(prog.attempted || {});
+        const corr = att.filter(x => x.isCorrect).length;
+        const acc = att.length ? Math.round((corr / att.length) * 100) : 0;
+        const bm = Object.values(prog.bookmarked || {}).filter(Boolean).length;
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-bold text-slate-900 text-sm">${userObj.name || "Candidate"} (${userObj.email || ""})</div>
+            <div><strong>Category &amp; Authority:</strong> ${userObj.category || "RN"} • ${userObj.authority || "UAE - DHA"}</div>
+            <div><strong>Questions Attempted:</strong> ${att.length} | <strong>Correct:</strong> ${corr} | <strong>Accuracy:</strong> ${acc}% | <strong>Bookmarked:</strong> ${bm}</div>
+          </div>
+        `;
+      } catch (e) {
+        box.innerHTML = `<p class="text-rose-600">${e.message}</p>`;
+      }
+    }
+
+    async function loadAdminNotifications() {
+      const feed = document.getElementById("admin-notifications-feed");
+      try {
+        const snap = await db.collection("admin_notifications").orderBy("createdAt", "desc").limit(20).get();
+        const items = [];
+        snap.forEach(doc => {
+          const d = doc.data();
+          items.push(`
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              ${d.title ? `<div class="font-bold text-slate-900">${d.title} <span class="text-[11px] text-teal-700 font-semibold">[${d.targetTrack || "ALL"}]</span></div>` : ""}
+              <div class="text-slate-700 mt-0.5">${d.message || ""}</div>
+            </div>
+          `);
+        });
+        feed.innerHTML = items.length ? items.join("") : `<p class="text-slate-400 italic">No notifications posted yet.</p>`;
+      } catch (e) {
+        feed.innerHTML = `<p class="text-slate-400 italic">Ready to broadcast notifications.</p>`;
+      }
+    }
+
+    async function postAdminAnnouncement() {
+      const titleInp = document.getElementById("admin-notice-title");
+      const trackSel = document.getElementById("admin-notice-track");
+      const inp = document.getElementById("admin-notice-input");
+      const title = (titleInp?.value || "").trim() || "Portal Update";
+      const targetTrack = trackSel?.value || "ALL";
+      const msg = (inp?.value || "").trim();
+      if (!msg) {
+        showToast("Please enter a notice message.", "warn");
+        return;
+      }
+      await db.collection("admin_notifications").add({
+        title,
+        targetTrack,
+        message: msg,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      if (titleInp) titleInp.value = "";
+      inp.value = "";
+      showToast("Announcement broadcasted live", "success");
+      loadAdminNotifications();
+    }
+
+    async function setUserApproval(uid, approved) {
+      await db.collection("users").doc(uid).set({ approved }, { merge: true });
+      showToast(approved ? "Candidate approved" : "Approval revoked", "success");
+      loadAdminUsers();
+    }
+
+    function handleBulkFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      if (file.name.toLowerCase().endsWith(".docx")) {
+        reader.onload = async (ev) => {
+          const result = await mammoth.extractRawText({ arrayBuffer: ev.target.result });
+          document.getElementById("bulk-raw-text").value = result.value || "";
+          parseRawBulkText();
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        reader.onload = (ev) => {
+          document.getElementById("bulk-raw-text").value = ev.target.result || "";
+          parseRawBulkText();
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function parseRawBulkText() {
+      const raw = (document.getElementById("bulk-raw-text").value || "").trim();
+      if (!raw) return;
+      const targetDir = (document.getElementById("bulk-directory-name").value || "").trim() || "Custom Bank";
+      const existingStems = new Set(allQuestions.map(q => normalizeForDupCheck(q.stem)));
+      const blocks = raw.split(/\n(?=\s*(?:Q?\d+[\.):]|Question\s+\d+[:\.]))/i);
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+      const parsed = [];
+      let dupCount = 0;
+
+      blocks.forEach((blk, idx) => {
+        const lines = blk.split("\n").map(l => l.trim()).filter(Boolean);
+        if (lines.length < 3) return;
+        const stem = lines[0].replace(/^(?:Q?\d+[\.):]|Question\s+\d+[:\.])\s*/i, "");
+        const opts = [];
+        let correct = 0;
+        let rationale = "";
+
+        lines.slice(1).forEach(line => {
+          const optMatch = line.match(/^([A-D])[\)\.:]\s*(.+)$/i);
+          const ansMatch = line.match(/^(?:Answer|Correct)\s*[:\-]\s*([A-D])/i);
+          const ratMatch = line.match(/^(?:Rationale|Explanation)\s*[:\-]\s*(.+)$/i);
+          if (optMatch) opts.push(optMatch[2].trim());
+          else if (ansMatch) correct = letterMap[ansMatch[1].toUpperCase()] ?? 0;
+          else if (ratMatch) rationale = ratMatch[1].trim();
+        });
+
+        const norm = normalizeForDupCheck(stem);
+        const isDup = existingStems.has(norm);
+        if (isDup) dupCount++;
+
+        if (stem && opts.length >= 2 && !isDup) {
+          existingStems.add(norm);
+          parsed.push({
+            id: `IMP-${Date.now()}-${idx + 1}`,
+            bank: "CUSTOM",
+            directory: targetDir,
+            bankLabel: targetDir,
+            specialty: "Medical-Surgical",
+            stem,
+            options: opts.slice(0, 4),
+            correct,
+            rationale
+          });
+        }
+      });
+
+      parsedBulkCache = parsed;
+      document.getElementById("parsed-count").textContent = parsed.length;
+      document.getElementById("btn-commit-bulk").disabled = parsed.length === 0;
+      document.getElementById("bulk-dup-summary").textContent = dupCount > 0 ? `(${dupCount} duplicate question(s) skipped)` : "";
+      document.getElementById("parsed-preview-list").innerHTML = parsed.map((p, i) => `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900">${i + 1}. ${p.stem}</div>
+          <div class="text-teal-700 font-semibold mt-0.5">Correct: ${(p.options && p.options[p.correct]) || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    async function saveParsedToFirestore() {
+      if (!parsedBulkCache.length) return;
+      const batch = db.batch();
+      parsedBulkCache.forEach(item => {
+        const ref = db.collection("questions").doc(item.id);
+        batch.set(ref, item);
+      });
+      await batch.commit();
+      showToast(`Published ${parsedBulkCache.length} unique questions`, "success");
+      parsedBulkCache = [];
+      document.getElementById("parsed-count").textContent = "0";
+      document.getElementById("btn-commit-bulk").disabled = true;
+      await loadAllQuestions();
+    }
+
+    async function handleSingleQuestionSave(e) {
+      e.preventDefault();
+      const dir = (document.getElementById("sq-directory").value || "").trim() || "Custom Bank";
+      const qObj = {
+        id: `SQ-${Date.now()}`,
+        bank: "CUSTOM",
+        directory: dir,
+        bankLabel: dir,
+        specialty: document.getElementById("sq-specialty").value,
+        stem: document.getElementById("sq-stem").value.trim(),
+        options: [
+          document.getElementById("sq-opt-a").value.trim(),
+          document.getElementById("sq-opt-b").value.trim(),
+          document.getElementById("sq-opt-c").value.trim(),
+          document.getElementById("sq-opt-d").value.trim()
+        ],
+        correct: parseInt(document.getElementById("sq-correct").value, 10) || 0,
+        rationale: document.getElementById("sq-rationale").value.trim()
+      };
+      await db.collection("questions").doc(qObj.id).set(qObj);
+      e.target.reset();
+      showToast("Question saved to Firestore", "success");
+      await loadAllQuestions();
+      renderAdminQuestionManager();
+    }
+
+    function createQuestionDirectory() {
+      const inp = document.getElementById("new-directory-input");
+      const name = (inp.value || "").trim();
+      if (!name) return;
+      if (!customDirectories.includes(name)) customDirectories.push(name);
+      inp.value = "";
+      renderAdminDirectoryManager();
+      showToast(`Directory "${name}" added`, "success");
+    }
+
+    function renderAdminDirectoryManager() {
+      const el = document.getElementById("admin-directory-list");
+      if (!el) return;
+      const dirSet = new Set(customDirectories);
+      allQuestions.forEach(q => { if (q.directory) dirSet.add(q.directory); });
+      el.innerHTML = Array.from(dirSet).map(dir => {
+        const count = allQuestions.filter(q => (q.directory || q.bankLabel) === dir).length;
+        return `
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-slate-900">${dir}</div>
+              <div class="text-[11px] text-slate-500">${count} question(s)</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminQuestionManager() {
+      const term = (document.getElementById("admin-q-search")?.value || "").trim().toLowerCase();
+      const listEl = document.getElementById("admin-question-manage-list");
+      const matches = allQuestions.filter(q =>
+        !term || `${q.id} ${q.stem} ${q.specialty}`.toLowerCase().includes(term)
+      ).slice(0, 50);
+
+      listEl.innerHTML = matches.map(q => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono text-[11px] text-slate-500">${q.id}</span>
+            <div class="font-semibold text-slate-900">${q.stem}</div>
+          </div>
+          ${q.bank === "CUSTOM"
+            ? `<button type="button" onclick="deleteCustomQuestion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0">Delete</button>`
+            : `<span class="text-[11px] text-slate-400 shrink-0">Core Bank</span>`
+          }
+        </div>
+      `).join("") || `<p class="text-slate-400 italic">No matching questions.</p>`;
+    }
+
+    async function deleteCustomQuestion(qid) {
+      await db.collection("questions").doc(qid).delete();
+      showToast("Question deleted", "success");
+      await loadAllQuestions();
+      renderAdminQuestionManager();
+    }
+
     document.addEventListener("click", (e) => {
-      const wrapper = document.getElementById("portalNotifWrapper");
-      const drawer = document.getElementById("notifDrawer");
+      const wrapper = document.getElementById("portal-notif-wrapper");
+      const drawer = document.getElementById("header-notif-drawer");
       if (wrapper && drawer && !wrapper.contains(e.target)) {
         drawer.classList.add("hidden");
       }
     });
 
-    // Boot application
-    document.addEventListener("DOMContentLoaded", async () => {
-      try {
-        await ensureAuthReady();
-      } catch (_) {}
-      loadInspectorCandidates();
-      initRealtimeNotifications(currentTrack);
+    auth.onAuthStateChanged(async (user) => {
+      currentUser = user;
+      if (user) {
+        await evaluateUserAccess(user);
+      } else if (!isGuestDemoMode) {
+        showAuthView();
+      }
+      if (window.lucide) lucide.createIcons();
     });
+
+    renderStudyMaterial();
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
