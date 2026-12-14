@@ -1338,62 +1338,62 @@
       lucide.createIcons();
     }
 
-async function inspectSelectedCandidate() {
-      const uid = document.getElementById("admin-inspect-user-select").value;
-      const box = document.getElementById("admin-candidate-view-content");
-      if (!uid) {
-        box.innerHTML = "Select a candidate above to inspect their study statistics.";
-        return;
-      }
-      const userObj = cachedUsers.find(u => u.uid === uid) || {};
-      box.innerHTML = `<div class="p-4 text-slate-500">Loading candidate progress from Firestore...</div>`;
+    async function loadUserProgress(uid) {
       try {
-        const progSnap = await db.collection("candidateProgress").doc(uid).get();
-        const prog = progSnap.exists ? progSnap.data() : { attempted: {}, bookmarked: {} };
-        const entries = Object.entries(prog.attempted || {});
-        const corr = entries.filter(([, x]) => x && x.isCorrect).length;
-        const wrong = entries.length - corr;
-        const acc = entries.length ? Math.round((corr / entries.length) * 100) : 0;
-        const bm = Object.values(prog.bookmarked || {}).filter(Boolean).length;
-        const completion = allQuestions.length ? Math.round((entries.length / allQuestions.length) * 100) : 0;
-
-        box.innerHTML = `
-          <div class="space-y-4">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div class="font-extrabold text-slate-900 text-sm">${userObj.name || "Candidate"} (${userObj.email || ""})</div>
-                <div class="text-slate-600 mt-0.5">${userObj.category || "RN"} • ${userObj.authority || "UAE - DHA"} • Phone: ${userObj.phone || "N/A"}</div>
-              </div>
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${userObj.approved ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-                ${userObj.approved ? "Approved & Active" : "Pending Approval"}
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                <div class="text-[11px] text-slate-500 font-bold uppercase">Attempted</div>
-                <div class="text-xl font-extrabold text-indigo-600 mt-1">${entries.length} <span class="text-xs font-normal text-slate-400">(${completion}%)</span></div>
-              </div>
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                <div class="text-[11px] text-slate-500 font-bold uppercase">Accuracy</div>
-                <div class="text-xl font-extrabold text-emerald-600 mt-1">${acc}%</div>
-              </div>
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                <div class="text-[11px] text-slate-500 font-bold uppercase">Wrong Answers</div>
-                <div class="text-xl font-extrabold text-rose-600 mt-1">${wrong}</div>
-              </div>
-              <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-                <div class="text-[11px] text-slate-500 font-bold uppercase">Bookmarked</div>
-                <div class="text-xl font-extrabold text-amber-500 mt-1">${bm}</div>
-              </div>
-            </div>
-          </div>
-        `;
+        const snap = await db.collection("candidateProgress").doc(uid).get();
+        if (snap.exists) {
+          const data = snap.data();
+          userProgress = {
+            attempted: data.attempted || {},
+            bookmarked: data.bookmarked || {}
+          };
+        } else {
+          userProgress = { attempted: {}, bookmarked: {} };
+        }
       } catch (e) {
-        console.error("inspectSelectedCandidate failed:", e);
-        box.innerHTML = `<p class="text-rose-600 font-semibold">${e.message}</p>`;
+        console.error("loadUserProgress failed:", e);
+        userProgress = { attempted: {}, bookmarked: {} };
       }
     }
+
+    async function persistUserProgress() {
+      if (!currentUser || isGuestDemoMode) return;
+      try {
+        await db.collection("candidateProgress").doc(currentUser.uid).set(
+          {
+            ...userProgress,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (e) {
+        console.error("persistUserProgress failed:", e);
+      }
+    }
+
+    async function loadAllQuestions() {
+      const seen = new Set();
+      const combined = [];
+      const pushUnique = (item) => {
+        const key = normalizeForDupCheck(item.stem);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        combined.push(item);
+      };
+
+      ROOT_BANK_SEEDS.forEach(pushUnique);
+
+      if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS)) {
+        window.ALPHA1T4_BANK_QUESTIONS.forEach((item, idx) => {
+          pushUnique({
+            ...item,
+            id: item.id || `A1T4-${String(idx + 1).padStart(4, "0")}`,
+            bank: "ALPHA_1T4",
+            directory: "Alpha1t4 Core Bank",
+            bankLabel: "Alpha1t4 Core Bank"
+          });
+        });
+      }
 
       buildDemo30Bank().forEach(pushUnique);
 
@@ -1959,7 +1959,7 @@ async function inspectSelectedCandidate() {
       const userObj = cachedUsers.find(u => u.uid === uid) || {};
       box.innerHTML = `<div class="p-4 text-slate-500">Loading candidate progress from Firestore...</div>`;
       try {
-        const progSnap = await db.collection("user_progress").doc(uid).get();
+        const progSnap = await db.collection("candidateProgress").doc(uid).get();
         const prog = progSnap.exists ? progSnap.data() : { attempted: {}, bookmarked: {} };
         const entries = Object.entries(prog.attempted || {});
         const corr = entries.filter(([, x]) => x && x.isCorrect).length;
@@ -2001,7 +2001,8 @@ async function inspectSelectedCandidate() {
           </div>
         `;
       } catch (e) {
-        box.innerHTML = `<p class="text-rose-600">${e.message}</p>`;
+        console.error("inspectSelectedCandidate failed:", e);
+        box.innerHTML = `<p class="text-rose-600 font-semibold">${e.message}</p>`;
       }
     }
 
