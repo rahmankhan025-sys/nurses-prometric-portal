@@ -42,20 +42,20 @@
   <!-- 1. AUTHENTICATION & FAST ACTIVATION VIEW -->
   <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-950 via-slate-900 to-cyan-950">
     <div class="max-w-5xl w-full grid md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <!-- Left Branding Panel with logo.jpg & login banner SVG -->
+      <!-- Left Branding Panel with logo.jpg & login-page_3.jpg -->
       <div class="md:col-span-2 bg-gradient-to-b from-teal-800 via-teal-900 to-slate-950 text-white p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22%230f766e%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M68%2042h24v26h26v24H92v26H68V92H42V68h26z%22/%3E%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0" />
+            <img src="logo.jpg" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-white shrink-0" />
             <div>
               <span class="font-extrabold text-lg tracking-tight block leading-tight">Nurses Abroad</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">100% Success Guarantee</span>
             </div>
           </div>
 
-          <!-- Inline Login Banner Image (no external 404) -->
+          <!-- Uploaded Login Visual (login-page_3.jpg) -->
           <div class="mb-4 rounded-xl overflow-hidden border border-teal-400/30 shadow-md bg-teal-950">
-            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 320'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='55%25' stop-color='%23115e59'/%3E%3Cstop offset='100%25' stop-color='%23042f2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='320' fill='url(%23g)'/%3E%3Ccircle cx='660' cy='70' r='130' fill='%232dd4bf' fill-opacity='0.12'/%3E%3Ccircle cx='140' cy='270' r='110' fill='%2334d399' fill-opacity='0.14'/%3E%3Crect x='48' y='52' width='68' height='68' rx='16' fill='%23ffffff' fill-opacity='0.14' stroke='%2399f6e4' stroke-opacity='0.4'/%3E%3Cpath d='M76 68h12v12h12v12H88v12H76V92H64V80h12z' fill='%23ffffff'/%3E%3Ctext x='136' y='80' fill='%23a7f3d0' font-family='Arial,sans-serif' font-size='15' font-weight='bold' letter-spacing='2'%3ENURSES ABROAD PORTAL%3C/text%3E%3Ctext x='136' y='112' fill='%23ffffff' font-family='Arial,sans-serif' font-size='28' font-weight='bold'%3EGulf Nursing Licensing %26 Prometric%3C/text%3E%3Ctext x='48' y='165' fill='%23ccfbf1' font-family='Arial,sans-serif' font-size='17'%3EDHA %E2%80%A2 HAAD/DOH %E2%80%A2 MOHAP %E2%80%A2 SCFHS %E2%80%A2 OMSB %E2%80%A2 NHRA %E2%80%A2 DHP %E2%80%A2 Kuwait MOH%3C/text%3E%3Crect x='48' y='202' width='240' height='46' rx='10' fill='%2310b981' fill-opacity='0.22' stroke='%236ee7b7' stroke-opacity='0.5'/%3E%3Ctext x='168' y='231' text-anchor='middle' fill='%23ecfdf5' font-family='Arial,sans-serif' font-size='15' font-weight='bold'%3ERN %E2%80%A2 AN %E2%80%A2 PN Question Bank%3C/text%3E%3Crect x='308' y='202' width='230' height='46' rx='10' fill='%2314b8a6' fill-opacity='0.22' stroke='%235eead4' stroke-opacity='0.5'/%3E%3Ctext x='423' y='231' text-anchor='middle' fill='%23ecfdf5' font-family='Arial,sans-serif' font-size='15' font-weight='bold'%3ETimed Mock Exams%3C/text%3E%3C/svg%3E" alt="Nurses Abroad Global Healthcare Team" class="w-full h-36 object-cover" />
+            <img src="login-page_3.jpg" alt="Nurses Abroad Global Healthcare Licensing" class="w-full h-36 object-cover object-top" />
           </div>
 
           <div class="mb-4 p-3 rounded-xl bg-white/10 border border-teal-400/25">
@@ -131,8 +131,11 @@
           </div>
         </form>
 
-        <!-- Candidate Registration Form -->
+        <!-- Candidate Registration Form with signup_2.jpeg -->
         <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
+          <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="signup_2.jpeg" alt="Nurses Abroad Clinical Team" class="w-full h-24 object-cover object-top" />
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
@@ -202,6 +205,7 @@
   <!-- 2. PENDING APPROVAL GATE VIEW -->
   <section id="pending-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-slate-100">
     <div class="max-w-lg w-full bg-white rounded-2xl shadow-lg p-7 sm:p-8 text-center border border-slate-200 space-y-5">
+      <img src="intro_2.jpeg" alt="Nurses Abroad Team" class="w-full h-32 object-cover object-top rounded-xl border border-slate-200" />
       <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto">
         <i data-lucide="clock" class="w-7 h-7"></i>
       </div>
@@ -235,7 +239,7 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2232%22%20fill%3D%22%230f766e%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M68%2042h24v26h26v24H92v26H68V92H42V68h26z%22/%3E%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-10 h-10 rounded-xl object-cover border border-teal-200 shrink-0" />
+          <img src="logo.jpg" alt="Nurses Abroad Logo" class="w-10 h-10 rounded-xl object-cover border border-teal-200 bg-white shrink-0" />
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-slate-900 text-base tracking-tight">Nurses Abroad Portal</span>
@@ -282,10 +286,11 @@
 
     <!-- STUDENT DASHBOARD, STUDY & EXAM INTERFACE -->
     <main id="user-interface" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      <!-- Heroic Banner (Inline SVG, no external 404) -->
+      <!-- Heroic Banner with uploaded heroec_3.jpg -->
       <div class="relative rounded-2xl overflow-hidden shadow-md border border-teal-200 bg-gradient-to-r from-teal-950 via-teal-900 to-slate-900 text-white">
-        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 340'%3E%3Cdefs%3E%3ClinearGradient id='hg' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23042f2e'/%3E%3Cstop offset='50%25' stop-color='%23115e59'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='340' fill='url(%23hg)'/%3E%3Ccircle cx='1030' cy='170' r='190' fill='%232dd4bf' fill-opacity='0.10'/%3E%3Ccircle cx='920' cy='90' r='110' fill='%2334d399' fill-opacity='0.12'/%3E%3Cpath d='M960 110h36v36h36v36h-36v36h-36v-36h-36v-36h36z' fill='%235eead4' fill-opacity='0.22'/%3E%3Ctext x='64' y='118' fill='%236ee7b7' font-family='Arial,sans-serif' font-size='16' font-weight='bold' letter-spacing='2'%3ENURSES ABROAD GLOBAL HEALTHCARE PORTAL%3C/text%3E%3Ctext x='64' y='168' fill='%23ffffff' font-family='Arial,sans-serif' font-size='38' font-weight='bold'%3EGulf Prometric Question Bank %26 Exam Simulator%3C/text%3E%3Ctext x='64' y='214' fill='%23ccfbf1' font-family='Arial,sans-serif' font-size='20'%3EClinical Rationales %E2%80%A2 Lab Reference %26 Vaccination Charts %E2%80%A2 Dosage %26 IV Calculators%3C/text%3E%3C/svg%3E" alt="Nurses Abroad Global Prometric Prep" class="w-full h-48 sm:h-56 object-cover opacity-40" />
-        <div class="p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 relative z-10">
+        <img src="heroec_3.jpg" alt="Nurses Abroad Global Prometric Prep" class="w-full h-52 sm:h-64 object-cover object-top" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent"></div>
+        <div class="p-5 sm:p-7 flex flex-wrap items-end justify-between gap-4 relative z-10 -mt-28 sm:-mt-32">
           <div class="space-y-1.5 max-w-2xl">
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">Gulf Healthcare Licensing Preparation</span>
             <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">Nurses Abroad Prometric Question Bank &amp; Simulator</h2>
@@ -295,6 +300,16 @@
             <button onclick="setStudyMode('study')" class="px-4 py-2 rounded-xl bg-white text-teal-950 text-xs font-extrabold shadow">Full Study Mode</button>
             <button onclick="startMockTest()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shadow">Launch Exam</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Clinical Team Strip using uploaded intro_2.jpeg -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col md:flex-row items-center gap-4">
+        <img src="intro_2.jpeg" alt="Nurses Abroad International Nursing Cohort" class="w-full md:w-72 h-28 object-cover object-top rounded-xl border border-slate-200 shrink-0" />
+        <div class="space-y-1 text-center md:text-left">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Global Clinical Faculty &amp; Mentorship</span>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Structured Exam Readiness Across Every Clinical Specialty</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Practice high-yield scenarios across Medical-Surgical, Maternal &amp; Newborn, Pediatrics, Pharmacology, Fundamentals &amp; Ethics, and Critical Care &amp; Emergency.</p>
         </div>
       </div>
 
@@ -874,7 +889,7 @@
     </div>
   </div>
 
-  <!-- Built-in 1,462-question Alpha1t4 Core Bank fallback (eliminates 404 when alpha1t4_bank.js file is not hosted separately) -->
+  <!-- Built-in 1,462-question Alpha1t4 Core Bank -->
   <script>
     (function () {
       if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS) && window.ALPHA1T4_BANK_QUESTIONS.length > 0) {
@@ -1026,7 +1041,7 @@
     const DEMO_30_SEEDS = [
       { sp: "Medical-Surgical", q: "A nurse assesses a client 4 hours post-thyroidectomy with tingling around the mouth and fingertips. Which action should the nurse take first?", a: ["Assess Chvostek's & Trousseau's signs and prepare IV calcium gluconate", "Reassure client that tingling is expected after anesthesia", "Administer oral levothyroxine immediately", "Place in high-Fowler's with warm blankets"], c: 0, r: "Circumoral and digital paresthesia indicate hypocalcemia from possible parathyroid trauma." },
       { sp: "Critical Care & Emergency", q: "A client presents with substernal chest pain and ST elevation in leads V1–V4. Which medication should be given first after verifying no contraindications?", a: ["Chewable aspirin 325 mg", "IV furosemide 40 mg", "Oral metoprolol 50 mg", "Sublingual nitroglycerin only"], c: 0, r: "Immediate chewable aspirin reduces platelet aggregation in acute anterior STEMI." },
-      { sp: "Pharmacology", q: "A client taking digoxin and furosemide reports nausea and yellow-tinged vision. Which lab value predisposes to digoxin toxicity?", a: ["Serum potassium 2.9 mEq/L", "Serum sodium 138 mEq/L", "Serum calcium 9.4 mg/dL", "Serum magnesium 2.1 mg/dL"], c: 0, r: "Hypokalemia (<3.5 mEq/L) increases myocardial digoxin binding." },
+      { sp: "Pharmacology", q: "A client taking digoxin and furosemide reports nausea and yellow-tinged vision. Which lab value predisposes to digoxin toxicity?", a: ["Serum potassium 2.9 mEq/L", "Serum sodium 138 mEq/L", "Serum calcium 9.4 mg/dL", "Serum magnesium 2.1 mEq/L"], c: 0, r: "Hypokalemia (<3.5 mEq/L) increases myocardial digoxin binding." },
       { sp: "Maternal & Newborn", q: "A laboring client on oxytocin has contractions every 90 seconds lasting 95 seconds with late decelerations. Priority nursing action?", a: ["Stop oxytocin and reposition to left lateral", "Increase oxytocin rate", "Perform vaginal exam immediately", "Wait 15 minutes and recheck"], c: 0, r: "Tachysystole with late decelerations signals uteroplacental insufficiency; stop oxytocin first." },
       { sp: "Pediatrics", q: "A 4-year-old with high fever, drooling, and tripod posture has suspected epiglottitis. Which action is contraindicated?", a: ["Examining the posterior pharynx with a tongue depressor", "Keeping intubation equipment ready", "Providing calm caregiver comfort", "Monitoring oxygen saturation"], c: 0, r: "A tongue depressor can trigger sudden laryngospasm and airway obstruction in epiglottitis." }
     ];
