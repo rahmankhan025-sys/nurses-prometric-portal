@@ -909,8 +909,11 @@
       const idUpper = String(q.id || "").toUpperCase();
       const refUpper = String(q.ref || q.reference || q.code || "").toUpperCase();
       const stemText = String(q.stem || "");
+      const stemLower = stemText.toLowerCase();
       const optA = String(opts[0] || "").trim().toLowerCase();
+      const optB = String(opts[1] || "").trim().toLowerCase();
       const optC = String(opts[2] || "").trim().toLowerCase();
+      const optD = String(opts[3] || "").trim().toLowerCase();
       const rationale = String(q.rationale || "").trim().toLowerCase();
 
       for (const badId of KNOWN_OPTION_C_OVERRIDES) {
@@ -919,16 +922,34 @@
         }
       }
 
+      const currentOptText = String(opts[idx] || "").trim().toLowerCase();
+      const harmfulOrDistractorPhrases = [
+        "unlimited salty",
+        "unrestricted high-sodium",
+        "ignore changes until the next shift",
+        "to fill out extra paperwork",
+        "place the patient flat in a supine position",
+        "ignoring pain reports",
+        "right before going to bed at night"
+      ];
+
+      // If Option C is clearly a clinical "controlled / as ordered / airway / priority" option
+      // and the currently keyed option (A, B, or D) is an obvious harmful/wrong distractor, select C (2)
+      const cLooksClinicallySound =
+        optC.includes("controlled") ||
+        optC.includes("as ordered") ||
+        optC.includes("as prescribed") ||
+        optC.includes("airway") ||
+        optC.includes("priority") ||
+        optC.includes("monitor") ||
+        optC.includes("assess");
+
+      if (idx !== 2 && cLooksClinicallySound && harmfulOrDistractorPhrases.some(p => currentOptText.includes(p))) {
+        return 2;
+      }
+
       if (idx === 0 && opts.length >= 3) {
-        const obviousWrongA = [
-          "ignore changes until the next shift",
-          "to fill out extra paperwork",
-          "place the patient flat in a supine position",
-          "unrestricted high-sodium intake",
-          "ignoring pain reports",
-          "right before going to bed at night"
-        ];
-        if (obviousWrongA.some(phrase => optA.includes(phrase))) {
+        if (harmfulOrDistractorPhrases.some(phrase => optA.includes(phrase))) {
           return 2;
         }
 
@@ -1727,7 +1748,7 @@
                 <div class="font-extrabold ${att.isCorrect ? "text-emerald-700" : "text-rose-700"}">
                   ${att.isCorrect ? "✓ Correct" : "✕ Incorrect"}
                 </div>
-                <p class="text-slate-700 leading-relaxed">${escapeHtml(q.rationale || "No rationale provided.")}</p>
+                <p class="text-slate-700 leading-relaxed">${escapeHtml(q.rationale || ((q.options && q.options[q.correct]) ? ("Correct clinical choice: " + q.options[q.correct] + ".") : "No rationale provided."))}</p>
               </div>
             ` : ""}
           </article>
