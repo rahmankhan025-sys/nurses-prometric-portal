@@ -1895,23 +1895,19 @@
         return;
       }
 
-      const blocks = raw.split(/
-\s*
-+/).map(b => b.trim()).filter(Boolean);
-      const parsed = [];
-      const existingStems = new Set(allQuestions.map(q => normalizeForDupCheck(q.stem)));
+const blocks = raw.split(/\r?\n\s*\r?\n+/).map(b => b.trim()).filter(Boolean);
+const parsed = [];
+const existingStems = new Set(allQuestions.map(q => normalizeForDupCheck(q.stem)));
 
-      blocks.forEach((block, idx) => {
-        const lines = block.split(/
-?
-/).map(l => l.trim()).filter(Boolean);
-        if (lines.length < 3) return;
+blocks.forEach((block, idx) => {
+  const lines = block.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length < 3) return;
 
-        let specialty = "Medical-Surgical";
-        let rationale = "";
-        let correctIdx = 0;
-        const options = [];
-        const stemLines = [];
+  let specialty = "Medical-Surgical";
+  let rationale = "";
+  let correctIdx = 0;
+  const options = [];
+  const stemLines = [];
 
         lines.forEach(line => {
           const optMatch = line.match(/^(?:[A-Da-d1-4])[.)]\s+(.+)$/);
