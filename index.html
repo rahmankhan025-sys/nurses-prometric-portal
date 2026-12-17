@@ -58,11 +58,36 @@
             <img src="login.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 640 260%27%3E%3Crect width=%27640%27 height=%27260%27 fill=%27%230f766e%27/%3E%3Ctext x=%2732%27 y=%27135%27 fill=%27%23ffffff%27 font-family=%27sans-serif%27 font-size=%2726%27 font-weight=%27800%27%3EGulf Nursing Licensing Prep%3C/text%3E%3C/svg%3E';" alt="Nurses Abroad Global Healthcare Team" class="w-full h-40 object-cover object-center" />
           </div>
 
-          <div class="mb-4 p-3 rounded-xl bg-white/10 border border-teal-400/25">
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200">Since 2001 &bull; 1,497-MCQ Prometric Bank</div>
-            <p class="text-xs text-teal-50 mt-1 leading-relaxed">
-              Full Gulf Healthcare Licensing preparation for Registered Nurses (RN), Assistant Nurses (AN), and Practical Nurses (PN).
+          <!-- Improved Highlight Branding Box (Yellow-marked section) -->
+          <div class="mb-4 p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-amber-400/10 border border-emerald-300/40 shadow-inner space-y-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/50 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
+                ★ 25+ Years of Excellence
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">
+                Since 2001
+              </span>
+            </div>
+            <h3 class="text-xs sm:text-[13px] font-extrabold text-white leading-snug">
+              Trusted by Millions of Nurses Worldwide — <span class="text-emerald-300">Nurses Abroad Institute</span>
+            </h3>
+            <p class="text-[11px] text-teal-50/95 leading-relaxed">
+              Latest original Gulf licensing syllabus powered by our exclusive <strong class="text-amber-300">LML (Learn • Master • License) Technology</strong> — engineered to deliver <strong class="text-emerald-300">first-attempt exam success</strong> for RN, AN &amp; PN candidates.
             </p>
+            <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
+              <div class="bg-white/10 rounded-lg py-1.5 px-1 border border-white/15">
+                <div class="text-[11px] font-extrabold text-amber-300">25+ Yrs</div>
+                <div class="text-[9px] text-teal-100">Legacy</div>
+              </div>
+              <div class="bg-white/10 rounded-lg py-1.5 px-1 border border-white/15">
+                <div class="text-[11px] font-extrabold text-emerald-300">Original</div>
+                <div class="text-[9px] text-teal-100">Syllabus</div>
+              </div>
+              <div class="bg-white/10 rounded-lg py-1.5 px-1 border border-white/15">
+                <div class="text-[11px] font-extrabold text-cyan-200">LML Tech</div>
+                <div class="text-[9px] text-teal-100">1st Attempt</div>
+              </div>
+            </div>
           </div>
 
           <div class="space-y-1.5 text-xs text-teal-100">
@@ -224,9 +249,10 @@
         </div>
 
         <nav class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="openHelpCenterModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center gap-1">
+          <button type="button" onclick="openHelpCenterModal()" class="relative px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center gap-1">
             <i data-lucide="help-circle" class="w-3.5 h-3.5 text-teal-700"></i>
             <span>Help &amp; Chat</span>
+            <span id="header-chat-badge" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold leading-4">0</span>
           </button>
           <button type="button" id="nav-study-btn" onclick="switchMainView('study')" class="nav-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200">
             Question Bank &amp; Exam
@@ -234,8 +260,9 @@
           <button type="button" id="nav-progress-btn" onclick="switchMainView('progress')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent">
             Progress &amp; Calculators
           </button>
-          <button type="button" id="nav-admin-btn" onclick="switchMainView('admin')" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent">
+          <button type="button" id="nav-admin-btn" onclick="switchMainView('admin')" class="relative hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 border border-transparent">
             Admin Console
+            <span id="admin-nav-chat-badge" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
           </button>
 
           <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
@@ -363,6 +390,55 @@
           </div>
         </div>
 
+        <!-- Collapsible Vaccination Schedule Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Immunization &amp; Vaccination Schedule Reference</h2>
+              <p class="text-xs text-slate-500">Vaccine types (Live / Inactivated / Toxoid / Subunit), recommended age, route, and dose timing.</p>
+            </div>
+            <button type="button" onclick="document.getElementById('vaccination-table-wrap').classList.toggle('hidden')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+              Toggle Vaccination Table
+            </button>
+          </div>
+          <div id="vaccination-table-wrap" class="hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="filterVaccineType('ALL')" id="vax-tab-ALL" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-teal-600 text-white">All Types</button>
+              <button type="button" onclick="filterVaccineType('LIVE')" id="vax-tab-LIVE" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Live Attenuated</button>
+              <button type="button" onclick="filterVaccineType('INACTIVATED')" id="vax-tab-INACTIVATED" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Inactivated / Killed</button>
+              <button type="button" onclick="filterVaccineType('TOXOID')" id="vax-tab-TOXOID" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Toxoid / Subunit</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                    <th class="py-2 px-3">Type of Vaccine</th>
+                    <th class="py-2 px-3">Vaccine</th>
+                    <th class="py-2 px-3">Age</th>
+                    <th class="py-2 px-3">Timing / Schedule</th>
+                    <th class="py-2 px-3">Route</th>
+                    <th class="py-2 px-3">Key Nursing Note</th>
+                  </tr>
+                </thead>
+                <tbody id="vaccination-tbody" class="divide-y divide-slate-100">
+                  <tr data-vaxtype="LIVE"><td class="py-2 px-3 font-bold text-amber-800">Live Attenuated</td><td class="py-2 px-3 font-semibold">BCG</td><td class="py-2 px-3">At Birth</td><td class="py-2 px-3">Single dose (0.05 mL newborn)</td><td class="py-2 px-3">ID (Left upper arm)</td><td class="py-2 px-3">Avoid in immunocompromised infants</td></tr>
+                  <tr data-vaxtype="LIVE"><td class="py-2 px-3 font-bold text-amber-800">Live Attenuated</td><td class="py-2 px-3 font-semibold">OPV (Oral Polio)</td><td class="py-2 px-3">Birth, 2, 4, 6 mo</td><td class="py-2 px-3">Booster at 18 mo &amp; 4–6 yrs</td><td class="py-2 px-3">Oral (2 drops)</td><td class="py-2 px-3">Heat sensitive; check VVM</td></tr>
+                  <tr data-vaxtype="LIVE"><td class="py-2 px-3 font-bold text-amber-800">Live Attenuated</td><td class="py-2 px-3 font-semibold">MMR</td><td class="py-2 px-3">12–15 months</td><td class="py-2 px-3">2nd dose at 4–6 yrs</td><td class="py-2 px-3">Subcutaneous (SC)</td><td class="py-2 px-3">Contraindicated in pregnancy</td></tr>
+                  <tr data-vaxtype="LIVE"><td class="py-2 px-3 font-bold text-amber-800">Live Attenuated</td><td class="py-2 px-3 font-semibold">Varicella</td><td class="py-2 px-3">12–15 months</td><td class="py-2 px-3">2nd dose at 4–6 yrs</td><td class="py-2 px-3">Subcutaneous (SC)</td><td class="py-2 px-3">Avoid aspirin for 6 wks (Reye's)</td></tr>
+                  <tr data-vaxtype="LIVE"><td class="py-2 px-3 font-bold text-amber-800">Live Attenuated</td><td class="py-2 px-3 font-semibold">Rotavirus</td><td class="py-2 px-3">2, 4, (6) months</td><td class="py-2 px-3">Min age 6 wks; max 32 wks</td><td class="py-2 px-3">Oral</td><td class="py-2 px-3">Contraindicated if intussusception hx</td></tr>
+                  <tr data-vaxtype="INACTIVATED"><td class="py-2 px-3 font-bold text-indigo-800">Inactivated / Killed</td><td class="py-2 px-3 font-semibold">IPV (Polio)</td><td class="py-2 px-3">2, 4, 6–18 mo</td><td class="py-2 px-3">Booster at 4–6 yrs</td><td class="py-2 px-3">IM / SC</td><td class="py-2 px-3">Safe for immunocompromised</td></tr>
+                  <tr data-vaxtype="INACTIVATED"><td class="py-2 px-3 font-bold text-indigo-800">Inactivated / Killed</td><td class="py-2 px-3 font-semibold">Hepatitis A</td><td class="py-2 px-3">12–23 months</td><td class="py-2 px-3">2 doses, 6 mo apart</td><td class="py-2 px-3">IM</td><td class="py-2 px-3">Long-term immunity after 2 doses</td></tr>
+                  <tr data-vaxtype="INACTIVATED"><td class="py-2 px-3 font-bold text-indigo-800">Inactivated / Killed</td><td class="py-2 px-3 font-semibold">Influenza (IIV)</td><td class="py-2 px-3">≥ 6 months</td><td class="py-2 px-3">Annual (before flu season)</td><td class="py-2 px-3">IM</td><td class="py-2 px-3">First time &lt;9 yrs: 2 doses 4 wks apart</td></tr>
+                  <tr data-vaxtype="TOXOID"><td class="py-2 px-3 font-bold text-teal-800">Toxoid / Subunit</td><td class="py-2 px-3 font-semibold">DTaP / Tdap</td><td class="py-2 px-3">2, 4, 6, 15–18 mo</td><td class="py-2 px-3">DTaP 4–6 yrs; Tdap 11–12 yrs</td><td class="py-2 px-3">IM</td><td class="py-2 px-3">Tdap every pregnancy (27–36 wks)</td></tr>
+                  <tr data-vaxtype="TOXOID"><td class="py-2 px-3 font-bold text-teal-800">Recombinant Subunit</td><td class="py-2 px-3 font-semibold">Hepatitis B (HepB)</td><td class="py-2 px-3">At Birth</td><td class="py-2 px-3">0, 1–2, 6–18 months</td><td class="py-2 px-3">IM (Vastus lateralis)</td><td class="py-2 px-3">Check HBsAg status of mother</td></tr>
+                  <tr data-vaxtype="TOXOID"><td class="py-2 px-3 font-bold text-teal-800">Conjugate</td><td class="py-2 px-3 font-semibold">Hib &amp; PCV13/15</td><td class="py-2 px-3">2, 4, 6 months</td><td class="py-2 px-3">Booster at 12–15 months</td><td class="py-2 px-3">IM</td><td class="py-2 px-3">Prevents meningitis &amp; pneumonia</td></tr>
+                  <tr data-vaxtype="TOXOID"><td class="py-2 px-3 font-bold text-teal-800">Subunit (VLP)</td><td class="py-2 px-3 font-semibold">HPV</td><td class="py-2 px-3">11–12 years</td><td class="py-2 px-3">2 doses (0, 6–12 mo); 3 if ≥15 yrs</td><td class="py-2 px-3">IM</td><td class="py-2 px-3">Observe 15 min post-injection</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <!-- Filter & Mode Toolbar -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -382,8 +458,15 @@
               <button type="button" onclick="startCustomMode('bookmarked')" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">Bookmarks</button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px] justify-end">
-              <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search clinical topic, keyword, or Q#..." class="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px] justify-end">
+              <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search clinical topic, keyword, or Q#..." class="w-full sm:w-56 px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+              <select id="status-filter" onchange="applyFilters()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white text-slate-700 outline-none font-semibold">
+                <option value="ALL">All Status</option>
+                <option value="WRONG">Wrong Answers Only</option>
+                <option value="CORRECT">Correct Answers Only</option>
+                <option value="UNATTEMPTED">Unattempted Only</option>
+                <option value="BOOKMARKED">Bookmarked Only</option>
+              </select>
               <select id="specialty-filter" onchange="applyFilters()" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm bg-white text-slate-700 outline-none">
                 <option value="ALL">All Specialties</option>
                 <option value="Medical-Surgical">Medical-Surgical</option>
@@ -528,7 +611,7 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="switchAdminTab('users')" id="admin-tab-users" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white">Candidate Approvals</button>
             <button type="button" onclick="switchAdminTab('candidate_view')" id="admin-tab-candidate_view" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Inspect Candidate</button>
-            <button type="button" onclick="switchAdminTab('notifications')" id="admin-tab-notifications" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Notices &amp; Chat</button>
+            <button type="button" onclick="switchAdminTab('notifications')" id="admin-tab-notifications" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Notices &amp; Chat <span id="admin-tab-chat-badge" class="hidden ml-1 px-1.5 rounded-full bg-rose-600 text-white text-[10px]">0</span></button>
             <button type="button" onclick="switchAdminTab('import')" id="admin-tab-import" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Bulk Import</button>
             <button type="button" onclick="switchAdminTab('editor')" id="admin-tab-editor" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Question Manager</button>
           </div>
@@ -580,7 +663,7 @@
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-slate-900">Live Support Inbox</h3>
-              <button type="button" onclick="loadLiveChatMessages()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Refresh</button>
+              <button type="button" onclick="markSupportChatRead(); loadLiveChatMessages();" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Mark Read &amp; Refresh</button>
             </div>
             <div id="admin-chat-inbox" class="space-y-2 text-xs max-h-64 overflow-y-auto bg-slate-50 p-3 rounded-xl border border-slate-200"></div>
             <div class="flex gap-2">
@@ -595,7 +678,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-slate-900">Bulk Import (.txt / .docx / .csv)</h3>
-              <p class="text-xs text-slate-500">Supports blocks with Q:/Question:/1., A)-D) or A.-D. options, Answer:/Ans:/Correct:, Specialty:, and Rationale: (with or without blank lines).</p>
+              <p class="text-xs text-slate-500">Supports blocks with Q:/Question:/1., A)-D) or A.-D. options, Answer:/Ans:/Correct:, Specialty:, and Rationale: (with auto specialty detection &amp; answer warnings).</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="bulk-target-directory" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"></select>
@@ -650,16 +733,18 @@
             <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Save Question</button>
           </form>
 
+          <!-- Improved Duplicate Question Scanner -->
           <div class="space-y-3 border-b border-slate-100 pb-6">
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="scanDuplicateQuestions()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
-                Scan Duplicate Questions
+                Scan Duplicate Questions (Exact + Similar)
               </button>
               <button type="button" id="btn-delete-all-dups" onclick="deleteAllDuplicateQuestions()" class="hidden px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
                 Delete Detected Duplicates
               </button>
             </div>
-            <div id="admin-duplicate-scan-results" class="text-xs"></div>
+            <input type="text" id="admin-dup-search" oninput="renderDuplicateScanResults()" placeholder="Filter duplicate scan results by keyword or ID..." class="w-full max-w-md px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <div id="admin-duplicate-scan-results" class="text-xs space-y-2 max-h-72 overflow-y-auto"></div>
           </div>
 
           <div class="space-y-3 border-b border-slate-100 pb-6">
@@ -714,7 +799,7 @@
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-slate-800">Support Chat</span>
-            <button type="button" onclick="loadLiveChatMessages()" class="text-[11px] font-bold text-teal-700 hover:underline">Refresh Chat</button>
+            <button type="button" onclick="markSupportChatRead(); loadLiveChatMessages();" class="text-[11px] font-bold text-teal-700 hover:underline">Refresh Chat</button>
           </div>
           <div id="help-live-chat-box" class="space-y-2 max-h-48 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
           <form onsubmit="handleHelpLiveChatSubmit(event)" class="flex gap-2">
@@ -856,6 +941,7 @@
     const PAGE_SIZE = 25;
     const MAX_FIRESTORE_BATCH = 450;
     const HIDDEN_QUESTIONS_STORAGE_KEY = "na_hidden_builtin_qids_v1";
+    const LAST_CHAT_SEEN_KEY = "na_last_chat_seen_ts_v1";
 
     let currentUser = null;
     let currentUserProfile = null;
@@ -866,11 +952,14 @@
     let customDirectories = ["Root Bank", "Alpha1t4 Core Bank", "Custom Bank"];
     let cachedUsers = [];
     let detectedDuplicateIds = [];
+    let lastDuplicatePairs = [];
     let selectedAdminQuestionIds = new Set();
     let hiddenBuiltInIds = new Set(JSON.parse(localStorage.getItem(HIDDEN_QUESTIONS_STORAGE_KEY) || "[]"));
     let singleUploadedImageDataUrl = "";
     let currentMode = "study";
     let currentPage = 1;
+    let chatUnsubscribe = null;
+    let latestChatCount = 0;
 
     let mockQuestions = [];
     let mockCurrentIndex = 0;
@@ -916,6 +1005,26 @@
       if (s === "C" || s === "3") return 2;
       if (s === "D" || s === "4") return 3;
       return 0;
+    }
+
+    function inferSpecialtyFromText(text) {
+      const s = String(text || "").toLowerCase();
+      if (/\b(postpartum|perineal|lochia|labor|dilatation|contraction|primipara|multipara|gestation|prenatal|antenatal|preeclampsia|hellp|amniotic|supine hypotensive|fetus|fetal|episiotomy|fundus|oxytocin|placenta|obstetric)\b/.test(s)) {
+        return "Maternal & Newborn";
+      }
+      if (/\b(infant|neonate|newborn|toddler|preschool|pediatric|child|year-old boy|year-old girl|month-old|fontanelle|apnea|epiglottitis|meconium|croup|rsv|immunization|vaccine)\b/.test(s)) {
+        return "Pediatrics";
+      }
+      if (/\b(mg|mcg|mL|dosage|dose|vial|tablet|capsule|infusion|iv push|vancomycin|digoxin|furosemide|insulin|raloxifene|cholestyramine|antidote|trough|side effect|adverse)\b/.test(s)) {
+        return "Pharmacology";
+      }
+      if (/\b(anaphylaxis|shock|intubation|ventilator|defibrillat|cardiac arrest|stemi|dyspnea|spo2|airway|hemorrhage|dic|disseminated intravascular|triage|stroke|sepsis)\b/.test(s)) {
+        return "Critical Care & Emergency";
+      }
+      if (/\b(delegat|informed consent|hipaa|ethics|autonomy|beneficence|maleficence|scope of practice|advance directive|confidentiality|chain of command)\b/.test(s)) {
+        return "Fundamentals & Ethics";
+      }
+      return "Medical-Surgical";
     }
 
     function saveHiddenBuiltInIds() {
@@ -983,8 +1092,75 @@
       document.getElementById("tab-signup").className = `pb-3 px-4 text-sm font-semibold border-b-2 transition ${!isSignIn ? "border-teal-600 text-teal-700" : "border-transparent text-slate-500"}`;
     }
 
+    // --- Support Chat & Notification Badges ---
+    function updateChatUnreadBadges(unreadCount) {
+      ["header-chat-badge", "admin-nav-chat-badge", "admin-tab-chat-badge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (unreadCount > 0) {
+          el.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+    }
+
+    function markSupportChatRead() {
+      try {
+        localStorage.setItem(LAST_CHAT_SEEN_KEY, String(Date.now()));
+      } catch (_) {}
+      updateChatUnreadBadges(0);
+    }
+
+    function startLiveChatNotificationListener() {
+      if (chatUnsubscribe) chatUnsubscribe();
+      try {
+        chatUnsubscribe = db.collection("live_support_chat").orderBy("createdAt", "asc").limit(50).onSnapshot(
+          (snap) => {
+            const lastSeen = parseInt(localStorage.getItem(LAST_CHAT_SEEN_KEY) || "0", 10);
+            let unread = 0;
+            const items = [];
+            snap.forEach(doc => {
+              const d = doc.data();
+              const ts = d.createdAt && typeof d.createdAt.toMillis === "function" ? d.createdAt.toMillis() : 0;
+              if (ts > lastSeen) unread += 1;
+              const isAdmin = (d.sender || "").toLowerCase().includes("admin");
+              items.push(`
+                <div class="p-2 rounded-lg ${isAdmin ? "bg-indigo-50 border border-indigo-200 text-indigo-950" : "bg-white border border-slate-200 text-slate-800"}">
+                  <span class="font-extrabold">${escapeHtml(d.sender || "User")}:</span> ${escapeHtml(d.text || "")}
+                </div>
+              `);
+            });
+
+            const html = items.length ? items.join("") : `<div class="text-slate-400 italic">No chat messages yet. Start a conversation below!</div>`;
+            const helpBox = document.getElementById("help-live-chat-box");
+            const adminBox = document.getElementById("admin-chat-inbox");
+            if (helpBox) helpBox.innerHTML = html;
+            if (adminBox) adminBox.innerHTML = html;
+
+            const modalOpen = !document.getElementById("help-center-modal").classList.contains("hidden");
+            if (modalOpen) {
+              markSupportChatRead();
+            } else {
+              updateChatUnreadBadges(unread);
+              if (latestChatCount > 0 && snap.size > latestChatCount) {
+                const lastDoc = snap.docs[snap.docs.length - 1]?.data();
+                if (lastDoc) {
+                  showToast(`New Support Chat from ${lastDoc.sender || "User"}: ${(lastDoc.text || "").slice(0, 45)}`, "info");
+                }
+              }
+            }
+            latestChatCount = snap.size;
+          },
+          () => {}
+        );
+      } catch (_) {}
+    }
+
     function openHelpCenterModal() {
       document.getElementById("help-center-modal").classList.remove("hidden");
+      markSupportChatRead();
       loadLiveChatMessages();
     }
     function closeHelpCenterModal() { document.getElementById("help-center-modal").classList.add("hidden"); }
@@ -1011,6 +1187,7 @@
           text: msg,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+        markSupportChatRead();
         loadLiveChatMessages();
       } catch (err) {
         showToast("Message queued locally: " + err.message, "warn");
@@ -1104,6 +1281,7 @@
 
     async function handleSignOut() {
       clearInterval(mockTimerInterval);
+      if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
       isGuestDemoMode = false;
       await auth.signOut();
       showAuthView();
@@ -1152,6 +1330,7 @@
       switchMainView("study");
       if (startIn === "exam") startMockTest();
       else setStudyMode("study");
+      startLiveChatNotificationListener();
       lucide.createIcons();
     }
 
@@ -1214,6 +1393,7 @@
       await loadAllQuestions();
       document.getElementById("bank-selector").value = "ALL";
       setStudyMode("study");
+      startLiveChatNotificationListener();
 
       if (isAdmin) {
         monitorFirebaseConnectionSignal();
@@ -1339,11 +1519,19 @@
     function applyFilters() {
       const bankVal = document.getElementById("bank-selector").value;
       const specVal = document.getElementById("specialty-filter").value;
+      const statusVal = document.getElementById("status-filter")?.value || "ALL";
       const searchVal = (document.getElementById("search-input").value || "").trim().toLowerCase();
 
       filteredQuestions = allQuestions.filter(q => {
         if (bankVal !== "ALL" && q.bank !== bankVal) return false;
         if (specVal !== "ALL" && q.specialty !== specVal) return false;
+
+        const att = userProgress.attempted[q.id];
+        if (statusVal === "WRONG" && (!att || att.isCorrect)) return false;
+        if (statusVal === "CORRECT" && (!att || !att.isCorrect)) return false;
+        if (statusVal === "UNATTEMPTED" && !!att) return false;
+        if (statusVal === "BOOKMARKED" && !userProgress.bookmarked[q.id]) return false;
+
         if (searchVal) {
           const hay = `${q.id || ""} ${q.stem || ""} ${(q.options || []).join(" ")} ${q.specialty || ""}`.toLowerCase();
           if (!hay.includes(searchVal)) return false;
@@ -1397,9 +1585,26 @@
       });
     }
 
+    function filterVaccineType(vaxCode) {
+      ["ALL", "LIVE", "INACTIVATED", "TOXOID"].forEach(code => {
+        const btn = document.getElementById(`vax-tab-${code}`);
+        if (btn) {
+          btn.className = code === vaxCode
+            ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-teal-600 text-white"
+            : "px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50";
+        }
+      });
+      document.querySelectorAll("#vaccination-tbody tr").forEach(tr => {
+        const t = tr.getAttribute("data-vaxtype");
+        tr.classList.toggle("hidden", vaxCode !== "ALL" && t !== vaxCode);
+      });
+    }
+
     function setStudyMode(mode) {
       clearInterval(mockTimerInterval);
       currentMode = mode;
+      const statusSel = document.getElementById("status-filter");
+      if (statusSel && mode === "study") statusSel.value = "ALL";
       document.getElementById("mock-banner").classList.add("hidden");
       document.getElementById("mock-exam-container").classList.add("hidden");
       document.getElementById("mock-result-card").classList.add("hidden");
@@ -1412,6 +1617,11 @@
     function startCustomMode(mode) {
       clearInterval(mockTimerInterval);
       currentMode = mode;
+      const statusSel = document.getElementById("status-filter");
+      if (statusSel) {
+        if (mode === "wrong") statusSel.value = "WRONG";
+        else if (mode === "bookmarked") statusSel.value = "BOOKMARKED";
+      }
       document.getElementById("mock-banner").classList.add("hidden");
       document.getElementById("mock-exam-container").classList.add("hidden");
       document.getElementById("mock-result-card").classList.add("hidden");
@@ -1770,6 +1980,7 @@
             : "px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
         }
       });
+      if (tab === "notifications") markSupportChatRead();
       if (tab === "editor" || tab === "import") {
         renderAdminDirectoryManager();
         renderAdminQuestionManager();
@@ -1936,6 +2147,7 @@
       parsedBulkCache = [];
     }
 
+    // Improved parseRawBulkText with validation warnings & keyword specialty detection
     function parseRawBulkText() {
       const rawInputEl = document.getElementById("bulk-raw-input");
       const raw = (rawInputEl?.value || "")
@@ -1955,11 +2167,12 @@
       const blocks = [];
       let currentBlock = [];
 
-      const isQuestionStart = (line) => /^(?:Q(?:uestion)?\s*#?\s*\d+[\).:\-\s]|#\d+[\).:\-\s]|\d+[\).]\s+)/i.test(line);
-      const isOptionLine = (line) => /^(?:\(?[A-Da-d1-4]\)?[\).:\-\s]+)(.+)$/.test(line);
-      const isAnswerLine = (line) => /^(?:Ans(?:wer)?|Correct(?:\s*Ans(?:wer)?|\s*Option)?|Key)\s*[:=\-]?\s*(.+)$/i.test(line);
-      const isSpecLine = (line) => /^(?:Specialty|Subject|Category|Topic)\s*[:=\-]\s*(.+)$/i.test(line);
-      const isRatLine = (line) => /^(?:Rationale|Explanation|Reason|Note)\s*[:=\-]\s*(.+)$/i.test(line);
+      const isQuestionStart = (line) =>
+        /^(?:Q(?:uestion)?\s*#?\s*\d+[\).:\-\s]|#\d+[\).:\-\s]|\d+[\).]\s+)/i.test(line);
+      const isOptionLine = (line) =>
+        /^(?:\(?[A-Da-d1-4]\)?[\).:\-\s]+)(.+)$/.test(line);
+      const isAnswerLine = (line) =>
+        /^(?:Ans(?:wer)?|Correct(?:\s*Ans(?:wer)?|\s*Option)?|Key)\s*[:=\-]?\s*(.+)$/i.test(line);
 
       for (let i = 0; i < linesAll.length; i++) {
         const line = linesAll[i];
@@ -1982,12 +2195,14 @@
       blocks.forEach((lines, idx) => {
         if (lines.length < 3) return;
 
-        let specialty = "Medical-Surgical";
+        let explicitSpecialty = "";
         let rationale = "";
         let correctIdx = 0;
-        let explicitAnswerLetter = null;
+        let hasExplicitAnswer = false;
+        let explicitAnswerLetter = "";
         const options = [];
         const stemLines = [];
+        const warnings = [];
         let readingRationale = false;
 
         lines.forEach(line => {
@@ -2001,16 +2216,21 @@
             const rawAns = ansMatch[1].trim();
             const tokenMatch = rawAns.match(/^[\(\[]?([A-Da-d1-4])[\)\].:\s]?/i);
             const token = tokenMatch ? tokenMatch[1].toUpperCase() : rawAns.charAt(0).toUpperCase();
+
             if ("ABCD".includes(token)) {
               correctIdx = token.charCodeAt(0) - 65;
               explicitAnswerLetter = token;
+              hasExplicitAnswer = true;
             } else if ("1234".includes(token)) {
               correctIdx = parseInt(token, 10) - 1;
               explicitAnswerLetter = String.fromCharCode(65 + correctIdx);
+              hasExplicitAnswer = true;
+            } else {
+              warnings.push(`Unrecognized answer token "${rawAns}"`);
             }
           } else if (specMatch) {
             readingRationale = false;
-            specialty = specMatch[1].trim();
+            explicitSpecialty = specMatch[1].trim();
           } else if (ratMatch) {
             readingRationale = true;
             rationale = ratMatch[1].trim();
@@ -2020,17 +2240,33 @@
             if (/\*\s*$|\[correct\]|\(correct\)/i.test(optText)) {
               optText = optText.replace(/\*\s*$|\[correct\]|\(correct\)/gi, "").trim();
               correctIdx = options.length;
+              explicitAnswerLetter = String.fromCharCode(65 + correctIdx);
+              hasExplicitAnswer = true;
             }
             options.push(optText);
           } else if (readingRationale) {
             rationale = `${rationale} ${line}`.trim();
           } else if (!options.length) {
-            stemLines.push(line.replace(/^(?:Q(?:uestion)?\s*#?\s*\d*[\).:\-\s]*|#\d+[\).:\-\s]*|\d+[\).]\s*)/i, ""));
+            stemLines.push(
+              line.replace(/^(?:Q(?:uestion)?\s*#?\s*\d*[\).:\-\s]*|#\d+[\).:\-\s]*|\d+[\).]\s*)/i, "")
+            );
           }
         });
 
         const stem = stemLines.join(" ").trim();
         if (!stem || options.length < 2) return;
+
+        if (!hasExplicitAnswer) {
+          warnings.push("Missing Answer key (defaulted to A)");
+        }
+        if (options.length > 4) {
+          warnings.push(`${options.length} options found; extra options beyond D trimmed`);
+        } else if (options.length < 4) {
+          warnings.push(`Only ${options.length} options found`);
+        }
+
+        const headerContext = `${lines[0] || ""} ${stem} ${rationale}`;
+        const specialty = explicitSpecialty || inferSpecialtyFromText(headerContext);
 
         const normKey = normalizeForDupCheck(stem);
         const isDup = existingStems.has(normKey) || seenBatchStems.has(normKey);
@@ -2038,6 +2274,9 @@
 
         const finalOptions = options.slice(0, 4);
         const safeCorrect = Math.min(Math.max(0, correctIdx), finalOptions.length - 1);
+        if (safeCorrect !== correctIdx && hasExplicitAnswer) {
+          warnings.push(`Answer ${explicitAnswerLetter} adjusted to fit ${finalOptions.length} options`);
+        }
 
         parsed.push({
           id: `BULK-${Date.now()}-${idx + 1}`,
@@ -2050,14 +2289,18 @@
           correct: safeCorrect,
           rationale,
           isDup,
+          warnings,
+          hasExplicitAnswer,
           answerLabel: explicitAnswerLetter || String.fromCharCode(65 + safeCorrect)
         });
       });
 
       parsedBulkCache = parsed.filter(p => !p.isDup);
       const dupCount = parsed.filter(p => p.isDup).length;
+      const warnCount = parsed.filter(p => p.warnings.length > 0).length;
+
       document.getElementById("bulk-parse-summary").textContent =
-        `Parsed ${parsed.length} valid MCQs (${parsedBulkCache.length} new, ${dupCount} duplicates skipped).`;
+        `Parsed ${parsed.length} valid MCQs (${parsedBulkCache.length} new, ${dupCount} duplicates skipped, ${warnCount} with warnings).`;
       document.getElementById("btn-commit-bulk").disabled = parsedBulkCache.length === 0;
 
       if (!parsed.length) {
@@ -2066,18 +2309,34 @@
         return;
       }
 
-      document.getElementById("parsed-preview-list").innerHTML = parsed.map((p, i) => `
-        <div class="p-2.5 rounded-lg border ${p.isDup ? "border-amber-200 bg-amber-50" : "border-slate-200 bg-slate-50"} space-y-1">
-          <div>
-            <span class="font-bold">#${i + 1} [${escapeHtml(p.specialty)}]</span> ${escapeHtml(p.stem)}
-            <span class="ml-2 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[11px]">Ans: ${escapeHtml(p.answerLabel)}</span>
-            ${p.isDup ? `<span class="ml-2 text-amber-800 font-extrabold">(Duplicate)</span>` : ""}
+      document.getElementById("parsed-preview-list").innerHTML = parsed.map((p, i) => {
+        const rowTone = p.isDup
+          ? "border-amber-300 bg-amber-50"
+          : p.warnings.length > 0
+            ? "border-sky-200 bg-sky-50/50"
+            : "border-slate-200 bg-slate-50";
+
+        return `
+          <div class="p-2.5 rounded-lg border ${rowTone} space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-bold">#${i + 1} [${escapeHtml(p.specialty)}]</span>
+              <span>${escapeHtml(p.stem)}</span>
+              <span class="px-1.5 py-0.5 rounded ${p.hasExplicitAnswer ? "bg-emerald-100 text-emerald-800" : "bg-amber-200 text-amber-950"} font-extrabold text-[11px]">
+                Ans: ${escapeHtml(p.answerLabel)}${p.hasExplicitAnswer ? "" : " (Default)"}
+              </span>
+              ${p.isDup ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[11px]">Duplicate</span>` : ""}
+            </div>
+            ${p.warnings.length ? `
+              <div class="text-[11px] font-semibold text-amber-900">
+                ⚠ ${escapeHtml(p.warnings.join(" • "))}
+              </div>
+            ` : ""}
+            <div class="text-[11px] text-slate-600">
+              ${p.options.map((o, oi) => `<span class="mr-3 ${oi === p.correct ? "font-bold text-emerald-700" : ""}">${String.fromCharCode(65 + oi)}) ${escapeHtml(o)}</span>`).join("")}
+            </div>
           </div>
-          <div class="text-[11px] text-slate-600">
-            ${p.options.map((o, oi) => `<span class="mr-3 ${oi === p.correct ? "font-bold text-emerald-700" : ""}">${String.fromCharCode(65 + oi)}) ${escapeHtml(o)}</span>`).join("")}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function saveParsedToFirestore() {
@@ -2087,7 +2346,7 @@
           const chunk = parsedBulkCache.slice(i, i + MAX_FIRESTORE_BATCH);
           const batch = db.batch();
           chunk.forEach(item => {
-            const { isDup, answerLabel, ...payload } = item;
+            const { isDup, answerLabel, warnings, hasExplicitAnswer, ...payload } = item;
             const ref = db.collection("questions").doc(payload.id);
             batch.set(ref, payload);
           });
@@ -2169,35 +2428,90 @@
       }
     }
 
+    // Improved Duplicate Question Scanner (Exact + Word-Overlap Similarity)
     function scanDuplicateQuestions() {
-      const seen = new Map();
+      const seenExact = new Map();
       const dups = [];
       detectedDuplicateIds = [];
+      const dupIdSet = new Set();
+
+      const tokenize = (text) => new Set(
+        normalizeForDupCheck(text).split(" ").filter(w => w.length > 3)
+      );
+
+      const jaccard = (setA, setB) => {
+        if (!setA.size || !setB.size) return 0;
+        let inter = 0;
+        setA.forEach(w => { if (setB.has(w)) inter += 1; });
+        return inter / (setA.size + setB.size - inter);
+      };
+
+      const tokenCache = [];
 
       allQuestions.forEach(q => {
         const key = normalizeForDupCheck(q.stem);
         if (!key) return;
-        if (seen.has(key)) {
-          dups.push({ original: seen.get(key), duplicate: q });
-          detectedDuplicateIds.push(q.id);
-        } else {
-          seen.set(key, q);
+
+        if (seenExact.has(key)) {
+          dups.push({ original: seenExact.get(key), duplicate: q, type: "Exact" });
+          if (!dupIdSet.has(q.id)) {
+            dupIdSet.add(q.id);
+            detectedDuplicateIds.push(q.id);
+          }
+          return;
         }
+        seenExact.set(key, q);
+
+        const qTokens = tokenize(q.stem);
+        for (let i = 0; i < tokenCache.length; i++) {
+          const prev = tokenCache[i];
+          if (Math.abs(qTokens.size - prev.tokens.size) > 4) continue;
+          const sim = jaccard(qTokens, prev.tokens);
+          if (sim >= 0.85) {
+            dups.push({ original: prev.q, duplicate: q, type: `Similar (${Math.round(sim * 100)}%)` });
+            if (!dupIdSet.has(q.id)) {
+              dupIdSet.add(q.id);
+              detectedDuplicateIds.push(q.id);
+            }
+            break;
+          }
+        }
+        tokenCache.push({ q, tokens: qTokens });
       });
 
+      lastDuplicatePairs = dups;
+      renderDuplicateScanResults();
+    }
+
+    function renderDuplicateScanResults() {
       const box = document.getElementById("admin-duplicate-scan-results");
       const delAllBtn = document.getElementById("btn-delete-all-dups");
-      if (!dups.length) {
+      const filterTerm = (document.getElementById("admin-dup-search")?.value || "").trim().toLowerCase();
+
+      if (!lastDuplicatePairs.length) {
         delAllBtn.classList.add("hidden");
-        box.innerHTML = `<div class="text-emerald-800 font-bold">✓ Zero duplicate questions found across all ${allQuestions.length.toLocaleString()} MCQs.</div>`;
+        box.innerHTML = `<div class="text-emerald-800 font-bold">✓ Zero duplicate or near-duplicate questions found across all ${allQuestions.length.toLocaleString()} MCQs.</div>`;
         return;
       }
 
+      const visiblePairs = lastDuplicatePairs.filter(item => {
+        if (!filterTerm) return true;
+        return `${item.duplicate.id} ${item.duplicate.stem} ${item.original.id} ${item.type}`.toLowerCase().includes(filterTerm);
+      });
+
       delAllBtn.classList.toggle("hidden", detectedDuplicateIds.length === 0);
-      box.innerHTML = dups.map(item => `
+      if (!visiblePairs.length) {
+        box.innerHTML = `<div class="text-slate-500 italic">No duplicate pairs match "${escapeHtml(filterTerm)}".</div>`;
+        return;
+      }
+
+      box.innerHTML = visiblePairs.map(item => `
         <div class="p-2.5 rounded-lg border border-amber-200 bg-amber-50 flex items-center justify-between gap-2">
-          <span class="truncate text-slate-800">Duplicate: <strong>${escapeHtml(item.duplicate.id)}</strong> — ${escapeHtml(item.duplicate.stem)}</span>
-          <button type="button" onclick="deleteAnyQuestion('${escapeHtml(item.duplicate.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0">Delete</button>
+          <div class="min-w-0">
+            <span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[10px] mr-1">${escapeHtml(item.type)}</span>
+            <span class="truncate text-slate-800"><strong>${escapeHtml(item.duplicate.id)}</strong> (matches ${escapeHtml(item.original.id)}) — ${escapeHtml(item.duplicate.stem)}</span>
+          </div>
+          <button type="button" onclick="deleteAnyQuestion('${escapeHtml(item.duplicate.id)}'); lastDuplicatePairs = lastDuplicatePairs.filter(p => p.duplicate.id !== '${escapeHtml(item.duplicate.id)}'); renderDuplicateScanResults();" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0">Delete</button>
         </div>
       `).join("");
     }
@@ -2207,11 +2521,13 @@
         await deleteAnyQuestion(qid, true);
       }
       detectedDuplicateIds = [];
+      lastDuplicatePairs = [];
       document.getElementById("btn-delete-all-dups").classList.add("hidden");
       showToast("Removed all detected duplicates", "success");
       syncBankSelectorOptions();
       applyFilters();
       renderAdminQuestionManager();
+      renderDuplicateScanResults();
     }
 
     function createQuestionDirectory() {
