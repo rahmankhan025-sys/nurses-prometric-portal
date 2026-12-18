@@ -1027,6 +1027,31 @@
       return "Medical-Surgical";
     }
 
+    function hashSeedString(str) {
+      let h = 2166136261;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function rebalanceQuestionOptions(options, correctIdx, seedKey) {
+      if (!Array.isArray(options) || options.length < 2) {
+        return { options, correct: correctIdx };
+      }
+      const n = options.length;
+      const safeCorrect = Math.min(Math.max(0, Number(correctIdx) || 0), n - 1);
+      const targetIdx = hashSeedString(seedKey) % n;
+      const shift = (targetIdx - safeCorrect + n) % n;
+      const rotated = new Array(n);
+      for (let i = 0; i < n; i++) {
+        rotated[(i + shift) % n] = options[i];
+      }
+      return { options: rotated, correct: targetIdx };
+    }
+
     function saveHiddenBuiltInIds() {
       try {
         localStorage.setItem(HIDDEN_QUESTIONS_STORAGE_KEY, JSON.stringify(Array.from(hiddenBuiltInIds)));
@@ -1446,7 +1471,16 @@
         const key = normalizeForDupCheck(item.stem);
         if (!key || seen.has(key)) return;
         seen.add(key);
-        combined.push(item);
+        const rebalanced = rebalanceQuestionOptions(
+          item.options,
+          normalizeLetterOrIndex(item.correct ?? item.correctOption ?? item.answer),
+          item.id || item.stem
+        );
+        combined.push({
+          ...item,
+          options: rebalanced.options,
+          correct: rebalanced.correct
+        });
       };
 
       ROOT_BANK_SEEDS.forEach(pushUnique);
@@ -2511,23 +2545,59 @@
             <span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[10px] mr-1">${escapeHtml(item.type)}</span>
             <span class="truncate text-slate-800"><strong>${escapeHtml(item.duplicate.id)}</strong> (matches ${escapeHtml(item.original.id)}) — ${escapeHtml(item.duplicate.stem)}</span>
           </div>
-          <button type="button" onclick="deleteAnyQuestion('${escapeHtml(item.duplicate.id)}'); lastDuplicatePairs = lastDuplicatePairs.filter(p => p.duplicate.id !== '${escapeHtml(item.duplicate.id)}'); renderDuplicateScanResults();" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0">Delete</button>
+          <button type="button" onclick="deleteAnyQuestion(decodeURIComponent('${encodeURIComponent(item.duplicate.id)}'))" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0">Delete</button>
         </div>
       `).join("");
     }
 
-    async function deleteAllDuplicateQuestions() {
-      for (const qid of detectedDuplicateIds) {
-        await deleteAnyQuestion(qid, true);
+    async function bulkDeleteQuestionIds(ids) {
+      const uniqueIds = Array.from(new Set((ids || []).filter(Boolean)));
+      if (!uniqueIds.length) return;
+
+      const idSet = new Set(uniqueIds);
+      const customIds = [];
+
+      uniqueIds.forEach((qid) => {
+        const target = allQuestions.find((q) => q.id === qid);
+        if (target && target.bank === "CUSTOM") {
+          customIds.push(qid);
+        } else {
+          hiddenBuiltInIds.add(qid);
+        }
+      });
+      saveHiddenBuiltInIds();
+
+      for (let i = 0; i < customIds.length; i += MAX_FIRESTORE_BATCH) {
+        const chunk = customIds.slice(i, i + MAX_FIRESTORE_BATCH);
+        const batch = db.batch();
+        chunk.forEach((qid) => batch.delete(db.collection("questions").doc(qid)));
+        await batch.commit();
       }
-      detectedDuplicateIds = [];
-      lastDuplicatePairs = [];
-      document.getElementById("btn-delete-all-dups").classList.add("hidden");
-      showToast("Removed all detected duplicates", "success");
-      syncBankSelectorOptions();
-      applyFilters();
-      renderAdminQuestionManager();
-      renderDuplicateScanResults();
+
+      allQuestions = allQuestions.filter((q) => !idSet.has(q.id));
+      detectedDuplicateIds = detectedDuplicateIds.filter((id) => !idSet.has(id));
+      lastDuplicatePairs = lastDuplicatePairs.filter((p) => !idSet.has(p.duplicate.id));
+      idSet.forEach((id) => selectedAdminQuestionIds.delete(id));
+    }
+
+    async function deleteAllDuplicateQuestions() {
+      const btn = document.getElementById("btn-delete-all-dups");
+      if (!detectedDuplicateIds.length) return;
+      if (btn) btn.disabled = true;
+      try {
+        const count = detectedDuplicateIds.length;
+        await bulkDeleteQuestionIds(detectedDuplicateIds);
+        if (btn) btn.classList.add("hidden");
+        showToast(`Removed ${count} duplicate question(s)`, "success");
+        syncBankSelectorOptions();
+        applyFilters();
+        renderAdminQuestionManager();
+        renderDuplicateScanResults();
+      } catch (err) {
+        showToast("Bulk duplicate delete failed: " + err.message, "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function createQuestionDirectory() {
@@ -2598,20 +2668,26 @@
     }
 
     async function deleteSelectedAdminQuestions() {
+      const btn = document.getElementById("btn-delete-selected-q");
       if (!selectedAdminQuestionIds.size) {
         showToast("Select at least one question to delete.", "warn");
         return;
       }
-      const ids = Array.from(selectedAdminQuestionIds);
-      for (const qid of ids) {
-        await deleteAnyQuestion(qid, true);
+      if (btn) btn.disabled = true;
+      try {
+        const ids = Array.from(selectedAdminQuestionIds);
+        await bulkDeleteQuestionIds(ids);
+        updateSelectedQuestionCountBadge();
+        syncBankSelectorOptions();
+        applyFilters();
+        renderAdminQuestionManager();
+        renderDuplicateScanResults();
+        showToast(`Deleted ${ids.length} question(s)`, "success");
+      } catch (err) {
+        showToast("Bulk delete failed: " + err.message, "error");
+      } finally {
+        if (btn) btn.disabled = false;
       }
-      selectedAdminQuestionIds.clear();
-      updateSelectedQuestionCountBadge();
-      syncBankSelectorOptions();
-      applyFilters();
-      renderAdminQuestionManager();
-      showToast(`Deleted ${ids.length} question(s)`, "success");
     }
 
     function renderAdminQuestionManager() {
@@ -2651,23 +2727,13 @@
     }
 
     async function deleteAnyQuestion(qid, silent = false) {
-      const target = allQuestions.find(q => q.id === qid);
-      if (target && target.bank !== "CUSTOM") {
-        hiddenBuiltInIds.add(qid);
-        saveHiddenBuiltInIds();
-      }
-      try {
-        await db.collection("questions").doc(qid).delete();
-      } catch (_) {}
-
-      allQuestions = allQuestions.filter(q => q.id !== qid);
-      selectedAdminQuestionIds.delete(qid);
-
+      await bulkDeleteQuestionIds([qid]);
       if (!silent) {
         showToast("Question deleted", "success");
         syncBankSelectorOptions();
         applyFilters();
         renderAdminQuestionManager();
+        renderDuplicateScanResults();
       }
     }
 
