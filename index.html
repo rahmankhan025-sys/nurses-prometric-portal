@@ -1037,19 +1037,26 @@
       return h >>> 0;
     }
 
-    function rebalanceQuestionOptions(options, correctIdx, seedKey) {
-      if (!Array.isArray(options) || options.length < 2) {
-        return { options, correct: correctIdx };
+    function rebalanceQuestionOptions(options, correctIdx) {
+      return {
+        options: Array.isArray(options) ? [...options] : [],
+        correct: normalizeLetterOrIndex(correctIdx)
+      };
+    }
+
+    function resolveQuestionCorrectIndex(item) {
+      const opts = Array.isArray(item.options) ? item.options : [];
+      if (item.correctText) {
+        const target = String(item.correctText).trim().toLowerCase();
+        const foundIdx = opts.findIndex((o) => String(o).trim().toLowerCase() === target);
+        if (foundIdx !== -1) return foundIdx;
       }
-      const n = options.length;
-      const safeCorrect = Math.min(Math.max(0, Number(correctIdx) || 0), n - 1);
-      const targetIdx = hashSeedString(seedKey) % n;
-      const shift = (targetIdx - safeCorrect + n) % n;
-      const rotated = new Array(n);
-      for (let i = 0; i < n; i++) {
-        rotated[(i + shift) % n] = options[i];
-      }
-      return { options: rotated, correct: targetIdx };
+      const raw = item.correct ?? item.correctOption ?? item.answer;
+      if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < opts.length) return raw;
+      const s = String(raw ?? "").trim().toUpperCase();
+      const letterIdx = ["A", "B", "C", "D", "E"].indexOf(s);
+      if (letterIdx !== -1 && letterIdx < opts.length) return letterIdx;
+      return 0;
     }
 
     function saveHiddenBuiltInIds() {
@@ -1466,37 +1473,34 @@
     async function loadAllQuestions() {
       const seen = new Set();
       const combined = [];
-      const pushUnique = (item, allowRebalance = true) => {
+      const pushUnique = (item, allowRebalance = false) => {
         if (!item || hiddenBuiltInIds.has(item.id)) return;
         const key = normalizeForDupCheck(item.stem);
         if (!key || seen.has(key)) return;
         seen.add(key);
 
-        const normalizedCorrect = normalizeLetterOrIndex(
-          item.correct ?? item.correctOption ?? item.answer
-        );
+        const normalizedCorrect = resolveQuestionCorrectIndex(item);
+        const safeOptions = Array.isArray(item.options) ? [...item.options] : [];
 
         if (allowRebalance) {
-          const rebalanced = rebalanceQuestionOptions(
-            item.options,
-            normalizedCorrect,
-            item.id || item.stem
-          );
+          const rebalanced = rebalanceQuestionOptions(safeOptions, normalizedCorrect);
           combined.push({
             ...item,
             options: rebalanced.options,
-            correct: rebalanced.correct
+            correct: rebalanced.correct,
+            correctText: rebalanced.options[rebalanced.correct] ?? item.correctText ?? ""
           });
         } else {
           combined.push({
             ...item,
-            options: Array.isArray(item.options) ? [...item.options] : [],
-            correct: normalizedCorrect
+            options: safeOptions,
+            correct: normalizedCorrect,
+            correctText: safeOptions[normalizedCorrect] ?? item.correctText ?? ""
           });
         }
       };
 
-      ROOT_BANK_SEEDS.forEach(pushUnique);
+      ROOT_BANK_SEEDS.forEach((item) => pushUnique(item, false));
 
       if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS)) {
         window.ALPHA1T4_BANK_QUESTIONS.forEach((item, idx) => {
@@ -1506,18 +1510,18 @@
             bank: "ALPHA_1T4",
             directory: "Alpha1t4 Core Bank",
             bankLabel: "Alpha1t4 Core Bank",
-            correct: normalizeLetterOrIndex(item.correct ?? item.correctOption ?? item.answer)
-          });
+            correct: resolveQuestionCorrectIndex(item)
+          }, false);
         });
       }
 
-      buildDemo30Bank().forEach(pushUnique);
+      buildDemo30Bank().forEach((item) => pushUnique(item, false));
 
       try {
         const snap = await db.collection("questions").get();
         snap.forEach(doc => {
           const d = doc.data();
-          const fixedCorrect = normalizeLetterOrIndex(d.correct ?? d.correctOption ?? d.answer);
+          const fixedCorrect = resolveQuestionCorrectIndex(d);
           const item = {
             id: doc.id,
             bank: d.bank || "CUSTOM",
@@ -2394,6 +2398,7 @@
           const batch = db.batch();
           chunk.forEach(item => {
             const { isDup, answerLabel, warnings, hasExplicitAnswer, ...payload } = item;
+            payload.correctText = Array.isArray(payload.options) ? (payload.options[payload.correct] ?? "") : "";
             const ref = db.collection("questions").doc(payload.id);
             batch.set(ref, payload);
           });
@@ -2459,6 +2464,7 @@
         stem,
         options,
         correct,
+        correctText: options[correct] ?? "",
         rationale,
         ...(imageUrl ? { imageUrl } : {})
       };
@@ -2767,10 +2773,12 @@
       const target = allQuestions.find(q => q.id === qid);
       if (!target) return;
 
+      const correctText = Array.isArray(target.options) ? (target.options[idx] ?? "") : "";
       target.correct = idx;
+      target.correctText = correctText;
       if (target.bank === "CUSTOM") {
         try {
-          await db.collection("questions").doc(qid).set({ correct: idx }, { merge: true });
+          await db.collection("questions").doc(qid).set({ correct: idx, correctText }, { merge: true });
           showToast(`Updated ${qid} answer to ${String.fromCharCode(65 + idx)}`, "success");
         } catch (err) {
           showToast("Firestore update failed: " + err.message, "error");
