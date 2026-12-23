@@ -949,17 +949,30 @@
 
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === "function") {
-        window.refreshIcons();
+        window.lucide.createIcons();
       }
     }
+    let portalInitialized = false;
     window.__onAlphaBankHydrated = () => {
-      if (typeof allQuestions !== "undefined" && allQuestions.length && typeof loadAllQuestions === "function") {
+      if (portalInitialized && Array.isArray(allQuestions) && allQuestions.length && typeof loadAllQuestions === "function") {
         loadAllQuestions();
       }
     };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+
+    function initFirebasePortal() {
+      if (firebaseReady) return true;
+      if (typeof window.firebase === "undefined" || !firebase.apps) return false;
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      auth = firebase.auth();
+      db = firebase.firestore();
+      firebaseReady = true;
+      return true;
+    }
 
     const ADMIN_EMAILS = ["admin@nursesabroad.org", "admin@nursesabroad.com", "rahmankhan@nursesabroad.com"];
     const SUPPORT_WHATSAPP = "971505064645";
@@ -2908,20 +2921,34 @@
       renderAdminQuestionManager();
     }
 
-    function bootPortalAuth() {
-      auth.onAuthStateChanged(async (user) => {
-        currentUser = user;
-        if (user) {
-          await evaluateUserAccess(user);
-        } else if (!isGuestDemoMode) {
+    let authListenerAttached = false;
+    function bootPortalAuth(attempt = 0) {
+      if (!initFirebasePortal()) {
+        if (attempt < 50) {
+          setTimeout(() => bootPortalAuth(attempt + 1), 100);
+        } else {
           showAuthView();
         }
         refreshIcons();
-      });
+        return;
+      }
+      portalInitialized = true;
+      if (!authListenerAttached) {
+        authListenerAttached = true;
+        auth.onAuthStateChanged(async (user) => {
+          currentUser = user;
+          if (user) {
+            await evaluateUserAccess(user);
+          } else if (!isGuestDemoMode) {
+            showAuthView();
+          }
+          refreshIcons();
+        });
+      }
       refreshIcons();
     }
     if (document.readyState === "complete") bootPortalAuth();
-    else window.addEventListener("load", bootPortalAuth, { once: true });
+    else window.addEventListener("load", () => bootPortalAuth(), { once: true });
   </script>
 </body>
 </html>
