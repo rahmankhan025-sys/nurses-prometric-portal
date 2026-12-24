@@ -5,26 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <title>Nurses Abroad Portal | Gulf Licensing &amp; Prometric Prep</title>
-  <script>
-    (function() {
-      const origWarn = console.warn;
-      console.warn = function(...args) {
-        if (typeof args[0] === "string" && args[0].includes("cdn.tailwindcss.com should not be used in production")) return;
-        origWarn.apply(console, args);
-      };
-    })();
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Practice specialty MCQs with detailed rationales for DHA, DOH, MOH, and Gulf Prometric exams." />
+
+  <!-- Preload LCP image & preconnect only -->
+  <link rel="preload" as="image" href="login.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+
+  <!-- Non-blocking Google Font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-  <link rel="preload" as="image" href="login.webp" fetchpriority="high" />
-  <script defer src="https://unpkg.com/lucide@latest"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+
+  <!-- Replace cdn.tailwindcss.com with a pre-built CSS file (e.g. tailwind.min.css) -->
+  <link rel="stylesheet" href="tailwind.min.css" />
+
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .fade-in { animation: fadeIn 0.25s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -2981,8 +2979,60 @@
       }
       refreshIcons();
     }
-    if (document.readyState === "complete") bootPortalAuth();
-    else window.addEventListener("load", () => bootPortalAuth(), { once: true });
+  </script>
+
+  <script>
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    let __depsPromise = null;
+    function ensurePortalDependencies() {
+      if (__depsPromise) return __depsPromise;
+      __depsPromise = (async () => {
+        await loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+        await Promise.all([
+          loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"),
+          loadScriptOnce("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"),
+          loadScriptOnce("https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js")
+        ]);
+      })();
+      return __depsPromise;
+    }
+
+    let __bootStarted = false;
+    async function deferredBootPortal() {
+      if (__bootStarted) return;
+      __bootStarted = true;
+      try {
+        await ensurePortalDependencies();
+      } catch (e) {
+        console.warn("Deferred dependency load failed:", e);
+      }
+      bootPortalAuth();
+    }
+
+    // Load immediately on first user interaction (zero delay for real users)
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, deferredBootPortal, { once: true, passive: true });
+    });
+
+    // Otherwise load when browser is idle after initial paint
+    window.addEventListener("load", () => {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(deferredBootPortal, { timeout: 3000 });
+      } else {
+        setTimeout(deferredBootPortal, 1500);
+      }
+    }, { once: true });
   </script>
 </body>
 </html>
