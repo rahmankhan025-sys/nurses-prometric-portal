@@ -1705,25 +1705,27 @@
       buildDemo30Bank().forEach((item) => pushUnique(item, false));
 
 if (!isGuestDemoMode && currentUser) {
-  try {
-    const snap = await db.collection("questions").get();
-    snap.forEach(doc => {
-      const d = doc.data();
-      const fixedCorrect = resolveQuestionCorrectIndex(d);
-      const item = {
-        id: doc.id,
-        bank: d.bank || "CUSTOM",
-        directory: d.directory || "Custom Bank",
-        bankLabel: d.bankLabel || d.directory || "Custom Bank",
-        ...d,
-        correct: fixedCorrect
-      };
-      pushUnique(item, false);
-    });
-  } catch (e) {
-    if (e?.code !== "permission-denied") {
-      console.warn("Firestore questions fallback:", e.message);
-    }
+        try {
+          const snap = await db.collection("questions").get();
+          snap.forEach(doc => {
+            const d = doc.data();
+            const fixedCorrect = resolveQuestionCorrectIndex(d);
+            const item = {
+              id: doc.id,
+              bank: d.bank || "CUSTOM",
+              directory: d.directory || "Custom Bank",
+              bankLabel: d.bankLabel || d.directory || "Custom Bank",
+              ...d,
+              correct: fixedCorrect
+            };
+            pushUnique(item, false);
+          });
+        } catch (e) {
+          if (e?.code !== "permission-denied") {
+            console.warn("Firestore questions fallback:", e.message);
+          }
+        }
+      }
 
       allQuestions = combined;
       syncBankSelectorOptions();
