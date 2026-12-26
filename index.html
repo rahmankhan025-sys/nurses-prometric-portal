@@ -338,13 +338,17 @@
 
       <!-- PROGRESS & TOOLS VIEW -->
       <section id="progress-view" class="hidden space-y-6">
-        <!-- Progress Banner (progress-bar.webp) -->
+        <!-- Progress Banner -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">Progress Tracker &amp; Clinical Tools</h2>
-            <p class="text-xs text-slate-500">Review specialty accuracy, recent attempts, and nursing dosage calculators.</p>
+            <p class="text-xs text-slate-500">Review specialty accuracy, recent attempts, nursing calculators, 2026 NGN lab values &amp; vaccination chart.</p>
           </div>
-          <img src="progress-bar.webp" alt="Progress Bar" loading="lazy" class="h-10 sm:h-12 rounded-xl object-contain border border-slate-100" />
+        </div>
+
+        <!-- progress-bar.webp placed cleanly across the marked red area -->
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <img src="progress-bar.webp" alt="Progress Bar Banner" loading="lazy" class="w-full max-h-40 object-cover rounded-xl" />
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -387,6 +391,254 @@
             <input type="number" id="calc-wt-kg" step="any" placeholder="Weight (kg)" oninput="calcWeightDose()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
             <input type="number" id="calc-wt-mgkg" step="any" placeholder="Ordered mg per kg" oninput="calcWeightDose()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
             <div id="calc-wt-result" class="text-xs font-extrabold text-amber-800 bg-amber-50 p-2.5 rounded-lg">Result: —</div>
+          </div>
+        </div>
+
+        <!-- 2026 NGN Reference Sheet - Normal & Critical Lab Values -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">2026 NGN Reference Sheet — Normal &amp; Critical Lab Values</h3>
+              <p class="text-xs text-slate-500">Quick clinical reference for NCLEX-RN, DHA, DOH, MOH &amp; Prometric exams.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-extrabold">Red = Critical Alert</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px]">
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3">Lab Test</th>
+                  <th class="py-2.5 px-3">Normal Range</th>
+                  <th class="py-2.5 px-3">Critical Low / High</th>
+                  <th class="py-2.5 px-3">Key Nursing Alert</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">Electrolytes</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Sodium (Na⁺)</td>
+                  <td class="py-2 px-3">136–145 mEq/L</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;120 / &gt;160 mEq/L</td>
+                  <td class="py-2 px-3 text-slate-600">Seizure precautions, neuro checks, fluid balance.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">Electrolytes</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Potassium (K⁺)</td>
+                  <td class="py-2 px-3">3.5–5.0 mEq/L</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;2.5 / &gt;6.5 mEq/L</td>
+                  <td class="py-2 px-3 text-slate-600">Cardiac telemetry! Never give IV push KCl.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">Electrolytes</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Calcium (Ca²⁺)</td>
+                  <td class="py-2 px-3">9.0–10.5 mg/dL</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;6.0 / &gt;13.0 mg/dL</td>
+                  <td class="py-2 px-3 text-slate-600">Check Chvostek’s/Trousseau’s signs post-thyroidectomy.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">Electrolytes</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Magnesium (Mg²⁺)</td>
+                  <td class="py-2 px-3">1.3–2.1 mEq/L</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;1.0 / &gt;4.0 mEq/L</td>
+                  <td class="py-2 px-3 text-slate-600">Monitor DTRs &amp; RR; antidote is Calcium Gluconate.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">ABG</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Blood pH</td>
+                  <td class="py-2 px-3">7.35–7.45</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;7.20 / &gt;7.60</td>
+                  <td class="py-2 px-3 text-slate-600">ROME method (Respiratory Opposite, Metabolic Equal).</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">ABG</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">PaCO₂ / HCO₃⁻</td>
+                  <td class="py-2 px-3">35–45 mmHg / 22–26 mEq/L</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;20 or &gt;70 / &lt;10 or &gt;40</td>
+                  <td class="py-2 px-3 text-slate-600">Assess airway, breathing rate, and oxygenation.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">ABG</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">PaO₂ / SpO₂</td>
+                  <td class="py-2 px-3">80–100 mmHg / 95–100%</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;50 mmHg / &lt;90%</td>
+                  <td class="py-2 px-3 text-slate-600">Apply supplemental O₂ and raise HOB immediately.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">CBC</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">WBC</td>
+                  <td class="py-2 px-3">5,000–10,000/mm³</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;2,000 / &gt;30,000/mm³</td>
+                  <td class="py-2 px-3 text-slate-600">Low = neutropenic precautions; High = infection/sepsis.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">CBC</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Hemoglobin (Hgb)</td>
+                  <td class="py-2 px-3">M: 14–18 / F: 12–16 g/dL</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;7.0 g/dL</td>
+                  <td class="py-2 px-3 text-slate-600">Anticipate PRBC transfusion; monitor for hypoxia.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">CBC</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Platelets</td>
+                  <td class="py-2 px-3">150,000–400,000/mm³</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;50,000 / &gt;1,000,000</td>
+                  <td class="py-2 px-3 text-slate-600">Bleeding precautions (soft toothbrush, avoid IM/NSAIDs).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">Coagulation</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">INR (Warfarin)</td>
+                  <td class="py-2 px-3">0.8–1.1 (Ther: 2.0–3.0)</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&gt;4.5</td>
+                  <td class="py-2 px-3 text-slate-600">Antidote: Vitamin K (phytonadione).</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">Coagulation</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">aPTT (Heparin)</td>
+                  <td class="py-2 px-3">30–40 sec (Ther: 60–80 sec)</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&gt;100 sec</td>
+                  <td class="py-2 px-3 text-slate-600">Antidote: Protamine sulfate.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">Renal / Metabolic</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Glucose (Fasting)</td>
+                  <td class="py-2 px-3">70–100 mg/dL</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&lt;50 / &gt;400 mg/dL</td>
+                  <td class="py-2 px-3 text-slate-600">Low = Rule of 15 / D50 IV; High = IV fluids &amp; insulin.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">Renal / Metabolic</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Creatinine / BUN</td>
+                  <td class="py-2 px-3">0.6–1.2 / 10–20 mg/dL</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">Cr &gt;4.0 / BUN &gt;80</td>
+                  <td class="py-2 px-3 text-slate-600">Hold nephrotoxic drugs (vancomycin, NSAIDs, contrast).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-700">Therapeutic Drug</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Digoxin</td>
+                  <td class="py-2 px-3">0.5–2.0 ng/mL</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&gt;2.0 ng/mL</td>
+                  <td class="py-2 px-3 text-slate-600">Hold if HR &lt;60 bpm; watch for yellow halos &amp; low K⁺.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-bold text-slate-700">Therapeutic Drug</td>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Lithium</td>
+                  <td class="py-2 px-3">0.6–1.2 mEq/L</td>
+                  <td class="py-2 px-3 font-bold text-rose-700">&gt;1.5–2.0 mEq/L</td>
+                  <td class="py-2 px-3 text-slate-600">Maintain normal sodium &amp; hydration; watch tremors.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Vaccination Chart -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Pediatric &amp; Adult Vaccination Chart</h3>
+              <p class="text-xs text-slate-500">Vaccine type, recommended dose timing, route, and high-yield exam considerations.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-extrabold">Immunization Guide</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[10px]">
+                  <th class="py-2.5 px-3">Vaccine</th>
+                  <th class="py-2.5 px-3">Type</th>
+                  <th class="py-2.5 px-3">Route &amp; Site</th>
+                  <th class="py-2.5 px-3">Dose Timing / Schedule</th>
+                  <th class="py-2.5 px-3">Key Nursing Note</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Hepatitis B (HepB)</td>
+                  <td class="py-2 px-3">Inactivated (Recombinant)</td>
+                  <td class="py-2 px-3">IM (Vastus lateralis)</td>
+                  <td class="py-2 px-3">Birth, 1–2 mo, 6–18 mo</td>
+                  <td class="py-2 px-3 text-slate-600">Given within 24 hrs of birth.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">Rotavirus (RV)</td>
+                  <td class="py-2 px-3">Live attenuated</td>
+                  <td class="py-2 px-3">PO (Oral)</td>
+                  <td class="py-2 px-3">2, 4, (6) mo</td>
+                  <td class="py-2 px-3 text-slate-600">Do not start after 15 wks; watch for intussusception.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">DTaP</td>
+                  <td class="py-2 px-3">Inactivated / Toxoid</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">2, 4, 6 mo; 15–18 mo; 4–6 yr</td>
+                  <td class="py-2 px-3 text-slate-600">Tdap booster at 11–12 yr &amp; every pregnancy (27–36 wks).</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">Hib</td>
+                  <td class="py-2 px-3">Conjugate (Inactivated)</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">2, 4, (6) mo; 12–15 mo</td>
+                  <td class="py-2 px-3 text-slate-600">Prevents epiglottitis &amp; bacterial meningitis.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">PCV15 / PCV20</td>
+                  <td class="py-2 px-3">Conjugate (Inactivated)</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">2, 4, 6 mo; 12–15 mo</td>
+                  <td class="py-2 px-3 text-slate-600">Pneumococcal protection; adults 65+ also recommended.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">IPV (Polio)</td>
+                  <td class="py-2 px-3">Inactivated</td>
+                  <td class="py-2 px-3">IM or SubQ</td>
+                  <td class="py-2 px-3">2, 4 mo; 6–18 mo; 4–6 yr</td>
+                  <td class="py-2 px-3 text-slate-600">Safe in immunocompromised clients.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">MMR</td>
+                  <td class="py-2 px-3">Live attenuated</td>
+                  <td class="py-2 px-3">SubQ</td>
+                  <td class="py-2 px-3">12–15 mo; 4–6 yr</td>
+                  <td class="py-2 px-3 text-slate-600">Contraindicated in pregnancy &amp; severe immunodeficiency.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">Varicella (VAR)</td>
+                  <td class="py-2 px-3">Live attenuated</td>
+                  <td class="py-2 px-3">SubQ</td>
+                  <td class="py-2 px-3">12–15 mo; 4–6 yr</td>
+                  <td class="py-2 px-3 text-slate-600">Avoid pregnancy for at least 1 month after vaccine.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">Hepatitis A (HepA)</td>
+                  <td class="py-2 px-3">Inactivated</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">12–23 mo (2 doses, 6 mo apart)</td>
+                  <td class="py-2 px-3 text-slate-600">Fecal-oral transmission protection.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">Influenza (IIV)</td>
+                  <td class="py-2 px-3">Inactivated</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">Annual starting at 6 mo</td>
+                  <td class="py-2 px-3 text-slate-600">Safe for pregnant clients &amp; egg allergy (most formulations).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">HPV</td>
+                  <td class="py-2 px-3">Inactivated (Recombinant)</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">11–12 yr (2–3 dose series)</td>
+                  <td class="py-2 px-3 text-slate-600">Observe 15 min post-injection for syncope.</td>
+                </tr>
+                <tr class="bg-slate-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-900">MenACWY</td>
+                  <td class="py-2 px-3">Conjugate (Inactivated)</td>
+                  <td class="py-2 px-3">IM</td>
+                  <td class="py-2 px-3">11–12 yr; booster at 16 yr</td>
+                  <td class="py-2 px-3 text-slate-600">Key for college dormitories &amp; military recruits.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
