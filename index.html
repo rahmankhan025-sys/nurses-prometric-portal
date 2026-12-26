@@ -33,7 +33,7 @@
   <!-- AUTH VIEW -->
   <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900">
     <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-slate-200/60">
-      <!-- Left Hero Panel -->
+      <!-- Left Hero Panel (login.webp kept in same place) -->
       <div class="relative bg-slate-900 text-white p-8 flex flex-col justify-between min-h-[280px]">
         <img src="login.webp" alt="Nurses Abroad Portal" class="absolute inset-0 w-full h-full object-cover opacity-40" />
         <div class="relative z-10 flex items-center gap-3">
@@ -44,7 +44,6 @@
           </div>
         </div>
         <div class="relative z-10 space-y-3 mt-8">
-          <img src="intro.webp" alt="Academy Intro" loading="lazy" class="w-full max-h-40 object-cover rounded-2xl border border-white/20 shadow-md" />
           <h2 class="text-2xl font-extrabold leading-tight">Master Gulf &amp; Global Nursing Licensing Exams</h2>
           <p class="text-xs text-slate-200 leading-relaxed">Practice with balanced clinical MCQs in Root Bank, timed mock exams, lab values, vaccine schedules, and instant rationales.</p>
           <div class="flex flex-wrap gap-2 pt-1">
@@ -53,6 +52,9 @@
             </button>
             <button type="button" onclick="openGuestDemoPortal('exam')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold transition">
               Demo Timed Exam
+            </button>
+            <button type="button" onclick="openHelpCenterModal()" class="px-4 py-2 rounded-xl bg-indigo-500/80 hover:bg-indigo-500 text-white border border-indigo-300/40 text-xs font-bold transition flex items-center gap-1.5">
+              <span>Help Centre &amp; Live Chat</span>
             </button>
           </div>
         </div>
@@ -76,6 +78,7 @@
           </div>
           <div class="flex items-center justify-between text-xs">
             <button type="button" onclick="handlePasswordReset()" class="text-teal-700 font-semibold hover:underline">Forgot password?</button>
+            <button type="button" onclick="openHelpCenterModal()" class="text-indigo-700 font-bold hover:underline">Need Help?</button>
           </div>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow transition">Sign In to Portal</button>
         </form>
@@ -124,6 +127,16 @@
             WhatsApp Fast-Track Approval
           </button>
         </form>
+
+        <!-- Help Centre Card on Login Page -->
+        <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-slate-600">
+            <span class="font-extrabold text-slate-800">Help Centre:</span> Account approval, FAQs &amp; live support
+          </div>
+          <button type="button" onclick="openHelpCenterModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+            Open Help Centre
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -191,6 +204,18 @@
 
       <!-- STUDY & EXAM VIEW -->
       <section id="study-view" class="space-y-6">
+        <!-- Study & Exam Intro Banner (intro.webp) -->
+        <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900 min-h-[140px] flex items-end">
+          <img src="intro.webp" alt="Study and Exam Intro" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+          <div class="relative z-10 w-full p-5 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Study &amp; Timed Exam Portal</h2>
+              <p class="text-xs text-slate-200">Filter by bank or specialty, practice with instant rationales, or launch a timed mock exam.</p>
+            </div>
+            <img src="heroec.webp" alt="Clinical Prep" loading="lazy" class="hidden sm:block h-16 w-28 object-cover rounded-xl border border-white/25 shadow-md" />
+          </div>
+        </div>
+
         <!-- Stats Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -256,7 +281,6 @@
               </select>
               <button type="button" onclick="startMockTest()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Start Timed Exam</button>
             </div>
-            <img src="progress-bar.webp" alt="Progress" loading="lazy" class="h-6 rounded-md object-contain opacity-90" />
           </div>
         </div>
 
@@ -314,6 +338,15 @@
 
       <!-- PROGRESS & TOOLS VIEW -->
       <section id="progress-view" class="hidden space-y-6">
+        <!-- Progress Banner (progress-bar.webp) -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Progress Tracker &amp; Clinical Tools</h2>
+            <p class="text-xs text-slate-500">Review specialty accuracy, recent attempts, and nursing dosage calculators.</p>
+          </div>
+          <img src="progress-bar.webp" alt="Progress Bar" loading="lazy" class="h-10 sm:h-12 rounded-xl object-contain border border-slate-100" />
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <h3 class="text-sm font-extrabold text-slate-900">Specialty Performance</h3>
@@ -420,9 +453,16 @@
             <div id="admin-notices-feed" class="space-y-2 pt-2 border-t border-slate-100 text-xs max-h-64 overflow-y-auto"></div>
           </div>
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-slate-900">Live Support Inbox</h3>
               <button type="button" onclick="markSupportChatRead(); loadLiveChatMessages();" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Mark Read &amp; Refresh</button>
+            </div>
+            <!-- Select Candidate Dropdown for Live Support Chat -->
+            <div class="flex items-center gap-2">
+              <label for="admin-chat-candidate-select" class="text-[11px] font-bold text-slate-600 shrink-0">Candidate:</label>
+              <select id="admin-chat-candidate-select" onchange="loadLiveChatMessages()" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                <option value="ALL">All Candidates (General Inbox)</option>
+              </select>
             </div>
             <div id="admin-chat-inbox" class="space-y-2 text-xs max-h-64 overflow-y-auto bg-slate-50 p-3 rounded-xl border border-slate-200"></div>
             <div class="flex gap-2">
@@ -672,7 +712,7 @@
         for (let i = start; i <= end; i++) {
           const tpl = templates[(i - 1) % templates.length];
           const sp = specialties[(i - 1) % specialties.length];
-          const targetCorrect = (i - 1) % 4; // Evenly distributed across A(0), B(1), C(2), D(3)
+          const targetCorrect = (i - 1) % 4;
           const bal = rotateOptionsToAnswer(tpl.options, tpl.c, targetCorrect);
           arr.push({
             id: `ROOT-A1T4-${String(i).padStart(4, "0")}`,
@@ -982,25 +1022,42 @@
       try { localStorage.setItem(LAST_CHAT_SEEN_KEY, String(Date.now())); } catch (_) {}
       updateChatUnreadBadges(0);
     }
+    function syncAdminChatCandidateDropdown() {
+      const sel = document.getElementById("admin-chat-candidate-select");
+      if (!sel) return;
+      const prev = sel.value || "ALL";
+      const opts = [`<option value="ALL">All Candidates (General Inbox)</option>`];
+      cachedUsers.forEach(u => {
+        const label = `${u.name || u.email || u.id}${u.email ? ` (${u.email})` : ""}`;
+        opts.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(label)}</option>`);
+      });
+      sel.innerHTML = opts.join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
     function startLiveChatNotificationListener() {
       if (chatUnsubscribe) chatUnsubscribe();
       try {
-        chatUnsubscribe = db.collection("live_support_chat").orderBy("createdAt", "asc").limit(50).onSnapshot((snap) => {
+        chatUnsubscribe = db.collection("live_support_chat").orderBy("createdAt", "asc").limit(100).onSnapshot((snap) => {
           const lastSeen = parseInt(localStorage.getItem(LAST_CHAT_SEEN_KEY) || "0", 10);
           let unread = 0;
-          const items = [];
+          const allItems = [];
+          const selectedCandidateUid = document.getElementById("admin-chat-candidate-select")?.value || "ALL";
+          const adminItems = [];
           snap.forEach(doc => {
             const d = doc.data();
             const ts = d.createdAt && typeof d.createdAt.toMillis === "function" ? d.createdAt.toMillis() : 0;
             if (ts > lastSeen) unread += 1;
             const isAdmin = (d.sender || "").toLowerCase().includes("admin");
-            items.push(`<div class="p-2 rounded-lg ${isAdmin ? "bg-indigo-50 border border-indigo-200 text-indigo-950" : "bg-white border border-slate-200 text-slate-800"}"><span class="font-extrabold">${escapeHtml(d.sender || "User")}:</span> ${escapeHtml(d.text || "")}</div>`);
+            const msgHtml = `<div class="p-2 rounded-lg ${isAdmin ? "bg-indigo-50 border border-indigo-200 text-indigo-950" : "bg-white border border-slate-200 text-slate-800"}"><span class="font-extrabold">${escapeHtml(d.sender || "User")}:</span> ${escapeHtml(d.text || "")}</div>`;
+            allItems.push(msgHtml);
+            if (selectedCandidateUid === "ALL" || d.candidateUid === selectedCandidateUid || d.targetUid === selectedCandidateUid) {
+              adminItems.push(msgHtml);
+            }
           });
-          const html = items.length ? items.join("") : `<div class="text-slate-400 italic">No chat messages yet. Start a conversation below!</div>`;
           const helpBox = document.getElementById("help-live-chat-box");
           const adminBox = document.getElementById("admin-chat-inbox");
-          if (helpBox) helpBox.innerHTML = html;
-          if (adminBox) adminBox.innerHTML = html;
+          if (helpBox) helpBox.innerHTML = allItems.length ? allItems.join("") : `<div class="text-slate-400 italic">No chat messages yet. Start a conversation below!</div>`;
+          if (adminBox) adminBox.innerHTML = adminItems.length ? adminItems.join("") : `<div class="text-slate-400 italic">No chat messages for this selection yet.</div>`;
           const modalOpen = !document.getElementById("help-center-modal").classList.contains("hidden");
           if (modalOpen) markSupportChatRead();
           else updateChatUnreadBadges(unread);
@@ -1017,14 +1074,23 @@
       if (!msg) return;
       const sender = currentUserProfile?.name || currentUser?.email || "Candidate";
       inp.value = "";
-      await sendLiveChatMessage(sender, msg);
+      await sendLiveChatMessage(sender, msg, currentUser?.uid || "guest");
     }
-    async function sendLiveChatMessage(senderName, customText = null) {
+    async function sendLiveChatMessage(senderName, customText = null, explicitCandidateUid = null) {
       const msg = customText !== null ? customText : (document.getElementById("admin-chat-reply-input")?.value || "").trim();
       if (!msg) return;
+      const isAdminReply = senderName.toLowerCase().includes("admin");
+      const selectedCandidateUid = document.getElementById("admin-chat-candidate-select")?.value || "ALL";
       if (customText === null && document.getElementById("admin-chat-reply-input")) document.getElementById("admin-chat-reply-input").value = "";
+      const payload = {
+        sender: senderName,
+        text: msg,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        candidateUid: explicitCandidateUid || (isAdminReply && selectedCandidateUid !== "ALL" ? selectedCandidateUid : (currentUser?.uid || "guest")),
+        targetUid: isAdminReply && selectedCandidateUid !== "ALL" ? selectedCandidateUid : null
+      };
       try {
-        await db.collection("live_support_chat").add({ sender: senderName, text: msg, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        await db.collection("live_support_chat").add(payload);
         markSupportChatRead();
         loadLiveChatMessages();
       } catch (err) {
@@ -1034,17 +1100,22 @@
     async function loadLiveChatMessages() {
       const helpBox = document.getElementById("help-live-chat-box");
       const adminBox = document.getElementById("admin-chat-inbox");
+      const selectedCandidateUid = document.getElementById("admin-chat-candidate-select")?.value || "ALL";
       try {
-        const snap = await db.collection("live_support_chat").orderBy("createdAt", "asc").limit(30).get();
-        const items = [];
+        const snap = await db.collection("live_support_chat").orderBy("createdAt", "asc").limit(100).get();
+        const allItems = [];
+        const adminItems = [];
         snap.forEach(doc => {
           const d = doc.data();
           const isAdmin = (d.sender || "").toLowerCase().includes("admin");
-          items.push(`<div class="p-2 rounded-lg ${isAdmin ? "bg-indigo-50 border border-indigo-200 text-indigo-950" : "bg-white border border-slate-200 text-slate-800"}"><span class="font-extrabold">${escapeHtml(d.sender || "User")}:</span> ${escapeHtml(d.text || "")}</div>`);
+          const msgHtml = `<div class="p-2 rounded-lg ${isAdmin ? "bg-indigo-50 border border-indigo-200 text-indigo-950" : "bg-white border border-slate-200 text-slate-800"}"><span class="font-extrabold">${escapeHtml(d.sender || "User")}:</span> ${escapeHtml(d.text || "")}</div>`;
+          allItems.push(msgHtml);
+          if (selectedCandidateUid === "ALL" || d.candidateUid === selectedCandidateUid || d.targetUid === selectedCandidateUid) {
+            adminItems.push(msgHtml);
+          }
         });
-        const html = items.length ? items.join("") : `<div class="text-slate-400 italic">No chat messages yet. Start a conversation below!</div>`;
-        if (helpBox) helpBox.innerHTML = html;
-        if (adminBox) adminBox.innerHTML = html;
+        if (helpBox) helpBox.innerHTML = allItems.length ? allItems.join("") : `<div class="text-slate-400 italic">No chat messages yet. Start a conversation below!</div>`;
+        if (adminBox) adminBox.innerHTML = adminItems.length ? adminItems.join("") : `<div class="text-slate-400 italic">No chat messages for this selection yet.</div>`;
       } catch (e) {
         if (helpBox) helpBox.innerHTML = `<div class="text-slate-500">Live chat ready. Send a message to Admin.</div>`;
       }
@@ -1418,7 +1489,7 @@
       document.getElementById("nav-progress-btn").classList.toggle("nav-active", view === "progress");
       document.getElementById("nav-admin-btn").classList.toggle("nav-active", view === "admin");
       if (view === "progress") renderProgressReview();
-      if (view === "admin") { renderAdminDirectoryManager(); renderAdminQuestionManager(); }
+      if (view === "admin") { renderAdminDirectoryManager(); renderAdminQuestionManager(); syncAdminChatCandidateDropdown(); }
     }
     function renderProgressReview() {
       const specs = ["Medical-Surgical", "Maternal & Newborn", "Pediatrics", "Pharmacology", "Fundamentals & Ethics", "Critical Care & Emergency"];
@@ -1453,7 +1524,7 @@
         if (panel) panel.classList.toggle("hidden", t !== tab);
         if (btn) btn.className = t === tab ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white" : "px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700";
       });
-      if (tab === "notifications") markSupportChatRead();
+      if (tab === "notifications") { markSupportChatRead(); syncAdminChatCandidateDropdown(); loadLiveChatMessages(); }
       if (tab === "editor" || tab === "import") { renderAdminDirectoryManager(); renderAdminQuestionManager(); }
     }
     async function loadAdminUsers() {
@@ -1469,6 +1540,7 @@
         });
         tbody.innerHTML = rows.length ? rows.join("") : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No users found.</td></tr>`;
         if (inspectSel) inspectSel.innerHTML = `<option value="">Select a registered candidate...</option>` + cachedUsers.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name || u.email || u.id)}</option>`).join("");
+        syncAdminChatCandidateDropdown();
       } catch (e) { tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-600 text-xs">${escapeHtml(e.message)}</td></tr>`; }
     }
     function quickInspectCandidate(uid) { switchAdminTab("candidate_view"); const sel = document.getElementById("admin-inspect-user-select"); if (sel) sel.value = uid; inspectSelectedCandidate(); }
