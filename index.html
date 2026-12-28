@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="icon" type="image/webp" href="img/logo.webp" />
   <title>Nurses Abroad Portal | Gulf Licensing &amp; Prometric Prep</title>
-  <!-- Production-safe Tailwind CSS handling (no cdn.tailwindcss.com warning) -->
-
+  <!-- Production-safe Tailwind CSS handling (suppresses CDN warning) -->
   <script>
     (function() {
       const origWarn = console.warn;
@@ -23,10 +22,11 @@
       };
     })();
   </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-  <link rel="preload" as="image" href="login.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="img/login.webp" fetchpriority="high" />
   <script defer src="https://unpkg.com/lucide@latest"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -44,74 +44,6 @@
       -webkit-user-select: text; -moz-user-select: text; user-select: text;
     }
     @media print { body.mcq-protected { display: none !important; } }
-    /* Minimal layout & surface fallbacks for standalone hosting */
-    .hidden { display: none !important; }
-    .flex { display: flex; }
-    .grid { display: grid; }
-    .min-h-screen { min-height: 100vh; }
-    .flex-col { flex-direction: column; }
-    .flex-1 { flex: 1 1 0%; }
-    .items-center { align-items: center; }
-    .justify-center { justify-content: center; }
-    .justify-between { justify-content: space-between; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-4 { gap: 1rem; }
-    .p-4 { padding: 1rem; }
-    .p-6 { padding: 1.5rem; }
-    .rounded-2xl { border-radius: 1rem; }
-    .bg-white { background-color: #ffffff; }
-    .bg-slate-50 { background-color: #f8fafc; }
-    .text-slate-800 { color: #1e293b; }
-    .text-slate-900 { color: #0f172a; }
-    .text-slate-700 { color: #334155; }
-    .text-slate-600 { color: #475569; }
-    .text-slate-500 { color: #64748b; }
-    .text-slate-400 { color: #94a3b8; }
-    .text-teal-700 { color: #0f766e; }
-    .text-teal-800 { color: #115e59; }
-    .text-teal-950 { color: #042f2e; }
-    .text-indigo-700 { color: #4338ca; }
-    .text-emerald-700 { color: #047857; }
-    .text-rose-600 { color: #e11d48; }
-    .text-amber-600 { color: #d97706; }
-    .bg-teal-600 { background-color: #0d9488; }
-    .bg-teal-700 { background-color: #0f766e; }
-    .bg-indigo-600 { background-color: #4f46e5; }
-    .bg-emerald-400 { background-color: #34d399; }
-    .bg-slate-900 { background-color: #0f172a; }
-    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
-    .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-color: #e2e8f0; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05); }
-    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1); }
-    .max-w-7xl { max-width: 80rem; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    .space-y-2 > * + * { margin-top: 0.5rem; }
-    .space-y-3 > * + * { margin-top: 0.75rem; }
-    .space-y-4 > * + * { margin-top: 1rem; }
-    .space-y-6 > * + * { margin-top: 1.5rem; }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sticky { position: sticky; }
-    .top-0 { top: 0; }
-    .z-30 { z-index: 30; }
-    .shrink-0 { flex-shrink: 0; }
-    .flex-wrap { flex-wrap: wrap; }
-    .text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    @media (min-width: 1024px) {
-      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col mcq-protected">
@@ -124,7 +56,7 @@
       <div class="md:col-span-2 bg-gradient-to-b from-teal-800 via-teal-900 to-slate-950 text-white p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2720%27 fill=%27%230d9488%27/%3E%3Cpath d=%27M42 22h12v18h18v12H54v18H42V52H24V40h18z%27 fill=%27%23ffffff%27/%3E%3C/svg%3E';" width="48" height="48" decoding="async" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0" />
+            <img src="img/logo.webp" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2720%27 fill=%27%230d9488%27/%3E%3Cpath d=%27M42 22h12v18h18v12H54v18H42V52H24V40h18z%27 fill=%27%23ffffff%27/%3E%3C/svg%3E';" width="48" height="48" decoding="async" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0" />
             <div>
               <span class="font-extrabold text-lg tracking-tight block leading-tight">Nurses Abroad</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">100% Success Guarantee</span>
@@ -132,7 +64,7 @@
           </div>
 
           <div class="mb-4 rounded-xl overflow-hidden border border-teal-400/30 shadow-md bg-teal-950">
-            <img src="login.webp" onerror="this.onerror=null;this.src='login.jpg';" width="640" height="160" fetchpriority="high" decoding="async" alt="Nurses Abroad Global Healthcare Team" class="w-full h-40 object-cover object-center" />
+            <img src="img/login.webp" onerror="this.onerror=null;this.src='login.webp';" width="640" height="160" fetchpriority="high" decoding="async" alt="Nurses Abroad Global Healthcare Team" class="w-full h-40 object-cover object-center" />
           </div>
 
           <div class="mb-4 p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-amber-400/10 border border-emerald-300/40 shadow-inner space-y-2">
@@ -189,7 +121,7 @@
       <!-- Right Sign In / Registration Panel -->
       <div class="md:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
         <div class="mb-5 rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
-          <img src="intro.webp" onerror="this.onerror=null;this.src='intro.jpeg';" width="640" height="144" loading="lazy" decoding="async" decoding="async" alt="Nurses Abroad Global Nursing Team" class="w-full h-32 sm:h-36 object-cover object-center" />
+          <img src="img/intro.webp" onerror="this.onerror=null;this.src='intro.webp';" width="640" height="144" loading="lazy" decoding="async" alt="Nurses Abroad Global Nursing Team" class="w-full h-32 sm:h-36 object-cover object-center" />
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 mb-5">
           <div class="flex">
@@ -309,7 +241,7 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="logo.jpg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2740%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-size=%2722%27 font-weight=%27800%27%3ENA%3C/text%3E%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-9 h-9 rounded-xl object-cover border border-teal-200 bg-teal-700 shrink-0" />
+          <img src="img/logo.webp" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2740%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-size=%2722%27 font-weight=%27800%27%3ENA%3C/text%3E%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-9 h-9 rounded-xl object-cover border border-teal-200 bg-teal-700 shrink-0" />
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-extrabold text-slate-900 text-sm sm:text-base">Nurses Abroad Portal</span>
@@ -358,7 +290,7 @@
       <!-- STUDY / EXAM VIEW -->
       <section id="study-view" class="space-y-6">
         <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white shadow-md border border-teal-800/40">
-          <img src="heroec.webp" onerror="this.onerror=null;this.src='heroec.jpg';" loading="lazy" decoding="async" decoding="async" alt="Nurses Abroad Hero Banner" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none" />
+          <img src="img/heroec.webp" onerror="this.onerror=null;this.src='heroec.webp';" loading="lazy" decoding="async" alt="Nurses Abroad Hero Banner" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none" />
           <div class="relative p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="space-y-1">
               <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
@@ -606,7 +538,7 @@
       <section id="progress-view" class="hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="w-full bg-slate-100 border-b border-slate-200">
-            <img src="progress-bar.webp" onerror="this.onerror=null;this.src='progress-bar.jpeg';" loading="lazy" decoding="async" decoding="async" alt="Candidate Progress Overview" class="w-full h-32 sm:h-40 object-cover object-center" />
+            <img src="img/progess-bar.webp" onerror="this.onerror=null;this.src='img/progress-bar.webp';" loading="lazy" decoding="async" alt="Candidate Progress Overview" class="w-full h-32 sm:h-40 object-cover object-center" />
           </div>
           <div class="p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -3024,4 +2956,3 @@
   </script>
 </body>
 </html>
-```[cite: 4]
