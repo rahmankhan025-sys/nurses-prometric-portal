@@ -306,9 +306,14 @@
               </div>
               <span id="student-notif-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0 New</span>
             </div>
-            <button type="button" onclick="toggleStudentNotifications()" id="btn-toggle-student-notif" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">
-              Hide
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="markAllStudentNotificationsRead()" id="btn-mark-all-notif-read" class="px-3 py-1.5 rounded-lg bg-pink-100 hover:bg-pink-200 text-pink-900 text-xs font-bold transition">
+                Mark All Read
+              </button>
+              <button type="button" onclick="toggleStudentNotifications()" id="btn-toggle-student-notif" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">
+                Hide
+              </button>
+            </div>
           </div>
           <div id="student-notifications-list" class="space-y-2 text-xs">
             <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-200/70 text-slate-700 flex items-start gap-2">
@@ -1173,10 +1178,50 @@
       return "Medical-Surgical";
     }
 
-    function rebalanceQuestionOptions(options, correctIdx) {
+    function hashString32(str) {
+      let h = 2166136261 >>> 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function rebalanceQuestionOptions(options, correctIdx, seedKey = "") {
+      const opts = Array.isArray(options) ? [...options] : [];
+      const origCorrect = normalizeLetterOrIndex(correctIdx);
+      if (opts.length !== 4 || origCorrect < 0 || origCorrect >= opts.length) {
+        return { options: opts, correct: origCorrect };
+      }
+      const correctText = opts[origCorrect];
+      const others = opts.filter((_, i) => i !== origCorrect);
+
+      // Deterministic pseudo-random shuffle of distractors based on seedKey
+      let seed = hashString32(seedKey || (opts.join("|") + "|" + origCorrect));
+      const nextRand = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = others.length - 1; i > 0; i--) {
+        const j = Math.floor(nextRand() * (i + 1));
+        [others[i], others[j]] = [others[j], others[i]];
+      }
+
+      // Target slot evenly distributed across A(0), B(1), C(2), D(3)
+      const targetSlot = hashString32("slot:" + (seedKey || opts.join("|"))) % 4;
+      const reordered = [];
+      let otherIdx = 0;
+      for (let i = 0; i < 4; i++) {
+        if (i === targetSlot) {
+          reordered.push(correctText);
+        } else {
+          reordered.push(others[otherIdx++]);
+        }
+      }
       return {
-        options: Array.isArray(options) ? [...options] : [],
-        correct: normalizeLetterOrIndex(correctIdx)
+        options: reordered,
+        correct: targetSlot
       };
     }
 
@@ -1280,6 +1325,23 @@
       updateChatUnreadBadges(0);
     }
 let studentNotifUnsubscribe = null;
+const READ_NOTIF_IDS_KEY = "na_read_notif_ids_v1";
+let latestStudentNotifications = [];
+
+function getReadNotifIds() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(READ_NOTIF_IDS_KEY) || "[]"));
+  } catch (_) {
+    return new Set();
+  }
+}
+
+function saveReadNotifIds(idSet) {
+  try {
+    localStorage.setItem(READ_NOTIF_IDS_KEY, JSON.stringify(Array.from(idSet)));
+  } catch (_) {}
+}
+
 function toggleStudentNotifications() {
   const list = document.getElementById("student-notifications-list");
   const btn = document.getElementById("btn-toggle-student-notif");
@@ -1288,33 +1350,86 @@ function toggleStudentNotifications() {
   btn.textContent = isHidden ? "Show" : "Hide";
 }
 
-function startStudentNotificationsListener() {
+function toggleStudentNotificationRead(notifId) {
+  const readSet = getReadNotifIds();
+  if (readSet.has(notifId)) {
+    readSet.delete(notifId);
+  } else {
+    readSet.add(notifId);
+  }
+  saveReadNotifIds(readSet);
+  renderStudentNotifications();
+}
+
+function markAllStudentNotificationsRead() {
+  const readSet = getReadNotifIds();
+  latestStudentNotifications.forEach(item => readSet.add(item.id));
+  saveReadNotifIds(readSet);
+  renderStudentNotifications();
+}
+
+function renderStudentNotifications() {
   const list = document.getElementById("student-notifications-list");
   const badge = document.getElementById("student-notif-badge");
-  if (!list || !db) return;
+  const markAllBtn = document.getElementById("btn-mark-all-notif-read");
+  if (!list) return;
+
+  const items = latestStudentNotifications.length
+    ? latestStudentNotifications
+    : [{ id: "welcome-default", message: "Welcome to the Nurses Abroad Portal! Check here for exam dates, new question banks, and live announcements." }];
+
+  const readSet = getReadNotifIds();
+  const unreadCount = items.filter(item => !readSet.has(item.id)).length;
+
+  list.innerHTML = items.map(item => {
+    const isRead = readSet.has(item.id);
+    const encId = encodeURIComponent(item.id);
+    return `
+      <div class="p-2.5 rounded-xl border transition flex items-start justify-between gap-3 ${isRead ? "bg-slate-50/80 border-slate-200 text-slate-600" : "bg-white border-pink-300 shadow-xs text-slate-900 font-medium"}">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${isRead ? "bg-slate-300" : "bg-rose-500"}"></span>
+          <div class="space-y-0.5 min-w-0">
+            <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-extrabold mr-1 ${isRead ? "bg-slate-200 text-slate-600" : "bg-rose-100 text-rose-700"}">${isRead ? "Read" : "Unread"}</span>
+            <span>${escapeHtml(item.message)}</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleStudentNotificationRead(decodeURIComponent('${encId}'))" class="px-2 py-1 rounded-lg text-[10px] font-bold shrink-0 border transition ${isRead ? "bg-white border-slate-200 text-slate-600 hover:bg-slate-100" : "bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100"}">
+          ${isRead ? "Mark Unread" : "Mark Read"}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  if (badge) {
+    if (unreadCount > 0) {
+      badge.textContent = `${unreadCount} Unread`;
+      badge.classList.remove("hidden");
+    } else {
+      badge.textContent = "All Read";
+      badge.classList.add("hidden");
+    }
+  }
+  if (markAllBtn) {
+    markAllBtn.classList.toggle("hidden", unreadCount === 0);
+  }
+}
+
+function startStudentNotificationsListener() {
+  renderStudentNotifications();
+  if (!db) return;
   if (studentNotifUnsubscribe) {
     try { studentNotifUnsubscribe(); } catch (_) {}
   }
   try {
-    studentNotifUnsubscribe = db.collection("admin_notifications").orderBy("createdAt", "desc").limit(5).onSnapshot(
+    studentNotifUnsubscribe = db.collection("admin_notifications").orderBy("createdAt", "desc").limit(10).onSnapshot(
       (snap) => {
         const items = [];
         snap.forEach(doc => {
           const d = doc.data() || {};
-          if (d.message) items.push(d.message);
+          if (d.message) items.push({ id: doc.id, message: d.message });
         });
-        if (items.length > 0) {
-          list.innerHTML = items.map(msg => `
-            <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-200/70 text-slate-800 flex items-start gap-2">
-              <span class="text-pink-600 font-extrabold shrink-0">•</span>
-              <span>${escapeHtml(msg)}</span>
-            </div>
-          `).join("");
-          if (badge) {
-            badge.textContent = `${items.length} Update${items.length > 1 ? "s" : ""}`;
-            badge.classList.remove("hidden");
-          }
-        }
+        latestStudentNotifications = items;
+        renderStudentNotifications();
       },
       () => {}
     );
@@ -1675,7 +1790,7 @@ function startStudentNotificationsListener() {
         const safeOptions = Array.isArray(item.options) ? [...item.options] : [];
 
         if (allowRebalance) {
-          const rebalanced = rebalanceQuestionOptions(safeOptions, normalizedCorrect);
+          const rebalanced = rebalanceQuestionOptions(safeOptions, normalizedCorrect, item.id || key);
           combined.push({
             ...item,
             options: rebalanced.options,
@@ -1692,7 +1807,7 @@ function startStudentNotificationsListener() {
         }
       };
 
-      ROOT_BANK_SEEDS.forEach((item) => pushUnique(item, false));
+      ROOT_BANK_SEEDS.forEach((item) => pushUnique(item, true));
 
       if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS)) {
         window.ALPHA1T4_BANK_QUESTIONS.forEach((item, idx) => {
@@ -1703,11 +1818,11 @@ function startStudentNotificationsListener() {
             directory: "Alpha1t4 Core Bank",
             bankLabel: "Alpha1t4 Core Bank",
             correct: resolveQuestionCorrectIndex(item)
-          }, false);
+          }, true);
         });
       }
 
-      buildDemo30Bank().forEach((item) => pushUnique(item, false));
+      buildDemo30Bank().forEach((item) => pushUnique(item, true));
 
       try {
         const snap = await db.collection("questions").get();
@@ -1722,7 +1837,7 @@ function startStudentNotificationsListener() {
             ...d,
             correct: fixedCorrect
           };
-          pushUnique(item, false);
+          pushUnique(item, true);
         });
       } catch (e) {
         console.warn("Firestore questions fallback:", e.message);
