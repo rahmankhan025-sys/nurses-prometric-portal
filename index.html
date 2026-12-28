@@ -46,9 +46,7 @@
     @media print { body.mcq-protected { display: none !important; } }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col mcq-protected">
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
-
+<body class="bg-gradient-to-br from-pink-50 via-rose-50/40 to-emerald-50 text-slate-800 min-h-screen flex flex-col mcq-protected">
   <!-- 1. AUTHENTICATION & FAST ACTIVATION VIEW -->
   <section id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-950 via-slate-900 to-cyan-950">
     <div class="max-w-5xl w-full grid md:grid-cols-5 bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
@@ -56,7 +54,10 @@
       <div class="md:col-span-2 bg-gradient-to-b from-teal-800 via-teal-900 to-slate-950 text-white p-7 flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-3 mb-3">
-            <img src="img/logo.webp" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2720%27 fill=%27%230d9488%27/%3E%3Cpath d=%27M42 22h12v18h18v12H54v18H42V52H24V40h18z%27 fill=%27%23ffffff%27/%3E%3C/svg%3E';" width="48" height="48" decoding="async" alt="Nurses Abroad Logo" class="w-12 h-12 rounded-xl object-cover border border-teal-300/40 bg-teal-950 shrink-0" />
+           <img src="img/logo.webp"
+     onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='logo.webp';}else{this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2740%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-size=%2722%27 font-weight=%27800%27%3ENA%3C/text%3E%3C/svg%3E';}"
+     alt="Nurses Abroad Logo"
+     class="w-9 h-9 rounded-xl object-cover border border-teal-200 bg-teal-700 shrink-0" />
             <div>
               <span class="font-extrabold text-lg tracking-tight block leading-tight">Nurses Abroad</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">100% Success Guarantee</span>
@@ -237,11 +238,14 @@
   </section>
 
   <!-- 3. MAIN APPLICATION SHELL -->
-  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+  <div id="app-shell" class="hidden min-h-screen flex flex-col bg-gradient-to-br from-pink-50/90 via-white/70 to-emerald-50/90">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="img/logo.webp" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2740%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-size=%2722%27 font-weight=%27800%27%3ENA%3C/text%3E%3C/svg%3E';" alt="Nurses Abroad Logo" class="w-9 h-9 rounded-xl object-cover border border-teal-200 bg-teal-700 shrink-0" />
+          <img src="img/logo.webp"
+     onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='logo.webp';}else{this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f766e%27/%3E%3Ctext x=%2716%27 y=%2740%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-size=%2722%27 font-weight=%27800%27%3ENA%3C/text%3E%3C/svg%3E';}"
+     alt="Nurses Abroad Logo"
+     class="w-9 h-9 rounded-xl object-cover border border-teal-200 bg-teal-700 shrink-0" />
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-extrabold text-slate-900 text-sm sm:text-base">Nurses Abroad Portal</span>
@@ -288,7 +292,31 @@
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
       <!-- STUDY / EXAM VIEW -->
-      <section id="study-view" class="space-y-6">
+<section id="study-view" class="space-y-6">
+        <!-- Student Dashboard Notifications Banner -->
+        <div id="student-notifications-panel" class="rounded-2xl border border-pink-200/80 bg-gradient-to-r from-pink-50 via-white to-emerald-50 shadow-sm p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center shrink-0">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Student Notifications &amp; Updates</h2>
+                <p class="text-[11px] text-slate-500">Latest announcements from Nurses Abroad Admin</p>
+              </div>
+              <span id="student-notif-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0 New</span>
+            </div>
+            <button type="button" onclick="toggleStudentNotifications()" id="btn-toggle-student-notif" class="px-3 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">
+              Hide
+            </button>
+          </div>
+          <div id="student-notifications-list" class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-200/70 text-slate-700 flex items-start gap-2">
+              <span class="text-emerald-600 font-extrabold">•</span>
+              <span>Welcome to the Nurses Abroad Portal! Check here for exam dates, new question banks, and live announcements.</span>
+            </div>
+          </div>
+        </div>
         <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 text-white shadow-md border border-teal-800/40">
           <img src="img/heroec.webp" onerror="this.onerror=null;this.src='heroec.webp';" loading="lazy" decoding="async" alt="Nurses Abroad Hero Banner" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none" />
           <div class="relative p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -538,7 +566,10 @@
       <section id="progress-view" class="hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="w-full bg-slate-100 border-b border-slate-200">
-            <img src="img/progess-bar.webp" onerror="this.onerror=null;this.src='img/progress-bar.webp';" loading="lazy" decoding="async" alt="Candidate Progress Overview" class="w-full h-32 sm:h-40 object-cover object-center" />
+            <img src="img/progress-bar.webp"
+     onerror="if(!this.dataset.step){this.dataset.step='1';this.src='progress-bar.webp';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='img/progess-bar.webp';}else{this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 220%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%25%27 y1=%270%25%27 x2=%27100%25%27 y2=%270%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23fce7f3%27/%3E%3Cstop offset=%2750%25%27 stop-color=%27%23fef9f9%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23dcfce7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%271200%27 height=%27220%27 fill=%27url(%23g)%27/%3E%3Crect x=%2780%27 y=%27115%27 width=%271040%27 height=%2726%27 rx=%2713%27 fill=%27%23e2e8f0%27/%3E%3Crect x=%2780%27 y=%27115%27 width=%27720%27 height=%2726%27 rx=%2713%27 fill=%27%230d9488%27/%3E%3Ctext x=%2780%27 y=%2788%27 fill=%27%230f172a%27 font-family=%27sans-serif%27 font-size=%2734%27 font-weight=%27800%27%3ECandidate Progress Tracker%3C/text%3E%3Ctext x=%2780%27 y=%27175%27 fill=%27%230f766e%27 font-family=%27sans-serif%27 font-size=%2720%27 font-weight=%27700%27%3ELearn %E2%80%A2 Master %E2%80%A2 License%3C/text%3E%3C/svg%3E';}"
+     loading="lazy" decoding="async" alt="Candidate Progress Overview"
+     class="w-full h-32 sm:h-40 object-cover object-center" />
           </div>
           <div class="p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -1248,7 +1279,47 @@
       } catch (_) {}
       updateChatUnreadBadges(0);
     }
+let studentNotifUnsubscribe = null;
+function toggleStudentNotifications() {
+  const list = document.getElementById("student-notifications-list");
+  const btn = document.getElementById("btn-toggle-student-notif");
+  if (!list || !btn) return;
+  const isHidden = list.classList.toggle("hidden");
+  btn.textContent = isHidden ? "Show" : "Hide";
+}
 
+function startStudentNotificationsListener() {
+  const list = document.getElementById("student-notifications-list");
+  const badge = document.getElementById("student-notif-badge");
+  if (!list || !db) return;
+  if (studentNotifUnsubscribe) {
+    try { studentNotifUnsubscribe(); } catch (_) {}
+  }
+  try {
+    studentNotifUnsubscribe = db.collection("admin_notifications").orderBy("createdAt", "desc").limit(5).onSnapshot(
+      (snap) => {
+        const items = [];
+        snap.forEach(doc => {
+          const d = doc.data() || {};
+          if (d.message) items.push(d.message);
+        });
+        if (items.length > 0) {
+          list.innerHTML = items.map(msg => `
+            <div class="p-2.5 rounded-xl bg-white/90 border border-emerald-200/70 text-slate-800 flex items-start gap-2">
+              <span class="text-pink-600 font-extrabold shrink-0">•</span>
+              <span>${escapeHtml(msg)}</span>
+            </div>
+          `).join("");
+          if (badge) {
+            badge.textContent = `${items.length} Update${items.length > 1 ? "s" : ""}`;
+            badge.classList.remove("hidden");
+          }
+        }
+      },
+      () => {}
+    );
+  } catch (_) {}
+}
     function startLiveChatNotificationListener() {
       if (chatUnsubscribe) chatUnsubscribe();
       try {
@@ -1481,6 +1552,7 @@
       if (startIn === "exam") startMockTest();
       else setStudyMode("study");
       startLiveChatNotificationListener();
+      startStudentNotificationsListener();
       refreshIcons();
     }
 
@@ -1545,6 +1617,7 @@
       document.getElementById("bank-selector").value = "ALL";
       setStudyMode("study");
       startLiveChatNotificationListener();
+      startStudentNotificationsListener();
 
       if (isAdmin) {
         monitorFirebaseConnectionSignal();
@@ -2954,5 +3027,6 @@
     if (document.readyState === "complete") bootPortalAuth();
     else window.addEventListener("load", () => bootPortalAuth(), { once: true });
   </script>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-xs"></div>
 </body>
 </html>
