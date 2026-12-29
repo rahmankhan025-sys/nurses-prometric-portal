@@ -957,9 +957,9 @@
         }
       };
       if ("requestIdleCallback" in window) {
-        requestIdleCallback(() => hydrateChunked(101, 1462, 250), { timeout: 2500 });
+        requestIdleCallback(() => hydrateChunked(31, 1462, 250), { timeout: 1500 });
       } else {
-        setTimeout(() => hydrateChunked(101, 1462, 250), 1200);
+        setTimeout(() => hydrateChunked(31, 1462, 250), 600);
       }
     })();
   </script>
@@ -1805,6 +1805,38 @@ function startStudentNotificationsListener() {
         }
       };
 
+      try {
+        const firestoreItems = [];
+        let lastDoc = null;
+        const pageLimit = 1000;
+        while (true) {
+          let qRef = db.collection("questions").limit(pageLimit);
+          if (lastDoc) qRef = qRef.startAfter(lastDoc);
+          const snap = await qRef.get();
+          if (snap.empty) break;
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            const fixedCorrect = resolveQuestionCorrectIndex(d);
+            const rawBank = String(d.bank || "").trim();
+            const isBuiltInBank = rawBank === "ROOT_BANK" || rawBank === "ALPHA_1T4" || rawBank === "DEMO_30";
+            firestoreItems.push({
+              ...d,
+              id: doc.id,
+              bank: isBuiltInBank ? rawBank : "CUSTOM",
+              directory: d.directory || d.bankLabel || (isBuiltInBank ? rawBank : "Custom Bank"),
+              bankLabel: d.bankLabel || d.directory || (isBuiltInBank ? rawBank : "Custom Bank"),
+              correct: fixedCorrect
+            });
+          });
+          if (snap.size < pageLimit) break;
+          lastDoc = snap.docs[snap.docs.length - 1];
+        }
+        // Push Firestore questions first so admin-added/edited MCQs are never shadowed by built-in seeds
+        firestoreItems.forEach(item => pushUnique(item, true));
+      } catch (e) {
+        console.warn("Firestore questions fallback:", e.message);
+      }
+
       ROOT_BANK_SEEDS.forEach((item) => pushUnique(item, true));
 
       if (Array.isArray(window.ALPHA1T4_BANK_QUESTIONS)) {
@@ -1822,24 +1854,7 @@ function startStudentNotificationsListener() {
 
       buildDemo30Bank().forEach((item) => pushUnique(item, true));
 
-      try {
-        const snap = await db.collection("questions").limit(500).get();
-        snap.forEach(doc => {
-          const d = doc.data();
-          const fixedCorrect = resolveQuestionCorrectIndex(d);
-          const item = {
-            id: doc.id,
-            bank: d.bank || "CUSTOM",
-            directory: d.directory || "Custom Bank",
-            bankLabel: d.bankLabel || d.directory || "Custom Bank",
-            ...d,
-            correct: fixedCorrect
-          };
-          pushUnique(item, true);
-        });
-      } catch (e) {
-        console.warn("Firestore questions fallback:", e.message);
-      }
+
 
       allQuestions = combined;
       syncBankSelectorOptions();
